@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+data/checkpoints/
+data/lake/
+data/orders_history.jsonl
+data/orders_history_from_minio.jsonl

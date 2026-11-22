@@ -78,7 +78,7 @@ Le référentiel restaurants officiel n'étant pas disponible, le notebook crée
 docker compose run --rm --no-deps minio-bucket-init 'mc alias set local http://minio:9000 "$MINIO_ROOT_USER" "$MINIO_ROOT_PASSWORD" && mc cp /opt/fastfood-data/restaurants.json local/lake/bronze/restaurants.json && mc cp --recursive /opt/fastfood-data/lake/silver/orders_history local/lake/silver/'
 ```
 
-Le dataset Parquet se trouve sous `lake/silver/orders_history/`, partitionné en `city=...`. Le rapport détaillé est dans [rapport/partie3.md](rapport/partie3.md), avec les captures MinIO dans `captures/partie3-minio-parquet.png` et `captures/partie3-minio-parquet-files.png` et les plans `explain(True)` dans `captures/partie3-explain-logical-plan.png` et `captures/partie3-explain-physical-plan.png`.
+Le dataset Parquet se trouve sous `lake/silver/orders_history/`, partitionné en `city=...`. Le rapport détaillé est dans [rapport/partie3.md](rapport/partie3.md). Les captures de la Partie 3 comprennent l'interface Spark avec le DAG développé (`captures/partie3-spark-ui-dag-expanded.png`), la sortie de `mc ls --recursive local/lake/` (`captures/partie3-mc-ls-lake.png`), les fichiers MinIO (`captures/partie3-minio-parquet.png` et `captures/partie3-minio-parquet-files.png`) et les plans `explain(True)` (`captures/partie3-explain-logical-plan.png` et `captures/partie3-explain-physical-plan.png`).
 
 ## Partie 4 — GraphFrames
 

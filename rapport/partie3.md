@@ -58,6 +58,8 @@ Ces montants utilisent le référentiel synthétique; ils illustrent la jointure
 
 Le notebook conserve la sortie complète de `explain(True)` dans la cellule `p3-explain`; les vues des plans logique et physique sont dans `captures/partie3-explain-logical-plan.png` et `captures/partie3-explain-physical-plan.png`.
 
+La capture `captures/partie3-spark-ui-dag-expanded.png` montre le DAG développé du job DataFrame, avec son stage complété dans Spark UI.
+
 - **Plan logique analysé** : jointure interne sur `restaurant_id`, après le filtre `status = DELIVERED`.
 - **Plan logique optimisé par Catalyst** : ajout de filtres `isnotnull` sur les colonnes utiles et conservation du filtre de statut avant la jointure.
 - **Plan physique** : `AdaptiveSparkPlan` avec `BroadcastHashJoin ..., Inner, BuildRight`. Le hint `broadcast` diffuse le petit référentiel restaurants vers les partitions des commandes, évitant un shuffle complet des deux côtés.
@@ -75,7 +77,7 @@ Une expression native reste visible et optimisable par Catalyst et peut profiter
 
 ## Écriture Parquet et formats Spark
 
-Le jeu enrichi conserve tous les statuts, comporte 50 000 lignes après relecture et est partitionné par les six valeurs de `city`. Il est écrit localement dans le volume partagé puis copié dans MinIO sous `lake/silver/orders_history/`. `captures/partie3-minio-parquet.png` montre le chemin et les partitions; `captures/partie3-minio-parquet-files.png` montre les fichiers Parquet d'une partition.
+Le jeu enrichi conserve tous les statuts, comporte 50 000 lignes après relecture et est partitionné par les six valeurs de `city`. Il est écrit localement dans le volume partagé puis copié dans MinIO sous `lake/silver/orders_history/`. `captures/partie3-minio-parquet.png` montre le chemin et les partitions; `captures/partie3-minio-parquet-files.png` montre les fichiers Parquet d'une partition. La sortie de `mc ls --recursive local/lake/` est conservée dans [partie3-mc-ls-lake.png](../captures/partie3-mc-ls-lake.png).
 
 | API | Typage et optimisation |
 |---|---|

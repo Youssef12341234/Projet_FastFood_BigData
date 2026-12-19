@@ -1,0 +1,1102 @@
+:: loading settings :: url = jar:file:/usr/local/spark-3.5.0-bin-hadoop3/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /opt/fastfood-data/.ivy2/cache
+The jars for the packages stored in: /opt/fastfood-data/.ivy2/jars
+org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
+io.delta#delta-spark_2.12 added as a dependency
+org.apache.hadoop#hadoop-aws added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-310601dd-bcde-441d-ba0c-d1bf297e7ca2;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.0 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.0 in central
+	found org.apache.kafka#kafka-clients;3.4.1 in central
+	found org.lz4#lz4-java;1.8.0 in central
+	found org.xerial.snappy#snappy-java;1.1.10.3 in central
+	found org.slf4j#slf4j-api;2.0.7 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.3.4 in central
+	found org.apache.hadoop#hadoop-client-api;3.3.4 in central
+	found commons-logging#commons-logging;1.1.3 in central
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.apache.commons#commons-pool2;2.11.1 in central
+	found io.delta#delta-spark_2.12;3.2.0 in central
+	found io.delta#delta-storage;3.2.0 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+	found org.apache.hadoop#hadoop-aws;3.3.4 in central
+	found com.amazonaws#aws-java-sdk-bundle;1.12.262 in central
+	found org.wildfly.openssl#wildfly-openssl;1.0.7.Final in central
+downloading https://repo1.maven.org/maven2/org/apache/spark/spark-sql-kafka-0-10_2.12/3.5.0/spark-sql-kafka-0-10_2.12-3.5.0.jar ...
+	[SUCCESSFUL ] org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.0!spark-sql-kafka-0-10_2.12.jar (227ms)
+downloading https://repo1.maven.org/maven2/io/delta/delta-spark_2.12/3.2.0/delta-spark_2.12-3.2.0.jar ...
+	[SUCCESSFUL ] io.delta#delta-spark_2.12;3.2.0!delta-spark_2.12.jar (720ms)
+downloading https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.3.4/hadoop-aws-3.3.4.jar ...
+	[SUCCESSFUL ] org.apache.hadoop#hadoop-aws;3.3.4!hadoop-aws.jar (207ms)
+downloading https://repo1.maven.org/maven2/org/apache/spark/spark-token-provider-kafka-0-10_2.12/3.5.0/spark-token-provider-kafka-0-10_2.12-3.5.0.jar ...
+	[SUCCESSFUL ] org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.0!spark-token-provider-kafka-0-10_2.12.jar (128ms)
+downloading https://repo1.maven.org/maven2/org/apache/kafka/kafka-clients/3.4.1/kafka-clients-3.4.1.jar ...
+	[SUCCESSFUL ] org.apache.kafka#kafka-clients;3.4.1!kafka-clients.jar (1050ms)
+downloading https://repo1.maven.org/maven2/com/google/code/findbugs/jsr305/3.0.0/jsr305-3.0.0.jar ...
+	[SUCCESSFUL ] com.google.code.findbugs#jsr305;3.0.0!jsr305.jar (133ms)
+downloading https://repo1.maven.org/maven2/org/apache/commons/commons-pool2/2.11.1/commons-pool2-2.11.1.jar ...
+	[SUCCESSFUL ] org.apache.commons#commons-pool2;2.11.1!commons-pool2.jar (137ms)
+downloading https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-client-runtime/3.3.4/hadoop-client-runtime-3.3.4.jar ...
+	[SUCCESSFUL ] org.apache.hadoop#hadoop-client-runtime;3.3.4!hadoop-client-runtime.jar (3135ms)
+downloading https://repo1.maven.org/maven2/org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar ...
+	[SUCCESSFUL ] org.lz4#lz4-java;1.8.0!lz4-java.jar (285ms)
+downloading https://repo1.maven.org/maven2/org/xerial/snappy/snappy-java/1.1.10.3/snappy-java-1.1.10.3.jar ...
+	[SUCCESSFUL ] org.xerial.snappy#snappy-java;1.1.10.3!snappy-java.jar(bundle) (542ms)
+downloading https://repo1.maven.org/maven2/org/slf4j/slf4j-api/2.0.7/slf4j-api-2.0.7.jar ...
+	[SUCCESSFUL ] org.slf4j#slf4j-api;2.0.7!slf4j-api.jar (139ms)
+downloading https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-client-api/3.3.4/hadoop-client-api-3.3.4.jar ...
+	[SUCCESSFUL ] org.apache.hadoop#hadoop-client-api;3.3.4!hadoop-client-api.jar (2278ms)
+downloading https://repo1.maven.org/maven2/commons-logging/commons-logging/1.1.3/commons-logging-1.1.3.jar ...
+	[SUCCESSFUL ] commons-logging#commons-logging;1.1.3!commons-logging.jar (129ms)
+downloading https://repo1.maven.org/maven2/io/delta/delta-storage/3.2.0/delta-storage-3.2.0.jar ...
+	[SUCCESSFUL ] io.delta#delta-storage;3.2.0!delta-storage.jar (124ms)
+downloading https://repo1.maven.org/maven2/org/antlr/antlr4-runtime/4.9.3/antlr4-runtime-4.9.3.jar ...
+	[SUCCESSFUL ] org.antlr#antlr4-runtime;4.9.3!antlr4-runtime.jar (141ms)
+downloading https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.jar ...
+	[SUCCESSFUL ] com.amazonaws#aws-java-sdk-bundle;1.12.262!aws-java-sdk-bundle.jar (25397ms)
+downloading https://repo1.maven.org/maven2/org/wildfly/openssl/wildfly-openssl/1.0.7.Final/wildfly-openssl-1.0.7.Final.jar ...
+	[SUCCESSFUL ] org.wildfly.openssl#wildfly-openssl;1.0.7.Final!wildfly-openssl.jar (160ms)
+:: resolution report :: resolve 13335ms :: artifacts dl 34989ms
+	:: modules in use:
+	com.amazonaws#aws-java-sdk-bundle;1.12.262 from central in [default]
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	commons-logging#commons-logging;1.1.3 from central in [default]
+	io.delta#delta-spark_2.12;3.2.0 from central in [default]
+	io.delta#delta-storage;3.2.0 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	org.apache.commons#commons-pool2;2.11.1 from central in [default]
+	org.apache.hadoop#hadoop-aws;3.3.4 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.3.4 from central in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.3.4 from central in [default]
+	org.apache.kafka#kafka-clients;3.4.1 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.0 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.0 from central in [default]
+	org.lz4#lz4-java;1.8.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.7 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.0.7.Final from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.3 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   17  |   17  |   17  |   0   ||   17  |   17  |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-310601dd-bcde-441d-ba0c-d1bf297e7ca2
+	confs: [default]
+	17 artifacts copied, 0 already retrieved (338510kB/565ms)
+26/12/19 15:55:04 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/19 15:55:04 INFO SparkContext: Running Spark version 3.5.0
+26/12/19 15:55:04 INFO SparkContext: OS info Linux, 7.0.14-linuxkit, aarch64
+26/12/19 15:55:04 INFO SparkContext: Java version 17.0.8.1
+26/12/19 15:55:04 INFO ResourceUtils: ==============================================================
+26/12/19 15:55:04 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/19 15:55:04 INFO ResourceUtils: ==============================================================
+26/12/19 15:55:04 INFO SparkContext: Submitted application: fastfood-partie5-streaming
+26/12/19 15:55:04 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 900, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/19 15:55:04 INFO ResourceProfile: Limiting resource is cpu
+26/12/19 15:55:04 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/19 15:55:04 INFO SecurityManager: Changing view acls to: jovyan
+26/12/19 15:55:04 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/19 15:55:04 INFO SecurityManager: Changing view acls groups to: 
+26/12/19 15:55:04 INFO SecurityManager: Changing modify acls groups to: 
+26/12/19 15:55:04 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan; groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY
+26/12/19 15:55:05 INFO Utils: Successfully started service 'sparkDriver' on port 36985.
+26/12/19 15:55:05 INFO SparkEnv: Registering MapOutputTracker
+26/12/19 15:55:05 INFO SparkEnv: Registering BlockManagerMaster
+26/12/19 15:55:05 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/19 15:55:05 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/19 15:55:05 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/19 15:55:05 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-303b47a2-4d07-4731-aa34-0c597d3f0902
+26/12/19 15:55:05 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/19 15:55:05 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/19 15:55:05 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/19 15:55:05 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/19 15:55:05 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar at spark://jupyter:36985/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/io.delta_delta-spark_2.12-3.2.0.jar at spark://jupyter:36985/jars/io.delta_delta-spark_2.12-3.2.0.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at spark://jupyter:36985/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar at spark://jupyter:36985/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar at spark://jupyter:36985/jars/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar at spark://jupyter:36985/jars/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar at spark://jupyter:36985/jars/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar at spark://jupyter:36985/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar at spark://jupyter:36985/jars/org.lz4_lz4-java-1.8.0.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar at spark://jupyter:36985/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar at spark://jupyter:36985/jars/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar at spark://jupyter:36985/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar at spark://jupyter:36985/jars/commons-logging_commons-logging-1.1.3.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/io.delta_delta-storage-3.2.0.jar at spark://jupyter:36985/jars/io.delta_delta-storage-3.2.0.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://jupyter:36985/jars/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at spark://jupyter:36985/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at spark://jupyter:36985/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO SparkContext: Added file file:///home/jovyan/jobs/common.py at spark://jupyter:36985/files/common.py with timestamp 1797695704901
+26/12/19 15:55:05 INFO Utils: Copying /home/jovyan/jobs/common.py to /tmp/spark-a5973381-5904-4697-9260-1e4f5579db4e/userFiles-c75146f2-e9eb-4a86-a1a4-291e12c4408b/common.py
+26/12/19 15:55:05 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar at spark://jupyter:36985/files/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar to /tmp/spark-a5973381-5904-4697-9260-1e4f5579db4e/userFiles-c75146f2-e9eb-4a86-a1a4-291e12c4408b/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar
+26/12/19 15:55:05 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/io.delta_delta-spark_2.12-3.2.0.jar at spark://jupyter:36985/files/io.delta_delta-spark_2.12-3.2.0.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/io.delta_delta-spark_2.12-3.2.0.jar to /tmp/spark-a5973381-5904-4697-9260-1e4f5579db4e/userFiles-c75146f2-e9eb-4a86-a1a4-291e12c4408b/io.delta_delta-spark_2.12-3.2.0.jar
+26/12/19 15:55:05 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at spark://jupyter:36985/files/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar to /tmp/spark-a5973381-5904-4697-9260-1e4f5579db4e/userFiles-c75146f2-e9eb-4a86-a1a4-291e12c4408b/org.apache.hadoop_hadoop-aws-3.3.4.jar
+26/12/19 15:55:05 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar at spark://jupyter:36985/files/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar to /tmp/spark-a5973381-5904-4697-9260-1e4f5579db4e/userFiles-c75146f2-e9eb-4a86-a1a4-291e12c4408b/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar
+26/12/19 15:55:05 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar at spark://jupyter:36985/files/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar to /tmp/spark-a5973381-5904-4697-9260-1e4f5579db4e/userFiles-c75146f2-e9eb-4a86-a1a4-291e12c4408b/org.apache.kafka_kafka-clients-3.4.1.jar
+26/12/19 15:55:05 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar at spark://jupyter:36985/files/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar to /tmp/spark-a5973381-5904-4697-9260-1e4f5579db4e/userFiles-c75146f2-e9eb-4a86-a1a4-291e12c4408b/com.google.code.findbugs_jsr305-3.0.0.jar
+26/12/19 15:55:05 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar at spark://jupyter:36985/files/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar to /tmp/spark-a5973381-5904-4697-9260-1e4f5579db4e/userFiles-c75146f2-e9eb-4a86-a1a4-291e12c4408b/org.apache.commons_commons-pool2-2.11.1.jar
+26/12/19 15:55:05 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar at spark://jupyter:36985/files/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar to /tmp/spark-a5973381-5904-4697-9260-1e4f5579db4e/userFiles-c75146f2-e9eb-4a86-a1a4-291e12c4408b/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar
+26/12/19 15:55:05 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar at spark://jupyter:36985/files/org.lz4_lz4-java-1.8.0.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar to /tmp/spark-a5973381-5904-4697-9260-1e4f5579db4e/userFiles-c75146f2-e9eb-4a86-a1a4-291e12c4408b/org.lz4_lz4-java-1.8.0.jar
+26/12/19 15:55:05 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar at spark://jupyter:36985/files/org.xerial.snappy_snappy-java-1.1.10.3.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar to /tmp/spark-a5973381-5904-4697-9260-1e4f5579db4e/userFiles-c75146f2-e9eb-4a86-a1a4-291e12c4408b/org.xerial.snappy_snappy-java-1.1.10.3.jar
+26/12/19 15:55:05 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar at spark://jupyter:36985/files/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar to /tmp/spark-a5973381-5904-4697-9260-1e4f5579db4e/userFiles-c75146f2-e9eb-4a86-a1a4-291e12c4408b/org.slf4j_slf4j-api-2.0.7.jar
+26/12/19 15:55:05 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar at spark://jupyter:36985/files/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar to /tmp/spark-a5973381-5904-4697-9260-1e4f5579db4e/userFiles-c75146f2-e9eb-4a86-a1a4-291e12c4408b/org.apache.hadoop_hadoop-client-api-3.3.4.jar
+26/12/19 15:55:05 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar at spark://jupyter:36985/files/commons-logging_commons-logging-1.1.3.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar to /tmp/spark-a5973381-5904-4697-9260-1e4f5579db4e/userFiles-c75146f2-e9eb-4a86-a1a4-291e12c4408b/commons-logging_commons-logging-1.1.3.jar
+26/12/19 15:55:05 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/io.delta_delta-storage-3.2.0.jar at spark://jupyter:36985/files/io.delta_delta-storage-3.2.0.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/io.delta_delta-storage-3.2.0.jar to /tmp/spark-a5973381-5904-4697-9260-1e4f5579db4e/userFiles-c75146f2-e9eb-4a86-a1a4-291e12c4408b/io.delta_delta-storage-3.2.0.jar
+26/12/19 15:55:05 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://jupyter:36985/files/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar to /tmp/spark-a5973381-5904-4697-9260-1e4f5579db4e/userFiles-c75146f2-e9eb-4a86-a1a4-291e12c4408b/org.antlr_antlr4-runtime-4.9.3.jar
+26/12/19 15:55:05 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at spark://jupyter:36985/files/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar to /tmp/spark-a5973381-5904-4697-9260-1e4f5579db4e/userFiles-c75146f2-e9eb-4a86-a1a4-291e12c4408b/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar
+26/12/19 15:55:05 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at spark://jupyter:36985/files/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1797695704901
+26/12/19 15:55:05 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar to /tmp/spark-a5973381-5904-4697-9260-1e4f5579db4e/userFiles-c75146f2-e9eb-4a86-a1a4-291e12c4408b/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar
+26/12/19 15:55:05 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/19 15:55:05 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.4:7077 after 8 ms (0 ms spent in bootstraps)
+26/12/19 15:55:05 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261219155505-0000
+26/12/19 15:55:05 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 34051.
+26/12/19 15:55:05 INFO NettyBlockTransferService: Server created on jupyter 0.0.0.0:34051
+26/12/19 15:55:05 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/19 15:55:05 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, jupyter, 34051, None)
+26/12/19 15:55:05 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261219155505-0000/0 on worker-20261219155351-172.18.0.7-43765 (172.18.0.7:43765) with 2 core(s)
+26/12/19 15:55:05 INFO StandaloneSchedulerBackend: Granted executor ID app-20261219155505-0000/0 on hostPort 172.18.0.7:43765 with 2 core(s), 900.0 MiB RAM
+26/12/19 15:55:05 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261219155505-0000/1 on worker-20261219155351-172.18.0.6-45823 (172.18.0.6:45823) with 2 core(s)
+26/12/19 15:55:05 INFO StandaloneSchedulerBackend: Granted executor ID app-20261219155505-0000/1 on hostPort 172.18.0.6:45823 with 2 core(s), 900.0 MiB RAM
+26/12/19 15:55:05 INFO BlockManagerMasterEndpoint: Registering block manager jupyter:34051 with 434.4 MiB RAM, BlockManagerId(driver, jupyter, 34051, None)
+26/12/19 15:55:05 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, jupyter, 34051, None)
+26/12/19 15:55:05 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, jupyter, 34051, None)
+26/12/19 15:55:05 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261219155505-0000/0 is now RUNNING
+26/12/19 15:55:05 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/19 15:55:05 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261219155505-0000/1 is now RUNNING
+Spark 3.5.0 | master spark://spark-master:7077
+26/12/19 15:55:06 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-4aa6ffb7-aff9-4a2e-b748-0a82686cabca. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
+26/12/19 15:55:06 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/19 15:55:07 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+26/12/19 15:55:07 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/19 15:55:08 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/19 15:55:09 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/19 15:55:09 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-9a569091-236b-43b0-8996-71e51abf70bc. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
+26/12/19 15:55:09 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/19 15:55:09 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/19 15:55:09 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-b4ab40d9-6528-4f2a-8e34-3f8ca845e01e. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
+26/12/19 15:55:09 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/19 15:55:09 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+-------------------------------------------
+Batch: 0
+-------------------------------------------
+-------------------------------------------
+Batch: 0
+-------------------------------------------
+-------------------------------------------
+Batch: 0
+-------------------------------------------
++----+------+-----+
+|city|status|count|
++----+------+-----+
++----+------+-----+
+
++-----------------+------+---------+----------+----------+-------------------+---------------+------------+
+|order_id         |city  |status   |amount_mad|courier_id|event_time         |kafka_partition|kafka_offset|
++-----------------+------+---------+----------+----------+-------------------+---------------+------------+
+|ORD-191554-000584|Tanger|PICKED_UP|279.29    |L-TAN-06  |2026-12-19 15:55:07|0              |395         |
++-----------------+------+---------+----------+----------+-------------------+---------------+------------+
+
++-------------------+-------------------+------+-----+
+|debut              |fin                |city  |count|
++-------------------+-------------------+------+-----+
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Tanger|1    |
++-------------------+-------------------+------+-----+
+
+[WATERMARK] batch=0 lignes=1 max_event_time=2026-12-19T15:55:09.000Z watermark=1970-01-01T00:00:00.000Z rejetees_car_trop_en_retard=0
+[BRONZE] batch=0 lignes_ecrites=0
+-------------------------------------------
+Batch: 1
+-------------------------------------------
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+|order_id         |city      |status   |amount_mad|courier_id|event_time         |kafka_partition|kafka_offset|
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+|ORD-191554-000961|Casablanca|CREATED  |374.69    |L-CAS-05  |2026-12-19 15:55:07|2              |385         |
+|ORD-191554-000964|Casablanca|CREATED  |370.74    |L-CAS-04  |2026-12-19 15:55:08|2              |386         |
+|ORD-191554-000152|Rabat     |PICKED_UP|77.46     |L-RAB-06  |2026-12-19 15:55:08|2              |387         |
+|ORD-191554-000047|Marrakech |PICKED_UP|432.36    |L-MAR-03  |2026-12-19 15:55:08|2              |388         |
+|ORD-191554-000965|Marrakech |CREATED  |383.1     |L-MAR-02  |2026-12-19 15:55:08|2              |389         |
+|ORD-191554-000966|Tanger    |CREATED  |296.95    |L-TAN-06  |2026-12-19 15:55:08|2              |390         |
+|ORD-191554-000507|Rabat     |PICKED_UP|432.54    |L-RAB-03  |2026-12-19 15:55:08|2              |391         |
+|ORD-191554-000501|Marrakech |PICKED_UP|137.11    |L-MAR-02  |2026-12-19 15:55:08|2              |392         |
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 1
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Marrakech |24   |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Tanger    |35   |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Casablanca|30   |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Rabat     |28   |
++-------------------+-------------------+----------+-----+
+
+-------------------------------------------
+Batch: 1
+-------------------------------------------
++----------+---------+-----+
+|city      |status   |count|
++----------+---------+-----+
+|Casablanca|CANCELLED|4    |
+|Casablanca|CREATED  |12   |
+|Casablanca|PICKED_UP|15   |
+|Marrakech |CANCELLED|1    |
+|Marrakech |CREATED  |6    |
+|Marrakech |PICKED_UP|17   |
+|Rabat     |CANCELLED|2    |
+|Rabat     |CREATED  |11   |
+|Rabat     |PICKED_UP|15   |
+|Tanger    |CANCELLED|4    |
+|Tanger    |CREATED  |14   |
+|Tanger    |PICKED_UP|18   |
++----------+---------+-----+
+
+[WATERMARK] batch=1 lignes=116 max_event_time=2026-12-19T15:55:14.000Z watermark=2026-12-19T15:45:09.000Z rejetees_car_trop_en_retard=0
+[BRONZE] batch=1 lignes_ecrites=119
+-------------------------------------------
+Batch: 2
+-------------------------------------------
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+|order_id         |city      |status   |amount_mad|courier_id|event_time         |kafka_partition|kafka_offset|
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+|ORD-191554-000463|Marrakech |PICKED_UP|248.97    |L-MAR-02  |2026-12-19 15:55:15|2              |425         |
+|ORD-191554-000258|Casablanca|CANCELLED|103.38    |L-CAS-04  |2026-12-19 15:55:15|2              |426         |
+|ORD-191554-001018|Marrakech |CREATED  |306.61    |L-MAR-03  |2026-12-19 15:55:15|2              |427         |
+|ORD-191554-001020|Tanger    |CREATED  |424.83    |L-TAN-06  |2026-12-19 15:55:15|2              |428         |
+|ORD-191554-001021|Tanger    |CREATED  |284.15    |L-TAN-01  |2026-12-19 15:55:15|2              |429         |
+|ORD-191554-001024|Marrakech |CREATED  |222.27    |L-MAR-03  |2026-12-19 15:55:16|2              |430         |
+|ORD-191554-000770|Casablanca|PICKED_UP|52.26     |L-CAS-04  |2026-12-19 15:55:16|2              |431         |
+|ORD-191554-000215|Marrakech |PICKED_UP|109.19    |L-MAR-03  |2026-12-19 15:55:16|2              |432         |
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 2
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Marrakech |100  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Tanger    |108  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Casablanca|101  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Rabat     |100  |
++-------------------+-------------------+----------+-----+
+
+-------------------------------------------
+Batch: 2
+-------------------------------------------
++----------+---------+-----+
+|city      |status   |count|
++----------+---------+-----+
+|Casablanca|CANCELLED|9    |
+|Casablanca|CREATED  |46   |
+|Casablanca|PICKED_UP|47   |
+|Marrakech |CANCELLED|4    |
+|Marrakech |CREATED  |41   |
+|Marrakech |PICKED_UP|55   |
+|Rabat     |CANCELLED|9    |
+|Rabat     |CREATED  |34   |
+|Rabat     |PICKED_UP|57   |
+|Tanger    |CANCELLED|8    |
+|Tanger    |CREATED  |41   |
+|Tanger    |PICKED_UP|60   |
++----------+---------+-----+
+
+[WATERMARK] batch=2 lignes=292 max_event_time=2026-12-19T15:55:29.000Z watermark=2026-12-19T15:45:14.000Z rejetees_car_trop_en_retard=0
+[BRONZE] batch=2 lignes_ecrites=292
+-------------------------------------------
+Batch: 3
+-------------------------------------------
++-----------------+---------+---------+----------+----------+-------------------+---------------+------------+
+|order_id         |city     |status   |amount_mad|courier_id|event_time         |kafka_partition|kafka_offset|
++-----------------+---------+---------+----------+----------+-------------------+---------------+------------+
+|ORD-191554-001135|Rabat    |CREATED  |266.75    |L-RAB-03  |2026-12-19 15:55:30|2              |515         |
+|ORD-191554-000415|Marrakech|PICKED_UP|29.57     |L-MAR-03  |2026-12-19 15:55:30|2              |516         |
+|ORD-191554-000114|Tanger   |PICKED_UP|284.78    |L-TAN-01  |2026-12-19 15:55:30|2              |517         |
+|ORD-191554-001139|Tanger   |CREATED  |238.58    |L-TAN-01  |2026-12-19 15:55:30|2              |518         |
+|ORD-191554-000552|Rabat    |CANCELLED|152.24    |L-RAB-01  |2026-12-19 15:55:30|2              |519         |
+|ORD-191554-000552|Rabat    |CANCELLED|152.24    |L-RAB-01  |2026-12-19 15:55:30|2              |520         |
+|ORD-191554-001141|Tanger   |CREATED  |157.36    |L-TAN-06  |2026-12-19 15:55:31|2              |521         |
+|ORD-191554-001142|Marrakech|CREATED  |85.29     |L-MAR-03  |2026-12-19 15:55:31|2              |522         |
++-----------------+---------+---------+----------+----------+-------------------+---------------+------------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 3
+-------------------------------------------
++----------+---------+-----+
+|city      |status   |count|
++----------+---------+-----+
+|Casablanca|CANCELLED|15   |
+|Casablanca|CREATED  |73   |
+|Casablanca|PICKED_UP|90   |
+|Marrakech |CANCELLED|8    |
+|Marrakech |CREATED  |60   |
+|Marrakech |PICKED_UP|99   |
+|Rabat     |CANCELLED|11   |
+|Rabat     |CREATED  |55   |
+|Rabat     |PICKED_UP|107  |
+|Tanger    |CANCELLED|13   |
+|Tanger    |CREATED  |62   |
+|Tanger    |PICKED_UP|109  |
++----------+---------+-----+
+
+-------------------------------------------
+Batch: 3
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Marrakech |167  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Tanger    |182  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Casablanca|177  |
+|2026-12-19 15:50:00|2026-12-19 15:55:00|Tanger    |1    |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Rabat     |173  |
++-------------------+-------------------+----------+-----+
+
+[WATERMARK] batch=3 lignes=291 max_event_time=2026-12-19T15:55:44.000Z watermark=2026-12-19T15:45:29.000Z rejetees_car_trop_en_retard=0
+[BRONZE] batch=3 lignes_ecrites=291
+-------------------------------------------
+Batch: 4
+-------------------------------------------
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+|order_id         |city      |status   |amount_mad|courier_id|event_time         |kafka_partition|kafka_offset|
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+|ORD-191554-001229|Rabat     |CREATED  |283.93    |L-RAB-03  |2026-12-19 15:55:45|2              |597         |
+|ORD-191554-000221|Casablanca|PICKED_UP|437.83    |L-CAS-03  |2026-12-19 15:55:45|2              |598         |
+|ORD-191554-000216|Marrakech |PICKED_UP|471.51    |L-MAR-03  |2026-12-19 15:55:45|2              |599         |
+|ORD-191554-000964|Casablanca|PICKED_UP|370.74    |L-CAS-04  |2026-12-19 15:55:46|2              |600         |
+|ORD-191554-001236|Tanger    |CREATED  |291.8     |L-TAN-02  |2026-12-19 15:55:46|2              |601         |
+|ORD-191554-001237|Casablanca|CREATED  |199.37    |L-CAS-04  |2026-12-19 15:55:46|2              |602         |
+|ORD-191554-000515|Casablanca|PICKED_UP|492.85    |L-CAS-03  |2026-12-19 15:55:47|2              |603         |
+|ORD-191554-000855|Marrakech |PICKED_UP|384.22    |L-MAR-02  |2026-12-19 15:55:47|2              |604         |
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 4
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Marrakech |251  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Tanger    |250  |
+|2026-12-19 15:50:00|2026-12-19 15:55:00|Marrakech |1    |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Casablanca|253  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Rabat     |240  |
++-------------------+-------------------+----------+-----+
+
+-------------------------------------------
+Batch: 4
+-------------------------------------------
++----------+---------+-----+
+|city      |status   |count|
++----------+---------+-----+
+|Casablanca|CANCELLED|19   |
+|Casablanca|CREATED  |101  |
+|Casablanca|DELIVERED|4    |
+|Casablanca|PICKED_UP|130  |
+|Marrakech |CANCELLED|11   |
+|Marrakech |CREATED  |100  |
+|Marrakech |DELIVERED|2    |
+|Marrakech |PICKED_UP|139  |
+|Rabat     |CANCELLED|14   |
+|Rabat     |CREATED  |84   |
+|Rabat     |DELIVERED|2    |
+|Rabat     |PICKED_UP|140  |
+|Tanger    |CANCELLED|17   |
+|Tanger    |CREATED  |87   |
+|Tanger    |DELIVERED|2    |
+|Tanger    |PICKED_UP|146  |
++----------+---------+-----+
+
+[WATERMARK] batch=4 lignes=296 max_event_time=2026-12-19T15:55:59.000Z watermark=2026-12-19T15:45:44.000Z rejetees_car_trop_en_retard=0
+[BRONZE] batch=4 lignes_ecrites=296
+-------------------------------------------
+Batch: 5
+-------------------------------------------
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+|order_id         |city      |status   |amount_mad|courier_id|event_time         |kafka_partition|kafka_offset|
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+|ORD-191554-001350|Marrakech |CREATED  |54.58     |L-MAR-03  |2026-12-19 15:56:00|2              |697         |
+|ORD-191554-000592|Rabat     |CREATED  |450.69    |L-RAB-06  |2026-12-19 15:54:37|2              |698         |
+|ORD-191554-000772|Casablanca|PICKED_UP|181.82    |L-CAS-04  |2026-12-19 15:56:00|2              |699         |
+|ORD-191554-000534|Tanger    |PICKED_UP|433.95    |L-TAN-02  |2026-12-19 15:56:00|2              |700         |
+|ORD-191554-000841|Marrakech |PICKED_UP|160.19    |L-MAR-02  |2026-12-19 15:56:00|2              |701         |
+|ORD-191554-000767|Casablanca|PICKED_UP|281.55    |L-CAS-05  |2026-12-19 15:56:00|2              |702         |
+|ORD-191554-001353|Tanger    |CREATED  |263.9     |L-TAN-06  |2026-12-19 15:56:00|2              |703         |
+|ORD-191554-001354|Tanger    |CREATED  |186.98    |L-TAN-02  |2026-12-19 15:56:00|2              |704         |
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 5
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Marrakech |333  |
+|2026-12-19 15:50:00|2026-12-19 15:55:00|Rabat     |1    |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Tanger    |323  |
+|2026-12-19 15:50:00|2026-12-19 15:55:00|Casablanca|1    |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Casablanca|318  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Rabat     |311  |
++-------------------+-------------------+----------+-----+
+
+-------------------------------------------
+Batch: 5
+-------------------------------------------
++----------+---------+-----+
+|city      |status   |count|
++----------+---------+-----+
+|Casablanca|CANCELLED|20   |
+|Casablanca|CREATED  |126  |
+|Casablanca|DELIVERED|8    |
+|Casablanca|PICKED_UP|166  |
+|Marrakech |CANCELLED|15   |
+|Marrakech |CREATED  |132  |
+|Marrakech |DELIVERED|9    |
+|Marrakech |PICKED_UP|178  |
+|Rabat     |CANCELLED|14   |
+|Rabat     |CREATED  |120  |
+|Rabat     |DELIVERED|4    |
+|Rabat     |PICKED_UP|174  |
+|Tanger    |CANCELLED|20   |
+|Tanger    |CREATED  |119  |
+|Tanger    |DELIVERED|7    |
+|Tanger    |PICKED_UP|179  |
++----------+---------+-----+
+
+[WATERMARK] batch=5 lignes=293 max_event_time=2026-12-19T15:56:14.000Z watermark=2026-12-19T15:45:59.000Z rejetees_car_trop_en_retard=0
+[BRONZE] batch=5 lignes_ecrites=293
+-------------------------------------------
+Batch: 6
+-------------------------------------------
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+|order_id         |city      |status   |amount_mad|courier_id|event_time         |kafka_partition|kafka_offset|
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+|ORD-191554-000709|Rabat     |PICKED_UP|251.33    |L-RAB-01  |2026-12-19 15:56:15|2              |786         |
+|ORD-191554-001477|Casablanca|CREATED  |352.32    |L-CAS-05  |2026-12-19 15:56:15|2              |787         |
+|ORD-191554-000933|Casablanca|PICKED_UP|330.22    |L-CAS-03  |2026-12-19 15:56:15|2              |788         |
+|ORD-191554-001261|Casablanca|PICKED_UP|241.01    |L-CAS-05  |2026-12-19 15:56:15|2              |789         |
+|ORD-191554-001482|Casablanca|CREATED  |474.76    |L-CAS-05  |2026-12-19 15:56:16|2              |790         |
+|ORD-191554-001483|Tanger    |CREATED  |431.07    |L-TAN-02  |2026-12-19 15:56:16|2              |791         |
+|ORD-191554-001133|Casablanca|PICKED_UP|323.72    |L-CAS-05  |2026-12-19 15:56:16|2              |792         |
+|ORD-191554-001289|Marrakech |PICKED_UP|431.57    |L-MAR-03  |2026-12-19 15:56:16|2              |793         |
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 6
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Marrakech |399  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Tanger    |400  |
+|2026-12-19 15:50:00|2026-12-19 15:55:00|Marrakech |2    |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Casablanca|410  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Rabat     |379  |
++-------------------+-------------------+----------+-----+
+
+-------------------------------------------
+Batch: 6
+-------------------------------------------
++----------+---------+-----+
+|city      |status   |count|
++----------+---------+-----+
+|Casablanca|CANCELLED|26   |
+|Casablanca|CREATED  |165  |
+|Casablanca|DELIVERED|15   |
+|Casablanca|PICKED_UP|206  |
+|Marrakech |CANCELLED|19   |
+|Marrakech |CREATED  |157  |
+|Marrakech |DELIVERED|21   |
+|Marrakech |PICKED_UP|204  |
+|Rabat     |CANCELLED|17   |
+|Rabat     |CREATED  |148  |
+|Rabat     |DELIVERED|7    |
+|Rabat     |PICKED_UP|208  |
+|Tanger    |CANCELLED|24   |
+|Tanger    |CREATED  |159  |
+|Tanger    |DELIVERED|12   |
+|Tanger    |PICKED_UP|207  |
++----------+---------+-----+
+
+[WATERMARK] batch=6 lignes=304 max_event_time=2026-12-19T15:56:29.000Z watermark=2026-12-19T15:46:14.000Z rejetees_car_trop_en_retard=0
+[BRONZE] batch=6 lignes_ecrites=304
+-------------------------------------------
+Batch: 7
+-------------------------------------------
++-----------------+----------+-------+----------+----------+-------------------+---------------+------------+
+|order_id         |city      |status |amount_mad|courier_id|event_time         |kafka_partition|kafka_offset|
++-----------------+----------+-------+----------+----------+-------------------+---------------+------------+
+|ORD-191554-001607|Tanger    |CREATED|428.05    |L-TAN-01  |2026-12-19 15:56:30|2              |891         |
+|ORD-191554-001610|Casablanca|CREATED|125.67    |L-CAS-04  |2026-12-19 15:56:30|2              |892         |
+|ORD-191554-001611|Casablanca|CREATED|487.27    |L-CAS-05  |2026-12-19 15:56:30|2              |893         |
+|ORD-191554-001613|Tanger    |CREATED|164.32    |L-TAN-06  |2026-12-19 15:56:30|2              |894         |
+|ORD-191554-001614|Tanger    |CREATED|314.22    |L-TAN-02  |2026-12-19 15:56:30|2              |895         |
+|ORD-191554-001614|Tanger    |CREATED|314.22    |L-TAN-02  |2026-12-19 15:56:30|2              |896         |
+|ORD-191554-001615|Rabat     |CREATED|212.75    |L-RAB-06  |2026-12-19 15:56:30|2              |897         |
+|ORD-191554-001616|Tanger    |CREATED|456.19    |L-TAN-06  |2026-12-19 15:56:30|2              |898         |
++-----------------+----------+-------+----------+----------+-------------------+---------------+------------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 7
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Marrakech |474  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Tanger    |471  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Casablanca|480  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Rabat     |453  |
++-------------------+-------------------+----------+-----+
+
+-------------------------------------------
+Batch: 7
+-------------------------------------------
++----------+---------+-----+
+|city      |status   |count|
++----------+---------+-----+
+|Casablanca|CANCELLED|30   |
+|Casablanca|CREATED  |198  |
+|Casablanca|DELIVERED|22   |
+|Casablanca|PICKED_UP|232  |
+|Marrakech |CANCELLED|22   |
+|Marrakech |CREATED  |187  |
+|Marrakech |DELIVERED|35   |
+|Marrakech |PICKED_UP|232  |
+|Rabat     |CANCELLED|20   |
+|Rabat     |CREATED  |184  |
+|Rabat     |DELIVERED|16   |
+|Rabat     |PICKED_UP|234  |
+|Tanger    |CANCELLED|27   |
+|Tanger    |CREATED  |197  |
+|Tanger    |DELIVERED|20   |
+|Tanger    |PICKED_UP|229  |
++----------+---------+-----+
+
+[WATERMARK] batch=7 lignes=290 max_event_time=2026-12-19T15:56:44.000Z watermark=2026-12-19T15:46:29.000Z rejetees_car_trop_en_retard=0
+[BRONZE] batch=7 lignes_ecrites=290
+-------------------------------------------
+Batch: 8
+-------------------------------------------
++-----------------+----------+-------+----------+----------+-------------------+---------------+------------+
+|order_id         |city      |status |amount_mad|courier_id|event_time         |kafka_partition|kafka_offset|
++-----------------+----------+-------+----------+----------+-------------------+---------------+------------+
+|ORD-191554-001747|Marrakech |CREATED|492.59    |L-MAR-03  |2026-12-19 15:56:45|2              |999         |
+|ORD-191554-001748|Casablanca|CREATED|114.51    |L-CAS-03  |2026-12-19 15:56:45|2              |1000        |
+|ORD-191554-001751|Marrakech |CREATED|306.56    |L-MAR-03  |2026-12-19 15:56:45|2              |1001        |
+|ORD-191554-001752|Marrakech |CREATED|477.46    |L-MAR-03  |2026-12-19 15:56:45|2              |1002        |
+|ORD-191554-001753|Casablanca|CREATED|193.11    |L-CAS-03  |2026-12-19 15:56:45|2              |1003        |
+|ORD-191554-001754|Tanger    |CREATED|459.61    |L-TAN-02  |2026-12-19 15:56:45|2              |1004        |
+|ORD-191554-001755|Marrakech |CREATED|54.75     |L-MAR-02  |2026-12-19 15:56:45|2              |1005        |
+|ORD-191554-001758|Rabat     |CREATED|423.29    |L-RAB-06  |2026-12-19 15:56:45|2              |1006        |
++-----------------+----------+-------+----------+----------+-------------------+---------------+------------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 8
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Marrakech |539  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Tanger    |552  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Casablanca|553  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Rabat     |523  |
++-------------------+-------------------+----------+-----+
+
+-------------------------------------------
+Batch: 8
+-------------------------------------------
++----------+---------+-----+
+|city      |status   |count|
++----------+---------+-----+
+|Casablanca|CANCELLED|33   |
+|Casablanca|CREATED  |229  |
+|Casablanca|DELIVERED|37   |
+|Casablanca|PICKED_UP|256  |
+|Marrakech |CANCELLED|23   |
+|Marrakech |CREATED  |214  |
+|Marrakech |DELIVERED|46   |
+|Marrakech |PICKED_UP|258  |
+|Rabat     |CANCELLED|22   |
+|Rabat     |CREATED  |215  |
+|Rabat     |DELIVERED|31   |
+|Rabat     |PICKED_UP|256  |
+|Tanger    |CANCELLED|32   |
+|Tanger    |CREATED  |228  |
+|Tanger    |DELIVERED|37   |
+|Tanger    |PICKED_UP|257  |
++----------+---------+-----+
+
+[WATERMARK] batch=8 lignes=289 max_event_time=2026-12-19T15:56:59.000Z watermark=2026-12-19T15:46:44.000Z rejetees_car_trop_en_retard=0
+[BRONZE] batch=8 lignes_ecrites=289
+-------------------------------------------
+Batch: 9
+-------------------------------------------
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+|order_id         |city      |status   |amount_mad|courier_id|event_time         |kafka_partition|kafka_offset|
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+|ORD-191554-001872|Tanger    |CREATED  |27.63     |L-TAN-06  |2026-12-19 15:57:00|2              |1096        |
+|ORD-191554-000287|Marrakech |DELIVERED|388.83    |L-MAR-03  |2026-12-19 15:57:00|2              |1097        |
+|ORD-191554-001874|Casablanca|CREATED  |99.14     |L-CAS-03  |2026-12-19 15:57:00|2              |1098        |
+|ORD-191554-001876|Tanger    |CREATED  |478.18    |L-TAN-02  |2026-12-19 15:57:00|2              |1099        |
+|ORD-191554-001876|Tanger    |CREATED  |478.18    |L-TAN-02  |2026-12-19 15:57:00|2              |1100        |
+|ORD-191554-001877|Rabat     |CREATED  |170.38    |L-RAB-03  |2026-12-19 15:57:00|2              |1101        |
+|ORD-191554-001370|Marrakech |PICKED_UP|247.48    |L-MAR-03  |2026-12-19 15:57:00|2              |1102        |
+|ORD-191554-001420|Rabat     |PICKED_UP|34.07     |L-RAB-03  |2026-12-19 15:57:00|2              |1103        |
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 9
+-------------------------------------------
++----------+---------+-----+
+|city      |status   |count|
++----------+---------+-----+
+|Casablanca|CANCELLED|36   |
+|Casablanca|CREATED  |261  |
+|Casablanca|DELIVERED|50   |
+|Casablanca|PICKED_UP|289  |
+|Marrakech |CANCELLED|24   |
+|Marrakech |CREATED  |243  |
+|Marrakech |DELIVERED|67   |
+|Marrakech |PICKED_UP|277  |
+|Rabat     |CANCELLED|26   |
+|Rabat     |CREATED  |240  |
+|Rabat     |DELIVERED|54   |
+|Rabat     |PICKED_UP|281  |
+|Tanger    |CANCELLED|34   |
+|Tanger    |CREATED  |248  |
+|Tanger    |DELIVERED|44   |
+|Tanger    |PICKED_UP|286  |
++----------+---------+-----+
+
+-------------------------------------------
+Batch: 9
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Marrakech |609  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Tanger    |610  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Casablanca|634  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Rabat     |600  |
++-------------------+-------------------+----------+-----+
+
+[WATERMARK] batch=9 lignes=286 max_event_time=2026-12-19T15:57:14.000Z watermark=2026-12-19T15:46:59.000Z rejetees_car_trop_en_retard=0
+[BRONZE] batch=9 lignes_ecrites=286
+-------------------------------------------
+Batch: 10
+-------------------------------------------
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+|order_id         |city      |status   |amount_mad|courier_id|event_time         |kafka_partition|kafka_offset|
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+|ORD-191554-001980|Rabat     |CREATED  |341.4     |L-RAB-03  |2026-12-19 15:57:15|2              |1200        |
+|ORD-191554-001983|Marrakech |CREATED  |421.24    |L-MAR-02  |2026-12-19 15:57:15|2              |1201        |
+|ORD-191554-001984|Marrakech |CREATED  |303.64    |L-MAR-02  |2026-12-19 15:57:15|2              |1202        |
+|ORD-191554-001299|Rabat     |PICKED_UP|41.57     |L-RAB-03  |2026-12-19 15:57:15|2              |1203        |
+|ORD-191554-001754|Tanger    |CANCELLED|459.61    |L-TAN-02  |2026-12-19 15:57:16|2              |1204        |
+|ORD-191554-001916|Marrakech |CANCELLED|234.47    |L-MAR-02  |2026-12-19 15:57:16|2              |1205        |
+|ORD-191554-000101|Casablanca|DELIVERED|374.67    |L-CAS-04  |2026-12-19 15:57:16|2              |1206        |
+|ORD-191554-000001|Marrakech |DELIVERED|485.71    |L-MAR-03  |2026-12-19 15:57:16|2              |1207        |
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 10
+-------------------------------------------
+-------------------------------------------
+Batch: 10
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Marrakech |696  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Tanger    |684  |
+|2026-12-19 15:50:00|2026-12-19 15:55:00|Rabat     |2    |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Casablanca|695  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Rabat     |667  |
++-------------------+-------------------+----------+-----+
+
++----------+---------+-----+
+|city      |status   |count|
++----------+---------+-----+
+|Casablanca|CANCELLED|38   |
+|Casablanca|CREATED  |278  |
+|Casablanca|DELIVERED|68   |
+|Casablanca|PICKED_UP|313  |
+|Marrakech |CANCELLED|33   |
+|Marrakech |CREATED  |265  |
+|Marrakech |DELIVERED|90   |
+|Marrakech |PICKED_UP|310  |
+|Rabat     |CANCELLED|28   |
+|Rabat     |CREATED  |261  |
+|Rabat     |DELIVERED|71   |
+|Rabat     |PICKED_UP|309  |
+|Tanger    |CANCELLED|40   |
+|Tanger    |CREATED  |261  |
+|Tanger    |DELIVERED|68   |
+|Tanger    |PICKED_UP|317  |
++----------+---------+-----+
+
+[WATERMARK] batch=10 lignes=290 max_event_time=2026-12-19T15:57:29.000Z watermark=2026-12-19T15:47:14.000Z rejetees_car_trop_en_retard=0
+[BRONZE] batch=10 lignes_ecrites=290
+-------------------------------------------
+Batch: 11
+-------------------------------------------
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+|order_id         |city      |status   |amount_mad|courier_id|event_time         |kafka_partition|kafka_offset|
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+|ORD-191554-001677|Marrakech |PICKED_UP|431.99    |L-MAR-03  |2026-12-19 15:57:30|2              |1294        |
+|ORD-191554-001392|Rabat     |PICKED_UP|298.54    |L-RAB-06  |2026-12-19 15:57:30|2              |1295        |
+|ORD-191554-000966|Tanger    |DELIVERED|296.95    |L-TAN-06  |2026-12-19 15:57:30|2              |1296        |
+|ORD-191554-002052|Rabat     |CREATED  |63.3      |L-RAB-03  |2026-12-19 15:57:30|2              |1297        |
+|ORD-191554-001341|Casablanca|CREATED  |80.58     |L-CAS-03  |2026-12-19 15:55:58|2              |1298        |
+|ORD-191554-001815|Tanger    |PICKED_UP|300.37    |L-TAN-02  |2026-12-19 15:57:31|2              |1299        |
+|ORD-191554-002065|Casablanca|CREATED  |45.06     |L-CAS-03  |2026-12-19 15:57:31|2              |1300        |
+|ORD-191554-002065|Casablanca|CREATED  |45.06     |L-CAS-03  |2026-12-19 15:57:31|2              |1301        |
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 11
+-------------------------------------------
++----------+---------+-----+
+|city      |status   |count|
++----------+---------+-----+
+|Casablanca|CANCELLED|40   |
+|Casablanca|CREATED  |307  |
+|Casablanca|DELIVERED|84   |
+|Casablanca|PICKED_UP|342  |
+|Marrakech |CANCELLED|35   |
+|Marrakech |CREATED  |287  |
+|Marrakech |DELIVERED|109  |
+|Marrakech |PICKED_UP|342  |
+|Rabat     |CANCELLED|31   |
+|Rabat     |CREATED  |284  |
+|Rabat     |DELIVERED|91   |
+|Rabat     |PICKED_UP|329  |
+|Tanger    |CANCELLED|41   |
+|Tanger    |CREATED  |296  |
+|Tanger    |DELIVERED|88   |
+|Tanger    |PICKED_UP|341  |
++----------+---------+-----+
+
+-------------------------------------------
+Batch: 11
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Marrakech |771  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Tanger    |764  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Casablanca|771  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Rabat     |733  |
++-------------------+-------------------+----------+-----+
+
+[WATERMARK] batch=11 lignes=297 max_event_time=2026-12-19T15:57:44.000Z watermark=2026-12-19T15:47:29.000Z rejetees_car_trop_en_retard=0
+[BRONZE] batch=11 lignes_ecrites=297
+-------------------------------------------
+Batch: 12
+-------------------------------------------
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+|order_id         |city      |status   |amount_mad|courier_id|event_time         |kafka_partition|kafka_offset|
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+|ORD-191554-001897|Marrakech |PICKED_UP|377.75    |L-MAR-03  |2026-12-19 15:57:44|2              |1392        |
+|ORD-191554-002052|Rabat     |CANCELLED|63.3      |L-RAB-03  |2026-12-19 15:57:45|2              |1393        |
+|ORD-191554-000534|Tanger    |DELIVERED|433.95    |L-TAN-02  |2026-12-19 15:57:45|2              |1394        |
+|ORD-191554-001937|Marrakech |PICKED_UP|417.24    |L-MAR-02  |2026-12-19 15:57:45|2              |1395        |
+|ORD-191554-001571|Casablanca|PICKED_UP|463.49    |L-CAS-03  |2026-12-19 15:57:45|2              |1396        |
+|ORD-191554-000816|Rabat     |DELIVERED|37.61     |L-RAB-01  |2026-12-19 15:57:45|2              |1397        |
+|ORD-191554-000114|Tanger    |DELIVERED|284.78    |L-TAN-01  |2026-12-19 15:57:45|2              |1398        |
+|ORD-191554-001501|Rabat     |PICKED_UP|112.9     |L-RAB-06  |2026-12-19 15:57:46|2              |1399        |
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 12
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Marrakech |830  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Tanger    |836  |
+|2026-12-19 15:50:00|2026-12-19 15:55:00|Casablanca|2    |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Casablanca|847  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Rabat     |818  |
++-------------------+-------------------+----------+-----+
+
+-------------------------------------------
+Batch: 12
+-------------------------------------------
++----------+---------+-----+
+|city      |status   |count|
++----------+---------+-----+
+|Casablanca|CANCELLED|43   |
+|Casablanca|CREATED  |332  |
+|Casablanca|DELIVERED|103  |
+|Casablanca|PICKED_UP|372  |
+|Marrakech |CANCELLED|36   |
+|Marrakech |CREATED  |299  |
+|Marrakech |DELIVERED|130  |
+|Marrakech |PICKED_UP|367  |
+|Rabat     |CANCELLED|35   |
+|Rabat     |CREATED  |315  |
+|Rabat     |DELIVERED|114  |
+|Rabat     |PICKED_UP|356  |
+|Tanger    |CANCELLED|41   |
+|Tanger    |CREATED  |316  |
+|Tanger    |DELIVERED|118  |
+|Tanger    |PICKED_UP|363  |
++----------+---------+-----+
+
+[WATERMARK] batch=12 lignes=293 max_event_time=2026-12-19T15:57:59.000Z watermark=2026-12-19T15:47:44.000Z rejetees_car_trop_en_retard=0
+[BRONZE] batch=12 lignes_ecrites=293
+-------------------------------------------
+Batch: 13
+-------------------------------------------
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+|order_id         |city      |status   |amount_mad|courier_id|event_time         |kafka_partition|kafka_offset|
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+|ORD-191554-001656|Rabat     |PICKED_UP|168.02    |L-RAB-01  |2026-12-19 15:58:00|2              |1493        |
+|ORD-191554-002096|Rabat     |PICKED_UP|354.78    |L-RAB-06  |2026-12-19 15:58:00|2              |1494        |
+|ORD-191554-000241|Rabat     |DELIVERED|294.89    |L-RAB-03  |2026-12-19 15:58:00|2              |1495        |
+|ORD-191554-000917|Tanger    |DELIVERED|232.37    |L-TAN-01  |2026-12-19 15:58:00|2              |1496        |
+|ORD-191554-001785|Tanger    |PICKED_UP|483.64    |L-TAN-02  |2026-12-19 15:58:01|2              |1497        |
+|ORD-191554-000774|Casablanca|DELIVERED|208.46    |L-CAS-04  |2026-12-19 15:58:01|2              |1498        |
+|ORD-191554-001747|Marrakech |PICKED_UP|492.59    |L-MAR-03  |2026-12-19 15:58:01|2              |1499        |
+|ORD-191554-001951|Rabat     |PICKED_UP|176.95    |L-RAB-06  |2026-12-19 15:58:01|2              |1500        |
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 13
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Marrakech |905  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Tanger    |910  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Casablanca|913  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Rabat     |891  |
++-------------------+-------------------+----------+-----+
+
+-------------------------------------------
+Batch: 13
+-------------------------------------------
++----------+---------+-----+
+|city      |status   |count|
++----------+---------+-----+
+|Casablanca|CANCELLED|44   |
+|Casablanca|CREATED  |350  |
+|Casablanca|DELIVERED|126  |
+|Casablanca|PICKED_UP|396  |
+|Marrakech |CANCELLED|39   |
+|Marrakech |CREATED  |317  |
+|Marrakech |DELIVERED|159  |
+|Marrakech |PICKED_UP|392  |
+|Rabat     |CANCELLED|36   |
+|Rabat     |CREATED  |327  |
+|Rabat     |DELIVERED|152  |
+|Rabat     |PICKED_UP|378  |
+|Tanger    |CANCELLED|45   |
+|Tanger    |CREATED  |330  |
+|Tanger    |DELIVERED|148  |
+|Tanger    |PICKED_UP|389  |
++----------+---------+-----+
+
+[WATERMARK] batch=13 lignes=288 max_event_time=2026-12-19T15:58:14.000Z watermark=2026-12-19T15:47:59.000Z rejetees_car_trop_en_retard=0
+[BRONZE] batch=13 lignes_ecrites=288
+-------------------------------------------
+Batch: 14
+-------------------------------------------
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+|order_id         |city      |status   |amount_mad|courier_id|event_time         |kafka_partition|kafka_offset|
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+|ORD-191554-000607|Tanger    |DELIVERED|199.59    |L-TAN-02  |2026-12-19 15:58:15|2              |1594        |
+|ORD-191554-001761|Tanger    |PICKED_UP|445.42    |L-TAN-01  |2026-12-19 15:58:15|2              |1595        |
+|ORD-191554-001227|Marrakech |DELIVERED|342.66    |L-MAR-02  |2026-12-19 15:58:15|2              |1596        |
+|ORD-191554-000047|Marrakech |DELIVERED|432.36    |L-MAR-03  |2026-12-19 15:58:15|2              |1597        |
+|ORD-191554-002315|Rabat     |CREATED  |291.18    |L-RAB-06  |2026-12-19 15:58:15|2              |1598        |
+|ORD-191554-000515|Casablanca|DELIVERED|492.85    |L-CAS-03  |2026-12-19 15:58:15|2              |1599        |
+|ORD-191554-000500|Rabat     |DELIVERED|190.95    |L-RAB-01  |2026-12-19 15:58:16|2              |1600        |
+|ORD-191554-000743|Rabat     |DELIVERED|44.27     |L-RAB-06  |2026-12-19 15:58:16|2              |1601        |
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 14
+-------------------------------------------
++----------+---------+-----+
+|city      |status   |count|
++----------+---------+-----+
+|Casablanca|CANCELLED|46   |
+|Casablanca|CREATED  |361  |
+|Casablanca|DELIVERED|166  |
+|Casablanca|PICKED_UP|414  |
+|Marrakech |CANCELLED|42   |
+|Marrakech |CREATED  |335  |
+|Marrakech |DELIVERED|192  |
+|Marrakech |PICKED_UP|410  |
+|Rabat     |CANCELLED|38   |
+|Rabat     |CREATED  |348  |
+|Rabat     |DELIVERED|177  |
+|Rabat     |PICKED_UP|399  |
+|Tanger    |CANCELLED|47   |
+|Tanger    |CREATED  |351  |
+|Tanger    |DELIVERED|180  |
+|Tanger    |PICKED_UP|408  |
++----------+---------+-----+
+
+-------------------------------------------
+Batch: 14
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Marrakech |977  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Tanger    |984  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Casablanca|984  |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Rabat     |960  |
++-------------------+-------------------+----------+-----+
+
+[WATERMARK] batch=14 lignes=286 max_event_time=2026-12-19T15:58:29.000Z watermark=2026-12-19T15:48:14.000Z rejetees_car_trop_en_retard=0
+[BRONZE] batch=14 lignes_ecrites=286
+-------------------------------------------
+Batch: 15
+-------------------------------------------
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+|order_id         |city      |status   |amount_mad|courier_id|event_time         |kafka_partition|kafka_offset|
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+|ORD-191554-001980|Rabat     |PICKED_UP|341.4     |L-RAB-03  |2026-12-19 15:58:30|2              |1686        |
+|ORD-191554-002230|Tanger    |PICKED_UP|180.31    |L-TAN-06  |2026-12-19 15:58:30|2              |1687        |
+|ORD-191554-001929|Tanger    |PICKED_UP|149.04    |L-TAN-02  |2026-12-19 15:58:30|2              |1688        |
+|ORD-191554-001604|Casablanca|DELIVERED|479.9     |L-CAS-03  |2026-12-19 15:58:30|2              |1689        |
+|ORD-191554-002382|Tanger    |CREATED  |121.57    |L-TAN-02  |2026-12-19 15:58:30|2              |1690        |
+|ORD-191554-002252|Tanger    |PICKED_UP|469.0     |L-TAN-06  |2026-12-19 15:58:30|2              |1691        |
+|ORD-191554-002065|Casablanca|PICKED_UP|45.06     |L-CAS-03  |2026-12-19 15:58:30|2              |1692        |
+|ORD-191554-001148|Casablanca|DELIVERED|398.78    |L-CAS-04  |2026-12-19 15:58:31|2              |1693        |
++-----------------+----------+---------+----------+----------+-------------------+---------------+------------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 15
+-------------------------------------------
++----------+---------+-----+
+|city      |status   |count|
++----------+---------+-----+
+|Casablanca|CANCELLED|49   |
+|Casablanca|CREATED  |381  |
+|Casablanca|DELIVERED|203  |
+|Casablanca|PICKED_UP|434  |
+|Marrakech |CANCELLED|43   |
+|Marrakech |CREATED  |366  |
+|Marrakech |DELIVERED|219  |
+|Marrakech |PICKED_UP|421  |
+|Rabat     |CANCELLED|39   |
+|Rabat     |CREATED  |371  |
+|Rabat     |DELIVERED|208  |
+|Rabat     |PICKED_UP|416  |
+|Tanger    |CANCELLED|52   |
+|Tanger    |CREATED  |379  |
+|Tanger    |DELIVERED|204  |
+|Tanger    |PICKED_UP|423  |
++----------+---------+-----+
+
+-------------------------------------------
+Batch: 15
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Marrakech |1047 |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Tanger    |1056 |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Casablanca|1064 |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Rabat     |1032 |
++-------------------+-------------------+----------+-----+
+
+[WATERMARK] batch=15 lignes=294 max_event_time=2026-12-19T15:58:44.000Z watermark=2026-12-19T15:48:29.000Z rejetees_car_trop_en_retard=0
+[BRONZE] batch=15 lignes_ecrites=294
+-------------------------------------------
+Batch: 16
+-------------------------------------------
++-----------------+---------+---------+----------+----------+-------------------+---------------+------------+
+|order_id         |city     |status   |amount_mad|courier_id|event_time         |kafka_partition|kafka_offset|
++-----------------+---------+---------+----------+----------+-------------------+---------------+------------+
+|ORD-191554-000353|Rabat    |DELIVERED|391.7     |L-RAB-03  |2026-12-19 15:58:44|2              |1794        |
+|ORD-191554-001065|Rabat    |DELIVERED|240.36    |L-RAB-01  |2026-12-19 15:58:45|2              |1795        |
+|ORD-191554-000606|Tanger   |DELIVERED|85.88     |L-TAN-06  |2026-12-19 15:58:45|2              |1796        |
+|ORD-191554-000895|Tanger   |DELIVERED|435.04    |L-TAN-01  |2026-12-19 15:58:45|2              |1797        |
+|ORD-191554-001039|Marrakech|DELIVERED|217.29    |L-MAR-03  |2026-12-19 15:58:45|2              |1798        |
+|ORD-191554-001744|Rabat    |DELIVERED|149.19    |L-RAB-06  |2026-12-19 15:58:45|2              |1799        |
+|ORD-191554-002069|Tanger   |PICKED_UP|430.17    |L-TAN-01  |2026-12-19 15:58:46|2              |1800        |
+|ORD-191554-002495|Rabat    |CREATED  |281.32    |L-RAB-03  |2026-12-19 15:58:46|2              |1801        |
++-----------------+---------+---------+----------+----------+-------------------+---------------+------------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 16
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Marrakech |1117 |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Tanger    |1131 |
+|2026-12-19 15:50:00|2026-12-19 15:55:00|Rabat     |3    |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Casablanca|1132 |
+|2026-12-19 15:55:00|2026-12-19 16:00:00|Rabat     |1107 |
++-------------------+-------------------+----------+-----+
+
+-------------------------------------------
+Batch: 16
+-------------------------------------------
++----------+---------+-----+
+|city      |status   |count|
++----------+---------+-----+
+|Casablanca|CANCELLED|50   |
+|Casablanca|CREATED  |400  |
+|Casablanca|DELIVERED|236  |
+|Casablanca|PICKED_UP|449  |
+|Marrakech |CANCELLED|44   |
+|Marrakech |CREATED  |386  |
+|Marrakech |DELIVERED|255  |
+|Marrakech |PICKED_UP|434  |
+|Rabat     |CANCELLED|42   |
+|Rabat     |CREATED  |396  |
+|Rabat     |DELIVERED|231  |
+|Rabat     |PICKED_UP|441  |
+|Tanger    |CANCELLED|55   |
+|Tanger    |CREATED  |403  |
+|Tanger    |DELIVERED|233  |
+|Tanger    |PICKED_UP|442  |
++----------+---------+-----+
+
+[WATERMARK] batch=16 lignes=289 max_event_time=2026-12-19T15:58:59.000Z watermark=2026-12-19T15:48:44.000Z rejetees_car_trop_en_retard=0
+[BRONZE] batch=16 lignes_ecrites=289
+Requêtes arrêtées.

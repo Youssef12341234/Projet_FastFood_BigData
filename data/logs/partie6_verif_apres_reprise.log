@@ -1,0 +1,254 @@
+:: loading settings :: url = jar:file:/usr/local/spark-3.5.0-bin-hadoop3/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /opt/fastfood-data/.ivy2/cache
+The jars for the packages stored in: /opt/fastfood-data/.ivy2/jars
+org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
+io.delta#delta-spark_2.12 added as a dependency
+org.apache.hadoop#hadoop-aws added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-ae81bdc7-7aaf-407c-9170-d44644afe104;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.0 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.0 in central
+	found org.apache.kafka#kafka-clients;3.4.1 in central
+	found org.lz4#lz4-java;1.8.0 in central
+	found org.xerial.snappy#snappy-java;1.1.10.3 in central
+	found org.slf4j#slf4j-api;2.0.7 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.3.4 in central
+	found org.apache.hadoop#hadoop-client-api;3.3.4 in central
+	found commons-logging#commons-logging;1.1.3 in central
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.apache.commons#commons-pool2;2.11.1 in central
+	found io.delta#delta-spark_2.12;3.2.0 in central
+	found io.delta#delta-storage;3.2.0 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+	found org.apache.hadoop#hadoop-aws;3.3.4 in central
+	found com.amazonaws#aws-java-sdk-bundle;1.12.262 in central
+	found org.wildfly.openssl#wildfly-openssl;1.0.7.Final in central
+:: resolution report :: resolve 274ms :: artifacts dl 16ms
+	:: modules in use:
+	com.amazonaws#aws-java-sdk-bundle;1.12.262 from central in [default]
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	commons-logging#commons-logging;1.1.3 from central in [default]
+	io.delta#delta-spark_2.12;3.2.0 from central in [default]
+	io.delta#delta-storage;3.2.0 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	org.apache.commons#commons-pool2;2.11.1 from central in [default]
+	org.apache.hadoop#hadoop-aws;3.3.4 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.3.4 from central in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.3.4 from central in [default]
+	org.apache.kafka#kafka-clients;3.4.1 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.0 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.0 from central in [default]
+	org.lz4#lz4-java;1.8.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.7 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.0.7.Final from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.3 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   17  |   0   |   0   |   0   ||   17  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-ae81bdc7-7aaf-407c-9170-d44644afe104
+	confs: [default]
+	0 artifacts copied, 17 already retrieved (0kB/7ms)
+26/12/19 16:33:50 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/19 16:33:50 INFO SparkContext: Running Spark version 3.5.0
+26/12/19 16:33:50 INFO SparkContext: OS info Linux, 7.0.14-linuxkit, aarch64
+26/12/19 16:33:50 INFO SparkContext: Java version 17.0.8.1
+26/12/19 16:33:50 INFO ResourceUtils: ==============================================================
+26/12/19 16:33:50 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/19 16:33:50 INFO ResourceUtils: ==============================================================
+26/12/19 16:33:50 INFO SparkContext: Submitted application: fastfood-partie6-verification
+26/12/19 16:33:50 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 900, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/19 16:33:50 INFO ResourceProfile: Limiting resource is cpu
+26/12/19 16:33:50 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/19 16:33:50 INFO SecurityManager: Changing view acls to: jovyan
+26/12/19 16:33:50 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/19 16:33:50 INFO SecurityManager: Changing view acls groups to: 
+26/12/19 16:33:50 INFO SecurityManager: Changing modify acls groups to: 
+26/12/19 16:33:50 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan; groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY
+26/12/19 16:33:50 INFO Utils: Successfully started service 'sparkDriver' on port 33187.
+26/12/19 16:33:50 INFO SparkEnv: Registering MapOutputTracker
+26/12/19 16:33:50 INFO SparkEnv: Registering BlockManagerMaster
+26/12/19 16:33:50 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/19 16:33:50 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/19 16:33:50 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/19 16:33:50 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-ac4525b2-e3bb-4a5e-9f06-84069f5f6a3c
+26/12/19 16:33:50 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/19 16:33:50 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/19 16:33:50 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/19 16:33:50 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/19 16:33:50 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar at spark://jupyter:33187/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar with timestamp 1797698030606
+26/12/19 16:33:50 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/io.delta_delta-spark_2.12-3.2.0.jar at spark://jupyter:33187/jars/io.delta_delta-spark_2.12-3.2.0.jar with timestamp 1797698030606
+26/12/19 16:33:50 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at spark://jupyter:33187/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1797698030606
+26/12/19 16:33:50 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar at spark://jupyter:33187/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar with timestamp 1797698030606
+26/12/19 16:33:50 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar at spark://jupyter:33187/jars/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1797698030606
+26/12/19 16:33:50 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar at spark://jupyter:33187/jars/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1797698030606
+26/12/19 16:33:50 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar at spark://jupyter:33187/jars/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1797698030606
+26/12/19 16:33:50 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar at spark://jupyter:33187/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1797698030606
+26/12/19 16:33:50 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar at spark://jupyter:33187/jars/org.lz4_lz4-java-1.8.0.jar with timestamp 1797698030606
+26/12/19 16:33:50 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar at spark://jupyter:33187/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar with timestamp 1797698030606
+26/12/19 16:33:50 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar at spark://jupyter:33187/jars/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1797698030606
+26/12/19 16:33:50 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar at spark://jupyter:33187/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1797698030606
+26/12/19 16:33:50 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar at spark://jupyter:33187/jars/commons-logging_commons-logging-1.1.3.jar with timestamp 1797698030606
+26/12/19 16:33:50 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/io.delta_delta-storage-3.2.0.jar at spark://jupyter:33187/jars/io.delta_delta-storage-3.2.0.jar with timestamp 1797698030606
+26/12/19 16:33:50 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://jupyter:33187/jars/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797698030606
+26/12/19 16:33:50 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at spark://jupyter:33187/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1797698030606
+26/12/19 16:33:50 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at spark://jupyter:33187/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1797698030606
+26/12/19 16:33:50 INFO SparkContext: Added file file:///home/jovyan/jobs/common.py at spark://jupyter:33187/files/common.py with timestamp 1797698030606
+26/12/19 16:33:50 INFO Utils: Copying /home/jovyan/jobs/common.py to /tmp/spark-e3709eeb-f8d8-4c5a-97f4-bb504c91625a/userFiles-4a243ff7-6019-4b3e-ae4d-87904ce2fbba/common.py
+26/12/19 16:33:50 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar at spark://jupyter:33187/files/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar with timestamp 1797698030606
+26/12/19 16:33:50 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar to /tmp/spark-e3709eeb-f8d8-4c5a-97f4-bb504c91625a/userFiles-4a243ff7-6019-4b3e-ae4d-87904ce2fbba/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar
+26/12/19 16:33:50 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/io.delta_delta-spark_2.12-3.2.0.jar at spark://jupyter:33187/files/io.delta_delta-spark_2.12-3.2.0.jar with timestamp 1797698030606
+26/12/19 16:33:50 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/io.delta_delta-spark_2.12-3.2.0.jar to /tmp/spark-e3709eeb-f8d8-4c5a-97f4-bb504c91625a/userFiles-4a243ff7-6019-4b3e-ae4d-87904ce2fbba/io.delta_delta-spark_2.12-3.2.0.jar
+26/12/19 16:33:50 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at spark://jupyter:33187/files/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1797698030606
+26/12/19 16:33:50 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar to /tmp/spark-e3709eeb-f8d8-4c5a-97f4-bb504c91625a/userFiles-4a243ff7-6019-4b3e-ae4d-87904ce2fbba/org.apache.hadoop_hadoop-aws-3.3.4.jar
+26/12/19 16:33:50 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar at spark://jupyter:33187/files/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar with timestamp 1797698030606
+26/12/19 16:33:50 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar to /tmp/spark-e3709eeb-f8d8-4c5a-97f4-bb504c91625a/userFiles-4a243ff7-6019-4b3e-ae4d-87904ce2fbba/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar
+26/12/19 16:33:50 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar at spark://jupyter:33187/files/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1797698030606
+26/12/19 16:33:50 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar to /tmp/spark-e3709eeb-f8d8-4c5a-97f4-bb504c91625a/userFiles-4a243ff7-6019-4b3e-ae4d-87904ce2fbba/org.apache.kafka_kafka-clients-3.4.1.jar
+26/12/19 16:33:50 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar at spark://jupyter:33187/files/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1797698030606
+26/12/19 16:33:50 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar to /tmp/spark-e3709eeb-f8d8-4c5a-97f4-bb504c91625a/userFiles-4a243ff7-6019-4b3e-ae4d-87904ce2fbba/com.google.code.findbugs_jsr305-3.0.0.jar
+26/12/19 16:33:50 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar at spark://jupyter:33187/files/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1797698030606
+26/12/19 16:33:50 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar to /tmp/spark-e3709eeb-f8d8-4c5a-97f4-bb504c91625a/userFiles-4a243ff7-6019-4b3e-ae4d-87904ce2fbba/org.apache.commons_commons-pool2-2.11.1.jar
+26/12/19 16:33:50 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar at spark://jupyter:33187/files/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1797698030606
+26/12/19 16:33:50 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar to /tmp/spark-e3709eeb-f8d8-4c5a-97f4-bb504c91625a/userFiles-4a243ff7-6019-4b3e-ae4d-87904ce2fbba/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar
+26/12/19 16:33:51 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar at spark://jupyter:33187/files/org.lz4_lz4-java-1.8.0.jar with timestamp 1797698030606
+26/12/19 16:33:51 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar to /tmp/spark-e3709eeb-f8d8-4c5a-97f4-bb504c91625a/userFiles-4a243ff7-6019-4b3e-ae4d-87904ce2fbba/org.lz4_lz4-java-1.8.0.jar
+26/12/19 16:33:51 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar at spark://jupyter:33187/files/org.xerial.snappy_snappy-java-1.1.10.3.jar with timestamp 1797698030606
+26/12/19 16:33:51 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar to /tmp/spark-e3709eeb-f8d8-4c5a-97f4-bb504c91625a/userFiles-4a243ff7-6019-4b3e-ae4d-87904ce2fbba/org.xerial.snappy_snappy-java-1.1.10.3.jar
+26/12/19 16:33:51 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar at spark://jupyter:33187/files/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1797698030606
+26/12/19 16:33:51 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar to /tmp/spark-e3709eeb-f8d8-4c5a-97f4-bb504c91625a/userFiles-4a243ff7-6019-4b3e-ae4d-87904ce2fbba/org.slf4j_slf4j-api-2.0.7.jar
+26/12/19 16:33:51 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar at spark://jupyter:33187/files/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1797698030606
+26/12/19 16:33:51 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar to /tmp/spark-e3709eeb-f8d8-4c5a-97f4-bb504c91625a/userFiles-4a243ff7-6019-4b3e-ae4d-87904ce2fbba/org.apache.hadoop_hadoop-client-api-3.3.4.jar
+26/12/19 16:33:51 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar at spark://jupyter:33187/files/commons-logging_commons-logging-1.1.3.jar with timestamp 1797698030606
+26/12/19 16:33:51 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar to /tmp/spark-e3709eeb-f8d8-4c5a-97f4-bb504c91625a/userFiles-4a243ff7-6019-4b3e-ae4d-87904ce2fbba/commons-logging_commons-logging-1.1.3.jar
+26/12/19 16:33:51 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/io.delta_delta-storage-3.2.0.jar at spark://jupyter:33187/files/io.delta_delta-storage-3.2.0.jar with timestamp 1797698030606
+26/12/19 16:33:51 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/io.delta_delta-storage-3.2.0.jar to /tmp/spark-e3709eeb-f8d8-4c5a-97f4-bb504c91625a/userFiles-4a243ff7-6019-4b3e-ae4d-87904ce2fbba/io.delta_delta-storage-3.2.0.jar
+26/12/19 16:33:51 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://jupyter:33187/files/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797698030606
+26/12/19 16:33:51 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar to /tmp/spark-e3709eeb-f8d8-4c5a-97f4-bb504c91625a/userFiles-4a243ff7-6019-4b3e-ae4d-87904ce2fbba/org.antlr_antlr4-runtime-4.9.3.jar
+26/12/19 16:33:51 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at spark://jupyter:33187/files/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1797698030606
+26/12/19 16:33:51 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar to /tmp/spark-e3709eeb-f8d8-4c5a-97f4-bb504c91625a/userFiles-4a243ff7-6019-4b3e-ae4d-87904ce2fbba/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar
+26/12/19 16:33:51 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at spark://jupyter:33187/files/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1797698030606
+26/12/19 16:33:51 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar to /tmp/spark-e3709eeb-f8d8-4c5a-97f4-bb504c91625a/userFiles-4a243ff7-6019-4b3e-ae4d-87904ce2fbba/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar
+26/12/19 16:33:51 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/19 16:33:51 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.4:7077 after 11 ms (0 ms spent in bootstraps)
+26/12/19 16:33:51 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261219163351-0007
+26/12/19 16:33:51 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261219163351-0007/0 on worker-20261219155351-172.18.0.7-43765 (172.18.0.7:43765) with 2 core(s)
+26/12/19 16:33:51 INFO StandaloneSchedulerBackend: Granted executor ID app-20261219163351-0007/0 on hostPort 172.18.0.7:43765 with 2 core(s), 900.0 MiB RAM
+26/12/19 16:33:51 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261219163351-0007/1 on worker-20261219155351-172.18.0.6-45823 (172.18.0.6:45823) with 2 core(s)
+26/12/19 16:33:51 INFO StandaloneSchedulerBackend: Granted executor ID app-20261219163351-0007/1 on hostPort 172.18.0.6:45823 with 2 core(s), 900.0 MiB RAM
+26/12/19 16:33:51 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 41385.
+26/12/19 16:33:51 INFO NettyBlockTransferService: Server created on jupyter 0.0.0.0:41385
+26/12/19 16:33:51 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/19 16:33:51 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, jupyter, 41385, None)
+26/12/19 16:33:51 INFO BlockManagerMasterEndpoint: Registering block manager jupyter:41385 with 434.4 MiB RAM, BlockManagerId(driver, jupyter, 41385, None)
+26/12/19 16:33:51 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, jupyter, 41385, None)
+26/12/19 16:33:51 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, jupyter, 41385, None)
+26/12/19 16:33:51 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261219163351-0007/1 is now RUNNING
+26/12/19 16:33:51 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261219163351-0007/0 is now RUNNING
+26/12/19 16:33:51 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+
+======== Gold : lake/gold/kpi_city_10min (relu en batch) ========
+26/12/19 16:33:52 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+26/12/19 16:33:59 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
++-------------------+-------------------+----------+------------+----------+-----------+-------------+------------+------------+--------------------------+
+|window_start       |window_end         |city      |nb_commandes|nb_livrees|nb_annulees|nb_evenements|ca_livre_mad|maj_batch_id|maj_le                    |
++-------------------+-------------------+----------+------------+----------+-----------+-------------+------------+------------+--------------------------+
+|2026-12-19 16:30:00|2026-12-19 16:40:00|Casablanca|335         |273       |39         |946          |72424.07    |62          |2026-12-19 16:33:31.726902|
+|2026-12-19 16:30:00|2026-12-19 16:40:00|Marrakech |322         |328       |33         |975          |82350.78    |62          |2026-12-19 16:33:31.726902|
+|2026-12-19 16:30:00|2026-12-19 16:40:00|Rabat     |345         |299       |33         |974          |72946.04    |62          |2026-12-19 16:33:31.726902|
+|2026-12-19 16:30:00|2026-12-19 16:40:00|Tanger    |316         |301       |32         |939          |79233.87    |62          |2026-12-19 16:33:31.726902|
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Casablanca|947         |851       |108        |2742         |222523.33   |62          |2026-12-19 16:33:31.726902|
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Marrakech |936         |821       |94         |2697         |208313.46   |62          |2026-12-19 16:33:31.726902|
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Rabat     |997         |872       |109        |2853         |235825.65   |62          |2026-12-19 16:33:31.726902|
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Tanger    |981         |893       |101        |2834         |237380.96   |62          |2026-12-19 16:33:31.726902|
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|962         |892       |109        |2831         |232685.92   |55          |2026-12-19 16:30:01.962602|
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |996         |897       |91         |2887         |240989.43   |53          |2026-12-19 16:29:01.583081|
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |967         |846       |112        |2779         |219939.36   |55          |2026-12-19 16:30:01.962602|
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |976         |867       |101        |2836         |225957.58   |56          |2026-12-19 16:30:31.609517|
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Casablanca|958         |836       |96         |2750         |221297.77   |40          |2026-12-19 16:19:31.685085|
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Marrakech |1009        |866       |98         |2878         |224522.74   |40          |2026-12-19 16:19:31.685085|
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |995         |906       |96         |2890         |237456.82   |42          |2026-12-19 16:20:31.94253 |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Tanger    |988         |886       |105        |2862         |229239.29   |41          |2026-12-19 16:20:01.559552|
+|2026-12-19 15:50:00|2026-12-19 16:00:00|Casablanca|738         |363       |77         |1752         |100459.31   |19          |2026-12-19 16:09:01.537501|
+|2026-12-19 15:50:00|2026-12-19 16:00:00|Marrakech |723         |383       |63         |1741         |102422.3    |22          |2026-12-19 16:10:31.824326|
+|2026-12-19 15:50:00|2026-12-19 16:00:00|Rabat     |715         |346       |65         |1698         |88970.75    |20          |2026-12-19 16:09:31.066751|
+|2026-12-19 15:50:00|2026-12-19 16:00:00|Tanger    |728         |339       |76         |1716         |89454.14    |19          |2026-12-19 16:09:01.537501|
++-------------------+-------------------+----------+------------+----------+-----------+-------------+------------+------------+--------------------------+
+
+Fenêtres Gold : 20
+
+======== DESCRIBE HISTORY ========
++-------+-------------------+---------+--------------------------------------------------------------------------------------------------------------+
+|version|          timestamp|operation|                                                                                              operationMetrics|
++-------+-------------------+---------+--------------------------------------------------------------------------------------------------------------+
+|     63|2026-12-19 16:33:33|    MERGE|{numTargetRowsCopied -> 10, numTargetRowsDeleted -> 0, numTargetFilesAdded -> 3, numTargetBytesAdded -> 958...|
+|     62|2026-12-19 16:33:02|    MERGE|{numTargetRowsCopied -> 10, numTargetRowsDeleted -> 0, numTargetFilesAdded -> 3, numTargetBytesAdded -> 962...|
+|     61|2026-12-19 16:32:32|    MERGE|{numTargetRowsCopied -> 10, numTargetRowsDeleted -> 0, numTargetFilesAdded -> 3, numTargetBytesAdded -> 959...|
+|     60|2026-12-19 16:32:02|    MERGE|{numTargetRowsCopied -> 10, numTargetRowsDeleted -> 0, numTargetFilesAdded -> 3, numTargetBytesAdded -> 962...|
+|     59|2026-12-19 16:31:32|    MERGE|{numTargetRowsCopied -> 10, numTargetRowsDeleted -> 0, numTargetFilesAdded -> 3, numTargetBytesAdded -> 962...|
+|     58|2026-12-19 16:31:03|    MERGE|{numTargetRowsCopied -> 10, numTargetRowsDeleted -> 0, numTargetFilesAdded -> 3, numTargetBytesAdded -> 959...|
+|     57|2026-12-19 16:30:33|    MERGE|{numTargetRowsCopied -> 9, numTargetRowsDeleted -> 0, numTargetFilesAdded -> 3, numTargetBytesAdded -> 9579...|
+|     56|2026-12-19 16:30:03|    MERGE|{numTargetRowsCopied -> 8, numTargetRowsDeleted -> 0, numTargetFilesAdded -> 3, numTargetBytesAdded -> 9380...|
+|     55|2026-12-19 16:29:34|    MERGE|{numTargetRowsCopied -> 7, numTargetRowsDeleted -> 0, numTargetFilesAdded -> 3, numTargetBytesAdded -> 9361...|
+|     54|2026-12-19 16:29:04|    MERGE|{numTargetRowsCopied -> 6, numTargetRowsDeleted -> 0, numTargetFilesAdded -> 3, numTargetBytesAdded -> 9390...|
+|     53|2026-12-19 16:28:52|    MERGE|{numTargetRowsCopied -> 6, numTargetRowsDeleted -> 0, numTargetFilesAdded -> 3, numTargetBytesAdded -> 9348...|
+|     52|2026-12-19 16:25:02|    MERGE|{numTargetRowsCopied -> 6, numTargetRowsDeleted -> 0, numTargetFilesAdded -> 3, numTargetBytesAdded -> 9376...|
+|     51|2026-12-19 16:24:32|    MERGE|{numTargetRowsCopied -> 6, numTargetRowsDeleted -> 0, numTargetFilesAdded -> 3, numTargetBytesAdded -> 9351...|
+|     50|2026-12-19 16:24:02|    MERGE|{numTargetRowsCopied -> 6, numTargetRowsDeleted -> 0, numTargetFilesAdded -> 3, numTargetBytesAdded -> 9348...|
+|     49|2026-12-19 16:23:32|    MERGE|{numTargetRowsCopied -> 6, numTargetRowsDeleted -> 0, numTargetFilesAdded -> 3, numTargetBytesAdded -> 9352...|
++-------+-------------------+---------+--------------------------------------------------------------------------------------------------------------+
+only showing top 15 rows
+
+
+======== Checkpoint Silver : derniers fichiers offsets ========
+offsets/60 -> {2: 14375, 1: 14171, 0: 14379} (total 42925)
+offsets/61 -> {2: 14562, 1: 14351, 0: 14592} (total 43505)
+offsets/62 -> {2: 14759, 1: 14545, 0: 14791} (total 44095)
+offsets/63 -> {2: 14950, 1: 14753, 0: 14981} (total 44684)
+offsets/64 -> {2: 15128, 1: 14945, 0: 15195} (total 45268)
+offsets/65 -> {2: 15324, 1: 15151, 0: 15379} (total 45854)
+Dernier batch validé (commits/65) : {2: 15324, 1: 15151, 0: 15379}
+
+======== Kafka : offsets de fin du topic ========
+26/12/19 16:34:05 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+Fin du topic : {0: 15621, 1: 15388, 2: 15554} (total 46563)
+Retard de lecture du pipeline (fin du topic - checkpoint) : {0: 242, 1: 237, 2: 230}
+
+======== Silver : contrôle sans perte ni doublon ========
+Lignes Silver : 44566 | couples (order_id, status) distincts : 44566 | doublons : 0
+26/12/19 16:34:11 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/19 16:34:11 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+Messages Kafka lus par le pipeline : 45854 | couples distincts : 44999 | doublons supprimés : 855
+26/12/19 16:34:12 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/19 16:34:15 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/19 16:34:15 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+Événements absents de Silver : 433
+26/12/19 16:34:16 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/19 16:34:17 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/19 16:34:18 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
++------------------+----------------+------------------+
+|retard_min_minimum|retard_min_moyen|retard_min_maximum|
++------------------+----------------+------------------+
+|              10.4|            12.8|              15.0|
++------------------+----------------+------------------+
+
+26/12/19 16:34:18 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/19 16:34:20 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/19 16:34:20 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
++-----------------+---------+-------------------+-----------------------+----------+
+|order_id         |status   |event_time         |arrivee_kafka          |retard_min|
++-----------------+---------+-------------------+-----------------------+----------+
+|ORD-191554-009821|PICKED_UP|2026-12-19 16:17:43|2026-12-19 16:28:09.389|10.4      |
+|ORD-191554-000062|PICKED_UP|2026-12-19 15:55:28|2026-12-19 16:06:01.64 |10.6      |
+|ORD-191554-000340|CREATED  |2026-12-19 15:54:24|2026-12-19 16:05:00.94 |10.6      |
+|ORD-191554-010485|PICKED_UP|2026-12-19 16:20:16|2026-12-19 16:31:00.088|10.7      |
+|ORD-191554-006103|CREATED  |2026-12-19 16:07:53|2026-12-19 16:18:34.239|10.7      |
++-----------------+---------+-------------------+-----------------------+----------+
+only showing top 5 rows
+
+26/12/19 16:34:21 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+Absents arrivés avec moins de 5 min de retard (perte non expliquée) : 0
+
+Verdict exactly-once Silver : OK

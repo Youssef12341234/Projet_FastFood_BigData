@@ -1,4 +1,4 @@
-# FastFood.ma — Parties 1, 2 et 3
+# FastFood.ma — Pipeline Big Data (Parties 1 à 6)
 
 Déploiement local de l'environnement demandé dans la Partie 1 : Kafka en mode KRaft, Spark standalone (un Master et deux Workers), MinIO et Jupyter avec PySpark 3.5.0. Les Workers utilisent la même image Python que Jupyter afin d'éviter les incompatibilités de version Python dans les tâches PySpark.
 
@@ -91,3 +91,98 @@ docker compose exec jupyter python -m pip install -r /home/jovyan/work/requireme
 Exécuter ensuite `notebooks/partie4_graphframes.ipynb`. Le notebook charge le Parquet Silver, configure le paquet JVM demandé `graphframes:graphframes:0.8.3-spark3.5-s_2.12` et le dépôt Spark Packages, puis calcule degrés, PageRank, composantes, motifs et chiffre d'affaires avec `aggregateMessages`. Le premier lancement nécessite l'accès Internet au dépôt pour télécharger le JAR. Le répertoire de checkpoint est dans le volume `data` partagé par Jupyter et les Workers.
 
 Les résultats et l'explication GraphX/GraphFrames/Pregel sont dans [rapport/partie4.md](rapport/partie4.md). Le notebook contient les classements, les exemples de motifs et la vérification d'`aggregateMessages` contre `groupBy`. Les captures des degrés, de PageRank, des composantes, des motifs/recommandations et d'`aggregateMessages` sont dans `captures/partie4-degrees.png`, `captures/partie4-pagerank.png`, `captures/partie4-components.png`, `captures/partie4-motifs-recommendation.png` et `captures/partie4-aggregate-messages.png`.
+
+## Jalon 2 — Streaming (Parties 5 et 6)
+
+### Ce qui a été ajouté
+
+- `producer.py --mode kafka --rate 20` publie dans le topic `orders` un événement JSON par changement d'état (`CREATED`, `PICKED_UP`, `DELIVERED`, `CANCELLED`) pour Casablanca, Rabat, Marrakech et Tanger. Environ 5 % des événements sont retenus puis envoyés avec jusqu'à 15 minutes de retard (le journal les marque `[RETARD]`), et environ 2 % sont envoyés deux fois (`[DOUBLON]`). Le mode `file` est inchangé : il produit exactement le même historique qu'au Jalon 1.
+- Le service Docker `producer` (profil `producer`) exécute ce script sans rien installer sur l'hôte.
+- `jobs/` contient les jobs Structured Streaming, lancés par `jobs/submit.sh` avec les connecteurs `spark-sql-kafka-0-10_2.12:3.5.0`, `delta-spark_2.12:3.2.0` et `hadoop-aws:3.3.4`. Spark lit et écrit directement dans MinIO (`s3a://lake/...`).
+- Au démarrage, `minio-bucket-init` copie `data/restaurants.json` dans `lake/bronze/restaurants.json` (référentiel de la jointure stream-static).
+
+| Fichier | Rôle |
+|---|---|
+| `jobs/common.py` | SparkSession (S3A, Delta), schéma explicite, lecture Kafka, `distance_band` |
+| `jobs/partie5_streaming.py` | Console append, Bronze JSON, comptage ville/statut en complete, watermark 10 min |
+| `jobs/partie6_pipeline.py` | Dédoublonnage, jointure, Silver Parquet, fenêtres tumbling/sliding/session, Gold Delta |
+| `jobs/partie6_verification.py` | Relecture Gold, `DESCRIBE HISTORY`, offsets du checkpoint, contrôle sans perte ni doublon |
+
+### Lancer le Jalon 2
+
+Démarrer l'environnement, puis construire une fois l'image du producteur :
+
+```bash
+docker compose up -d
+docker compose --profile producer build producer
+```
+
+Terminal 1 — producteur à 20 événements/s (Ctrl+C pour l'arrêter) :
+
+```bash
+docker compose run --rm producer --mode kafka --rate 20
+```
+
+Terminal 2 — Partie 5 (5 minutes ; les micro-batches s'affichent dans le terminal) :
+
+```bash
+docker compose exec jupyter bash /home/jovyan/jobs/submit.sh /home/jovyan/jobs/partie5_streaming.py --duration 300
+```
+
+Terminal 2 — Partie 6 (10 minutes), puis vérifications :
+
+```bash
+docker compose exec jupyter bash /home/jovyan/jobs/submit.sh /home/jovyan/jobs/partie6_pipeline.py --duration 600
+```
+
+```bash
+docker compose exec jupyter bash /home/jovyan/jobs/submit.sh /home/jovyan/jobs/partie6_verification.py
+```
+
+Le premier lancement télécharge les JAR dans `data/.ivy2/` (Internet requis). Les Parties 5 et 6 utilisent chacune les 4 cœurs du cluster : les lancer l'une après l'autre. Pendant un job, la Spark UI est sur <http://localhost:4040> (ou 4041).
+
+### Test de reprise (offsets et consumer groups)
+
+1. Lancer `partie6_pipeline.py`, puis l'arrêter (fin de `--duration` ou Ctrl+C) en laissant le producteur tourner.
+2. Attendre au moins 2 minutes, lancer `partie6_verification.py` (comptage « avant »).
+3. Relancer `partie6_pipeline.py` : le premier batch commence exactement aux offsets du dernier `commits/N` du checkpoint et traite le retard accumulé.
+4. Pendant l'exécution :
+
+```bash
+docker compose exec kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:9092 --describe --group fastfood-partie6-silver
+```
+
+5. Relancer `partie6_verification.py` (comptage « après » : doublons = 0, aucune perte non expliquée).
+
+Contenu du Data Lake (capture `mc ls`) et d'un fichier d'offsets du checkpoint :
+
+```bash
+docker compose run --rm --no-deps minio-bucket-init 'mc alias set local http://minio:9000 "$MINIO_ROOT_USER" "$MINIO_ROOT_PASSWORD" >/dev/null && mc ls --recursive local/lake/'
+```
+
+```bash
+docker compose run --rm --no-deps minio-bucket-init 'mc alias set local http://minio:9000 "$MINIO_ROOT_USER" "$MINIO_ROOT_PASSWORD" >/dev/null && mc cat local/lake/checkpoints/silver_orders_clean/offsets/53'
+```
+
+Les journaux des exécutions de référence sont dans `data/logs/` et `data/producer_logs/`. Les réponses théoriques sont dans [rapport/partie5.md](rapport/partie5.md) et [rapport/partie6.md](rapport/partie6.md).
+
+### Captures du Jalon 2
+
+| Exigence | Fichier(s) dans `captures/` |
+|---|---|
+| Sink console avec plusieurs micro-batches (Partie 5) | `partie5-console-microbatches.png`, `partie5-console-complete-ville-statut.png` |
+| Watermark et événement en retard | `partie5-watermark-retard.png` |
+| Fichiers JSON de la couche Bronze | `partie5-bronze-orders-raw.png` |
+| `mc ls --recursive local/lake/` (bronze, silver, gold) | `jalon2-mc-ls-lake.png` |
+| Table Delta Gold et `DESCRIBE HISTORY` | `partie6-gold-delta.png`, `partie6-describe-history.png` |
+| Fenêtres sliding et session | `partie6-sliding-annulation.png`, `partie6-session-livreurs.png` |
+| Reprise après arrêt, checkpoint | `partie6-reprise-offsets.png`, `partie6-checkpoint-offsets.png`, `partie6-verification-exactly-once.png` |
+| `kafka-consumer-groups.sh --describe` | `partie6-kafka-consumer-groups.png` |
+| Spark UI, onglet Structured Streaming | `partie6-spark-ui-streaming-queries.png`, `partie6-spark-ui-silver-statistics.png`, `jalon2-spark-master-application.png` |
+
+Les captures de terminal reprennent la sortie réelle des commandes indiquées en première ligne (journaux dans `data/logs/`). Les captures Spark UI ont été prises sur l'interface pendant l'exécution.
+
+## Rapport et soutenance
+
+- Rapport PDF (10 pages) : [rapport/Rapport_FastFood_BigData.pdf](rapport/Rapport_FastFood_BigData.pdf), généré depuis `rapport/partie1.md` à `partie6.md` avec `python rapport/build_pdf.py` (nécessite `pip install markdown` et Google Chrome ; les noms du binôme se règlent dans la variable `BINOME`).
+- Déroulé de la démonstration et questions probables : [SOUTENANCE.md](SOUTENANCE.md).

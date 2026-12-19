@@ -1,0 +1,858 @@
+redemarrage=16:27:50 (apres 131s d'arret)
+:: loading settings :: url = jar:file:/usr/local/spark-3.5.0-bin-hadoop3/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /opt/fastfood-data/.ivy2/cache
+The jars for the packages stored in: /opt/fastfood-data/.ivy2/jars
+org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
+io.delta#delta-spark_2.12 added as a dependency
+org.apache.hadoop#hadoop-aws added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-8f7d0de0-6826-45a0-b129-f5d243be5471;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.0 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.0 in central
+	found org.apache.kafka#kafka-clients;3.4.1 in central
+	found org.lz4#lz4-java;1.8.0 in central
+	found org.xerial.snappy#snappy-java;1.1.10.3 in central
+	found org.slf4j#slf4j-api;2.0.7 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.3.4 in central
+	found org.apache.hadoop#hadoop-client-api;3.3.4 in central
+	found commons-logging#commons-logging;1.1.3 in central
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.apache.commons#commons-pool2;2.11.1 in central
+	found io.delta#delta-spark_2.12;3.2.0 in central
+	found io.delta#delta-storage;3.2.0 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+	found org.apache.hadoop#hadoop-aws;3.3.4 in central
+	found com.amazonaws#aws-java-sdk-bundle;1.12.262 in central
+	found org.wildfly.openssl#wildfly-openssl;1.0.7.Final in central
+:: resolution report :: resolve 312ms :: artifacts dl 15ms
+	:: modules in use:
+	com.amazonaws#aws-java-sdk-bundle;1.12.262 from central in [default]
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	commons-logging#commons-logging;1.1.3 from central in [default]
+	io.delta#delta-spark_2.12;3.2.0 from central in [default]
+	io.delta#delta-storage;3.2.0 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	org.apache.commons#commons-pool2;2.11.1 from central in [default]
+	org.apache.hadoop#hadoop-aws;3.3.4 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.3.4 from central in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.3.4 from central in [default]
+	org.apache.kafka#kafka-clients;3.4.1 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.0 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.0 from central in [default]
+	org.lz4#lz4-java;1.8.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.7 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.0.7.Final from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.3 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   17  |   0   |   0   |   0   ||   17  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-8f7d0de0-6826-45a0-b129-f5d243be5471
+	confs: [default]
+	0 artifacts copied, 17 already retrieved (0kB/6ms)
+26/12/19 16:27:51 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/19 16:27:52 INFO SparkContext: Running Spark version 3.5.0
+26/12/19 16:27:52 INFO SparkContext: OS info Linux, 7.0.14-linuxkit, aarch64
+26/12/19 16:27:52 INFO SparkContext: Java version 17.0.8.1
+26/12/19 16:27:52 INFO ResourceUtils: ==============================================================
+26/12/19 16:27:52 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/19 16:27:52 INFO ResourceUtils: ==============================================================
+26/12/19 16:27:52 INFO SparkContext: Submitted application: fastfood-partie6-pipeline
+26/12/19 16:27:52 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 900, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/19 16:27:52 INFO ResourceProfile: Limiting resource is cpu
+26/12/19 16:27:52 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/19 16:27:52 INFO SecurityManager: Changing view acls to: jovyan
+26/12/19 16:27:52 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/19 16:27:52 INFO SecurityManager: Changing view acls groups to: 
+26/12/19 16:27:52 INFO SecurityManager: Changing modify acls groups to: 
+26/12/19 16:27:52 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan; groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY
+26/12/19 16:27:52 INFO Utils: Successfully started service 'sparkDriver' on port 44507.
+26/12/19 16:27:52 INFO SparkEnv: Registering MapOutputTracker
+26/12/19 16:27:52 INFO SparkEnv: Registering BlockManagerMaster
+26/12/19 16:27:52 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/19 16:27:52 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/19 16:27:52 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/19 16:27:52 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-ab242792-8f1e-420a-90be-7a0487ebda01
+26/12/19 16:27:52 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/19 16:27:52 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/19 16:27:52 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/19 16:27:52 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/19 16:27:52 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar at spark://jupyter:44507/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/io.delta_delta-spark_2.12-3.2.0.jar at spark://jupyter:44507/jars/io.delta_delta-spark_2.12-3.2.0.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at spark://jupyter:44507/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar at spark://jupyter:44507/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar at spark://jupyter:44507/jars/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar at spark://jupyter:44507/jars/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar at spark://jupyter:44507/jars/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar at spark://jupyter:44507/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar at spark://jupyter:44507/jars/org.lz4_lz4-java-1.8.0.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar at spark://jupyter:44507/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar at spark://jupyter:44507/jars/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar at spark://jupyter:44507/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar at spark://jupyter:44507/jars/commons-logging_commons-logging-1.1.3.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/io.delta_delta-storage-3.2.0.jar at spark://jupyter:44507/jars/io.delta_delta-storage-3.2.0.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://jupyter:44507/jars/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at spark://jupyter:44507/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at spark://jupyter:44507/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO SparkContext: Added file file:///home/jovyan/jobs/common.py at spark://jupyter:44507/files/common.py with timestamp 1797697672300
+26/12/19 16:27:52 INFO Utils: Copying /home/jovyan/jobs/common.py to /tmp/spark-9da9ef16-a42f-4533-a5fa-af2f72b3819a/userFiles-161655fa-6c63-4936-973a-d98350b28964/common.py
+26/12/19 16:27:52 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar at spark://jupyter:44507/files/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar to /tmp/spark-9da9ef16-a42f-4533-a5fa-af2f72b3819a/userFiles-161655fa-6c63-4936-973a-d98350b28964/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar
+26/12/19 16:27:52 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/io.delta_delta-spark_2.12-3.2.0.jar at spark://jupyter:44507/files/io.delta_delta-spark_2.12-3.2.0.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/io.delta_delta-spark_2.12-3.2.0.jar to /tmp/spark-9da9ef16-a42f-4533-a5fa-af2f72b3819a/userFiles-161655fa-6c63-4936-973a-d98350b28964/io.delta_delta-spark_2.12-3.2.0.jar
+26/12/19 16:27:52 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at spark://jupyter:44507/files/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar to /tmp/spark-9da9ef16-a42f-4533-a5fa-af2f72b3819a/userFiles-161655fa-6c63-4936-973a-d98350b28964/org.apache.hadoop_hadoop-aws-3.3.4.jar
+26/12/19 16:27:52 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar at spark://jupyter:44507/files/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar to /tmp/spark-9da9ef16-a42f-4533-a5fa-af2f72b3819a/userFiles-161655fa-6c63-4936-973a-d98350b28964/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar
+26/12/19 16:27:52 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar at spark://jupyter:44507/files/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar to /tmp/spark-9da9ef16-a42f-4533-a5fa-af2f72b3819a/userFiles-161655fa-6c63-4936-973a-d98350b28964/org.apache.kafka_kafka-clients-3.4.1.jar
+26/12/19 16:27:52 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar at spark://jupyter:44507/files/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar to /tmp/spark-9da9ef16-a42f-4533-a5fa-af2f72b3819a/userFiles-161655fa-6c63-4936-973a-d98350b28964/com.google.code.findbugs_jsr305-3.0.0.jar
+26/12/19 16:27:52 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar at spark://jupyter:44507/files/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar to /tmp/spark-9da9ef16-a42f-4533-a5fa-af2f72b3819a/userFiles-161655fa-6c63-4936-973a-d98350b28964/org.apache.commons_commons-pool2-2.11.1.jar
+26/12/19 16:27:52 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar at spark://jupyter:44507/files/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar to /tmp/spark-9da9ef16-a42f-4533-a5fa-af2f72b3819a/userFiles-161655fa-6c63-4936-973a-d98350b28964/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar
+26/12/19 16:27:52 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar at spark://jupyter:44507/files/org.lz4_lz4-java-1.8.0.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar to /tmp/spark-9da9ef16-a42f-4533-a5fa-af2f72b3819a/userFiles-161655fa-6c63-4936-973a-d98350b28964/org.lz4_lz4-java-1.8.0.jar
+26/12/19 16:27:52 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar at spark://jupyter:44507/files/org.xerial.snappy_snappy-java-1.1.10.3.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar to /tmp/spark-9da9ef16-a42f-4533-a5fa-af2f72b3819a/userFiles-161655fa-6c63-4936-973a-d98350b28964/org.xerial.snappy_snappy-java-1.1.10.3.jar
+26/12/19 16:27:52 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar at spark://jupyter:44507/files/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar to /tmp/spark-9da9ef16-a42f-4533-a5fa-af2f72b3819a/userFiles-161655fa-6c63-4936-973a-d98350b28964/org.slf4j_slf4j-api-2.0.7.jar
+26/12/19 16:27:52 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar at spark://jupyter:44507/files/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar to /tmp/spark-9da9ef16-a42f-4533-a5fa-af2f72b3819a/userFiles-161655fa-6c63-4936-973a-d98350b28964/org.apache.hadoop_hadoop-client-api-3.3.4.jar
+26/12/19 16:27:52 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar at spark://jupyter:44507/files/commons-logging_commons-logging-1.1.3.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar to /tmp/spark-9da9ef16-a42f-4533-a5fa-af2f72b3819a/userFiles-161655fa-6c63-4936-973a-d98350b28964/commons-logging_commons-logging-1.1.3.jar
+26/12/19 16:27:52 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/io.delta_delta-storage-3.2.0.jar at spark://jupyter:44507/files/io.delta_delta-storage-3.2.0.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/io.delta_delta-storage-3.2.0.jar to /tmp/spark-9da9ef16-a42f-4533-a5fa-af2f72b3819a/userFiles-161655fa-6c63-4936-973a-d98350b28964/io.delta_delta-storage-3.2.0.jar
+26/12/19 16:27:52 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://jupyter:44507/files/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar to /tmp/spark-9da9ef16-a42f-4533-a5fa-af2f72b3819a/userFiles-161655fa-6c63-4936-973a-d98350b28964/org.antlr_antlr4-runtime-4.9.3.jar
+26/12/19 16:27:52 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at spark://jupyter:44507/files/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar to /tmp/spark-9da9ef16-a42f-4533-a5fa-af2f72b3819a/userFiles-161655fa-6c63-4936-973a-d98350b28964/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar
+26/12/19 16:27:52 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at spark://jupyter:44507/files/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1797697672300
+26/12/19 16:27:52 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar to /tmp/spark-9da9ef16-a42f-4533-a5fa-af2f72b3819a/userFiles-161655fa-6c63-4936-973a-d98350b28964/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar
+26/12/19 16:27:53 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/19 16:27:53 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.4:7077 after 7 ms (0 ms spent in bootstraps)
+26/12/19 16:27:53 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261219162753-0005
+26/12/19 16:27:53 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261219162753-0005/0 on worker-20261219155351-172.18.0.7-43765 (172.18.0.7:43765) with 2 core(s)
+26/12/19 16:27:53 INFO StandaloneSchedulerBackend: Granted executor ID app-20261219162753-0005/0 on hostPort 172.18.0.7:43765 with 2 core(s), 900.0 MiB RAM
+26/12/19 16:27:53 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261219162753-0005/1 on worker-20261219155351-172.18.0.6-45823 (172.18.0.6:45823) with 2 core(s)
+26/12/19 16:27:53 INFO StandaloneSchedulerBackend: Granted executor ID app-20261219162753-0005/1 on hostPort 172.18.0.6:45823 with 2 core(s), 900.0 MiB RAM
+26/12/19 16:27:53 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 36259.
+26/12/19 16:27:53 INFO NettyBlockTransferService: Server created on jupyter 0.0.0.0:36259
+26/12/19 16:27:53 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/19 16:27:53 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, jupyter, 36259, None)
+26/12/19 16:27:53 INFO BlockManagerMasterEndpoint: Registering block manager jupyter:36259 with 434.4 MiB RAM, BlockManagerId(driver, jupyter, 36259, None)
+26/12/19 16:27:53 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, jupyter, 36259, None)
+26/12/19 16:27:53 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, jupyter, 36259, None)
+26/12/19 16:27:53 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261219162753-0005/1 is now RUNNING
+26/12/19 16:27:53 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261219162753-0005/0 is now RUNNING
+26/12/19 16:27:53 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+Spark 3.5.0 | master spark://spark-master:7077
+26/12/19 16:27:53 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+Référentiel restaurants : 200 lignes
+26/12/19 16:27:59 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+[START] silver_orders_clean id=ac754fc5-89dc-420a-b7ae-c07a7b08ba47 run=581d9bd6-aaea-468c-b429-cfdfffa34a87
+26/12/19 16:27:59 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/19 16:28:00 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+[START] gold_kpi_city_10min id=7452531c-d7ff-4959-b8bd-3e890028c902 run=214b35f6-3052-486b-8dc4-0931b359f403
+26/12/19 16:28:00 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+[START] sliding_annulation id=1042fdb9-ba17-459c-95cc-3b6fb89ec2b1 run=cf55c5b8-be5d-4411-a066-36e03aa63ade
+26/12/19 16:28:00 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/19 16:28:00 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+[START] session_livreurs id=ea9c5503-cd40-45cd-a852-4643aedfe618 run=6d9062d6-565b-427a-98e6-c4c78a5a1fc8
+26/12/19 16:28:00 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+[PROGRESS] silver_orders_clean batch=53 lignes=2883 watermark=2026-12-19T16:15:29.000Z rejetees_retard=37 start={"orders": {"2": 12195, "1": 11997, "0": 12379}} end={"orders": {"2": 13150, "1": 12997, "0": 13307}}
+26/12/19 16:28:05 WARN ConsumerCoordinator: [Consumer clientId=consumer-fastfood-partie6-silver-1, groupId=fastfood-partie6-silver] Offset commit failed on partition orders-0 at offset 13307: This is not the correct coordinator.
+26/12/19 16:28:06 WARN ConsumerCoordinator: [Consumer clientId=consumer-fastfood-partie6-silver-1, groupId=fastfood-partie6-silver] Offset commit failed on partition orders-0 at offset 13307: This is not the correct coordinator.
+26/12/19 16:28:06 WARN ConsumerCoordinator: [Consumer clientId=consumer-fastfood-partie6-silver-1, groupId=fastfood-partie6-silver] Offset commit failed on partition orders-0 at offset 13307: This is not the correct coordinator.
+26/12/19 16:28:06 WARN ConsumerCoordinator: [Consumer clientId=consumer-fastfood-partie6-silver-1, groupId=fastfood-partie6-silver] Offset commit failed on partition orders-0 at offset 13307: This is not the correct coordinator.
+26/12/19 16:28:06 WARN TaskSetManager: Lost task 1.0 in stage 18.0 (TID 43) (172.18.0.6 executor 1): org.apache.spark.sql.execution.streaming.state.InvalidUnsafeRowException: The streaming query failed by state format invalidation. The following reasons may cause this: 1. An old Spark version wrote the checkpoint that is incompatible with the current one; 2. Broken checkpoint files; 3. The query is changed among restart. For the first case, you can try to restart the application without checkpoint or use the legacy Spark version to process the streaming state.
+Error message is: Variable-length field validation error: field: StructField(session_window,StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)),false), index: 0, UnsafeRow status: [UnsafeRowStatus] expectedSchema: StructType(StructField(session_window,StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)),false),StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(max,TimestampType,true),StructField(min,TimestampType,true),StructField(count,LongType,false)), expectedSchemaNumFields: 6, numFields: 6, bitSetWidthInBytes: 8, rowSizeInBytes: 88
+fieldStatus:
+[UnsafeRowFieldStatus] index: 0, expectedFieldType: StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)), isNull: false, isFixedLength: false. offset: 40, size: 24
+[UnsafeRowFieldStatus] index: 1, expectedFieldType: StringType, isNull: false, isFixedLength: false. offset: 64, size: 8
+[UnsafeRowFieldStatus] index: 2, expectedFieldType: StringType, isNull: false, isFixedLength: false. offset: 72, size: 10
+[UnsafeRowFieldStatus] index: 3, expectedFieldType: TimestampType, isNull: false, isFixedLength: true. 
+[UnsafeRowFieldStatus] index: 4, expectedFieldType: TimestampType, isNull: false, isFixedLength: true. 
+[UnsafeRowFieldStatus] index: 5, expectedFieldType: LongType, isNull: false, isFixedLength: true. 
+	at org.apache.spark.sql.execution.streaming.state.StateStoreProvider$.$anonfun$validateStateRowFormat$2(StateStore.scala:350)
+	at scala.Option.foreach(Option.scala:407)
+	at org.apache.spark.sql.execution.streaming.state.StateStoreProvider$.validateStateRowFormat(StateStore.scala:350)
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider.readSnapshotFile(HDFSBackedStateStoreProvider.scala:599)
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider.$anonfun$loadMap$3(HDFSBackedStateStoreProvider.scala:408)
+	at scala.Option.orElse(Option.scala:447)
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider.$anonfun$loadMap$2(HDFSBackedStateStoreProvider.scala:408)
+	at org.apache.spark.util.Utils$.timeTakenMs(Utils.scala:552)
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider.loadMap(HDFSBackedStateStoreProvider.scala:388)
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider.getLoadedMapForStore(HDFSBackedStateStoreProvider.scala:224)
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider.getReadStore(HDFSBackedStateStoreProvider.scala:215)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.getReadOnly(StateStore.scala:492)
+	at org.apache.spark.sql.execution.streaming.state.ReadStateStoreRDD.compute(StateStoreRDD.scala:92)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.sql.execution.streaming.state.StateStoreRDD.compute(StateStoreRDD.scala:123)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:161)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+
+26/12/19 16:28:06 WARN TaskSetManager: Lost task 0.0 in stage 18.0 (TID 42) (172.18.0.6 executor 1): org.apache.spark.sql.execution.streaming.state.StateSchemaNotCompatible: Provided schema doesn't match to the schema for existing state! Please note that Spark allow difference of field name: check count of fields and data type of each field.
+- Provided key schema: StructType(StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(sessionStartTime,TimestampType,false))
+- Existing key schema: StructType(StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(sessionStartTime,TimestampType,false))
+- Provided value schema: StructType(StructField(session_window,StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)),false),StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(max,TimestampType,true),StructField(min,TimestampType,true),StructField(count,LongType,false))
+- Existing value schema: StructType(StructField(session_window,StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)),false),StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(count,LongType,false))
+If you want to force running query without schema validation, please set spark.sql.streaming.stateStore.stateSchemaCheck to false.
+Please note running query with incompatible schema could cause indeterministic behavior.
+	at org.apache.spark.sql.execution.streaming.state.StateSchemaCompatibilityChecker.check(StateSchemaCompatibilityChecker.scala:77)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$getStateStoreProvider$2(StateStore.scala:529)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at scala.util.Try$.apply(Try.scala:213)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$getStateStoreProvider$1(StateStore.scala:528)
+	at scala.collection.mutable.HashMap.getOrElseUpdate(HashMap.scala:86)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.getStateStoreProvider(StateStore.scala:521)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.getReadOnly(StateStore.scala:491)
+	at org.apache.spark.sql.execution.streaming.state.ReadStateStoreRDD.compute(StateStoreRDD.scala:92)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.sql.execution.streaming.state.StateStoreRDD.compute(StateStoreRDD.scala:123)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:161)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+
+26/12/19 16:28:06 WARN TaskSetManager: Lost task 2.0 in stage 18.0 (TID 44) (172.18.0.6 executor 1): org.apache.spark.sql.execution.streaming.state.InvalidUnsafeRowException: The streaming query failed by state format invalidation. The following reasons may cause this: 1. An old Spark version wrote the checkpoint that is incompatible with the current one; 2. Broken checkpoint files; 3. The query is changed among restart. For the first case, you can try to restart the application without checkpoint or use the legacy Spark version to process the streaming state.
+Error message is: Variable-length field validation error: field: StructField(session_window,StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)),false), index: 0, UnsafeRow status: [UnsafeRowStatus] expectedSchema: StructType(StructField(session_window,StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)),false),StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(max,TimestampType,true),StructField(min,TimestampType,true),StructField(count,LongType,false)), expectedSchemaNumFields: 6, numFields: 6, bitSetWidthInBytes: 8, rowSizeInBytes: 80
+fieldStatus:
+[UnsafeRowFieldStatus] index: 0, expectedFieldType: StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)), isNull: false, isFixedLength: false. offset: 40, size: 24
+[UnsafeRowFieldStatus] index: 1, expectedFieldType: StringType, isNull: false, isFixedLength: false. offset: 64, size: 8
+[UnsafeRowFieldStatus] index: 2, expectedFieldType: StringType, isNull: false, isFixedLength: false. offset: 72, size: 6
+[UnsafeRowFieldStatus] index: 3, expectedFieldType: TimestampType, isNull: false, isFixedLength: true. 
+[UnsafeRowFieldStatus] index: 4, expectedFieldType: TimestampType, isNull: false, isFixedLength: true. 
+[UnsafeRowFieldStatus] index: 5, expectedFieldType: LongType, isNull: false, isFixedLength: true. 
+	at org.apache.spark.sql.execution.streaming.state.StateStoreProvider$.$anonfun$validateStateRowFormat$2(StateStore.scala:350)
+	at scala.Option.foreach(Option.scala:407)
+	at org.apache.spark.sql.execution.streaming.state.StateStoreProvider$.validateStateRowFormat(StateStore.scala:350)
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider.readSnapshotFile(HDFSBackedStateStoreProvider.scala:599)
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider.$anonfun$loadMap$3(HDFSBackedStateStoreProvider.scala:408)
+	at scala.Option.orElse(Option.scala:447)
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider.$anonfun$loadMap$2(HDFSBackedStateStoreProvider.scala:408)
+	at org.apache.spark.util.Utils$.timeTakenMs(Utils.scala:552)
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider.loadMap(HDFSBackedStateStoreProvider.scala:388)
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider.getLoadedMapForStore(HDFSBackedStateStoreProvider.scala:224)
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider.getReadStore(HDFSBackedStateStoreProvider.scala:215)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.getReadOnly(StateStore.scala:492)
+	at org.apache.spark.sql.execution.streaming.state.ReadStateStoreRDD.compute(StateStoreRDD.scala:92)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.sql.execution.streaming.state.StateStoreRDD.compute(StateStoreRDD.scala:123)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:161)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+
+26/12/19 16:28:06 WARN TaskSetManager: Lost task 3.0 in stage 18.0 (TID 45) (172.18.0.6 executor 1): org.apache.spark.sql.execution.streaming.state.InvalidUnsafeRowException: The streaming query failed by state format invalidation. The following reasons may cause this: 1. An old Spark version wrote the checkpoint that is incompatible with the current one; 2. Broken checkpoint files; 3. The query is changed among restart. For the first case, you can try to restart the application without checkpoint or use the legacy Spark version to process the streaming state.
+Error message is: Variable-length field validation error: field: StructField(session_window,StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)),false), index: 0, UnsafeRow status: [UnsafeRowStatus] expectedSchema: StructType(StructField(session_window,StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)),false),StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(max,TimestampType,true),StructField(min,TimestampType,true),StructField(count,LongType,false)), expectedSchemaNumFields: 6, numFields: 6, bitSetWidthInBytes: 8, rowSizeInBytes: 80
+fieldStatus:
+[UnsafeRowFieldStatus] index: 0, expectedFieldType: StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)), isNull: false, isFixedLength: false. offset: 40, size: 24
+[UnsafeRowFieldStatus] index: 1, expectedFieldType: StringType, isNull: false, isFixedLength: false. offset: 64, size: 8
+[UnsafeRowFieldStatus] index: 2, expectedFieldType: StringType, isNull: false, isFixedLength: false. offset: 72, size: 5
+[UnsafeRowFieldStatus] index: 3, expectedFieldType: TimestampType, isNull: false, isFixedLength: true. 
+[UnsafeRowFieldStatus] index: 4, expectedFieldType: TimestampType, isNull: false, isFixedLength: true. 
+[UnsafeRowFieldStatus] index: 5, expectedFieldType: LongType, isNull: false, isFixedLength: true. 
+	at org.apache.spark.sql.execution.streaming.state.StateStoreProvider$.$anonfun$validateStateRowFormat$2(StateStore.scala:350)
+	at scala.Option.foreach(Option.scala:407)
+	at org.apache.spark.sql.execution.streaming.state.StateStoreProvider$.validateStateRowFormat(StateStore.scala:350)
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider.readSnapshotFile(HDFSBackedStateStoreProvider.scala:599)
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider.$anonfun$loadMap$3(HDFSBackedStateStoreProvider.scala:408)
+	at scala.Option.orElse(Option.scala:447)
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider.$anonfun$loadMap$2(HDFSBackedStateStoreProvider.scala:408)
+	at org.apache.spark.util.Utils$.timeTakenMs(Utils.scala:552)
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider.loadMap(HDFSBackedStateStoreProvider.scala:388)
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider.getLoadedMapForStore(HDFSBackedStateStoreProvider.scala:224)
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider.getReadStore(HDFSBackedStateStoreProvider.scala:215)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.getReadOnly(StateStore.scala:492)
+	at org.apache.spark.sql.execution.streaming.state.ReadStateStoreRDD.compute(StateStoreRDD.scala:92)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.sql.execution.streaming.state.StateStoreRDD.compute(StateStoreRDD.scala:123)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:161)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+
+26/12/19 16:28:06 ERROR TaskSetManager: Task 0 in stage 18.0 failed 4 times; aborting job
+-------------------------------------------
+Batch: 53
+-------------------------------------------
+26/12/19 16:28:06 ERROR WriteToDataSourceV2Exec: Data source write support MicroBatchWrite[epoch: 53, writer: ConsoleWriter[numRows=40, truncate=false]] is aborting.
+26/12/19 16:28:06 ERROR WriteToDataSourceV2Exec: Data source write support MicroBatchWrite[epoch: 53, writer: ConsoleWriter[numRows=40, truncate=false]] aborted.
+26/12/19 16:28:07 WARN TaskSetManager: Lost task 1.1 in stage 18.0 (TID 51) (172.18.0.6 executor 1): TaskKilled (Stage cancelled: Job aborted due to stage failure: Task 0 in stage 18.0 failed 4 times, most recent failure: Lost task 0.3 in stage 18.0 (TID 50) (172.18.0.6 executor 1): org.apache.spark.sql.execution.streaming.state.StateSchemaNotCompatible: Provided schema doesn't match to the schema for existing state! Please note that Spark allow difference of field name: check count of fields and data type of each field.
+- Provided key schema: StructType(StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(sessionStartTime,TimestampType,false))
+- Existing key schema: StructType(StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(sessionStartTime,TimestampType,false))
+- Provided value schema: StructType(StructField(session_window,StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)),false),StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(max,TimestampType,true),StructField(min,TimestampType,true),StructField(count,LongType,false))
+- Existing value schema: StructType(StructField(session_window,StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)),false),StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(count,LongType,false))
+If you want to force running query without schema validation, please set spark.sql.streaming.stateStore.stateSchemaCheck to false.
+Please note running query with incompatible schema could cause indeterministic behavior.
+	at org.apache.spark.sql.execution.streaming.state.StateSchemaCompatibilityChecker.check(StateSchemaCompatibilityChecker.scala:77)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$getStateStoreProvider$2(StateStore.scala:529)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at scala.util.Try$.apply(Try.scala:213)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$getStateStoreProvider$1(StateStore.scala:528)
+	at scala.collection.mutable.HashMap.getOrElseUpdate(HashMap.scala:86)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.getStateStoreProvider(StateStore.scala:521)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.getReadOnly(StateStore.scala:491)
+	at org.apache.spark.sql.execution.streaming.state.ReadStateStoreRDD.compute(StateStoreRDD.scala:92)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.sql.execution.streaming.state.StateStoreRDD.compute(StateStoreRDD.scala:123)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:161)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+
+Driver stacktrace:)
+26/12/19 16:28:07 ERROR MicroBatchExecution: Query session_livreurs [id = ea9c5503-cd40-45cd-a852-4643aedfe618, runId = 6d9062d6-565b-427a-98e6-c4c78a5a1fc8] terminated with error
+org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 18.0 failed 4 times, most recent failure: Lost task 0.3 in stage 18.0 (TID 50) (172.18.0.6 executor 1): org.apache.spark.sql.execution.streaming.state.StateSchemaNotCompatible: Provided schema doesn't match to the schema for existing state! Please note that Spark allow difference of field name: check count of fields and data type of each field.
+- Provided key schema: StructType(StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(sessionStartTime,TimestampType,false))
+- Existing key schema: StructType(StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(sessionStartTime,TimestampType,false))
+- Provided value schema: StructType(StructField(session_window,StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)),false),StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(max,TimestampType,true),StructField(min,TimestampType,true),StructField(count,LongType,false))
+- Existing value schema: StructType(StructField(session_window,StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)),false),StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(count,LongType,false))
+If you want to force running query without schema validation, please set spark.sql.streaming.stateStore.stateSchemaCheck to false.
+Please note running query with incompatible schema could cause indeterministic behavior.
+	at org.apache.spark.sql.execution.streaming.state.StateSchemaCompatibilityChecker.check(StateSchemaCompatibilityChecker.scala:77)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$getStateStoreProvider$2(StateStore.scala:529)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at scala.util.Try$.apply(Try.scala:213)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$getStateStoreProvider$1(StateStore.scala:528)
+	at scala.collection.mutable.HashMap.getOrElseUpdate(HashMap.scala:86)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.getStateStoreProvider(StateStore.scala:521)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.getReadOnly(StateStore.scala:491)
+	at org.apache.spark.sql.execution.streaming.state.ReadStateStoreRDD.compute(StateStoreRDD.scala:92)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.sql.execution.streaming.state.StateStoreRDD.compute(StateStoreRDD.scala:123)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:161)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+
+Driver stacktrace:
+	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2844)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:2780)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:2779)
+	at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62)
+	at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55)
+	at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49)
+	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:2779)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1242)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1242)
+	at scala.Option.foreach(Option.scala:407)
+	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1242)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3048)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2982)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2971)
+	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:49)
+	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:984)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2398)
+	at org.apache.spark.sql.execution.datasources.v2.V2TableWriteExec.writeWithV2(WriteToDataSourceV2Exec.scala:385)
+	at org.apache.spark.sql.execution.datasources.v2.V2TableWriteExec.writeWithV2$(WriteToDataSourceV2Exec.scala:359)
+	at org.apache.spark.sql.execution.datasources.v2.WriteToDataSourceV2Exec.writeWithV2(WriteToDataSourceV2Exec.scala:307)
+	at org.apache.spark.sql.execution.datasources.v2.WriteToDataSourceV2Exec.run(WriteToDataSourceV2Exec.scala:318)
+	at org.apache.spark.sql.execution.datasources.v2.V2CommandExec.result$lzycompute(V2CommandExec.scala:43)
+	at org.apache.spark.sql.execution.datasources.v2.V2CommandExec.result(V2CommandExec.scala:43)
+	at org.apache.spark.sql.execution.datasources.v2.V2CommandExec.executeCollect(V2CommandExec.scala:49)
+	at org.apache.spark.sql.Dataset.collectFromPlan(Dataset.scala:4344)
+	at org.apache.spark.sql.Dataset.$anonfun$collect$1(Dataset.scala:3585)
+	at org.apache.spark.sql.Dataset.$anonfun$withAction$2(Dataset.scala:4334)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:546)
+	at org.apache.spark.sql.Dataset.$anonfun$withAction$1(Dataset.scala:4332)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
+	at org.apache.spark.sql.Dataset.withAction(Dataset.scala:4332)
+	at org.apache.spark.sql.Dataset.collect(Dataset.scala:3585)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$17(MicroBatchExecution.scala:741)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$16(MicroBatchExecution.scala:729)
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427)
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runBatch(MicroBatchExecution.scala:729)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$2(MicroBatchExecution.scala:286)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427)
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:249)
+	at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.execute(TriggerExecutor.scala:67)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:239)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:311)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.org$apache$spark$sql$execution$streaming$StreamExecution$$runStream(StreamExecution.scala:289)
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.$anonfun$run$1(StreamExecution.scala:211)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.run(StreamExecution.scala:211)
+Caused by: org.apache.spark.sql.execution.streaming.state.StateSchemaNotCompatible: Provided schema doesn't match to the schema for existing state! Please note that Spark allow difference of field name: check count of fields and data type of each field.
+- Provided key schema: StructType(StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(sessionStartTime,TimestampType,false))
+- Existing key schema: StructType(StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(sessionStartTime,TimestampType,false))
+- Provided value schema: StructType(StructField(session_window,StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)),false),StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(max,TimestampType,true),StructField(min,TimestampType,true),StructField(count,LongType,false))
+- Existing value schema: StructType(StructField(session_window,StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)),false),StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(count,LongType,false))
+If you want to force running query without schema validation, please set spark.sql.streaming.stateStore.stateSchemaCheck to false.
+Please note running query with incompatible schema could cause indeterministic behavior.
+	at org.apache.spark.sql.execution.streaming.state.StateSchemaCompatibilityChecker.check(StateSchemaCompatibilityChecker.scala:77)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$getStateStoreProvider$2(StateStore.scala:529)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at scala.util.Try$.apply(Try.scala:213)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$getStateStoreProvider$1(StateStore.scala:528)
+	at scala.collection.mutable.HashMap.getOrElseUpdate(HashMap.scala:86)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.getStateStoreProvider(StateStore.scala:521)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.getReadOnly(StateStore.scala:491)
+	at org.apache.spark.sql.execution.streaming.state.ReadStateStoreRDD.compute(StateStoreRDD.scala:92)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.sql.execution.streaming.state.StateStoreRDD.compute(StateStoreRDD.scala:123)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:161)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+26/12/19 16:28:07 WARN TaskSetManager: Lost task 2.2 in stage 18.0 (TID 53) (172.18.0.7 executor 0): TaskKilled (Stage cancelled: Job aborted due to stage failure: Task 0 in stage 18.0 failed 4 times, most recent failure: Lost task 0.3 in stage 18.0 (TID 50) (172.18.0.6 executor 1): org.apache.spark.sql.execution.streaming.state.StateSchemaNotCompatible: Provided schema doesn't match to the schema for existing state! Please note that Spark allow difference of field name: check count of fields and data type of each field.
+- Provided key schema: StructType(StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(sessionStartTime,TimestampType,false))
+- Existing key schema: StructType(StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(sessionStartTime,TimestampType,false))
+- Provided value schema: StructType(StructField(session_window,StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)),false),StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(max,TimestampType,true),StructField(min,TimestampType,true),StructField(count,LongType,false))
+- Existing value schema: StructType(StructField(session_window,StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)),false),StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(count,LongType,false))
+If you want to force running query without schema validation, please set spark.sql.streaming.stateStore.stateSchemaCheck to false.
+Please note running query with incompatible schema could cause indeterministic behavior.
+	at org.apache.spark.sql.execution.streaming.state.StateSchemaCompatibilityChecker.check(StateSchemaCompatibilityChecker.scala:77)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$getStateStoreProvider$2(StateStore.scala:529)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at scala.util.Try$.apply(Try.scala:213)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$getStateStoreProvider$1(StateStore.scala:528)
+	at scala.collection.mutable.HashMap.getOrElseUpdate(HashMap.scala:86)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.getStateStoreProvider(StateStore.scala:521)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.getReadOnly(StateStore.scala:491)
+	at org.apache.spark.sql.execution.streaming.state.ReadStateStoreRDD.compute(StateStoreRDD.scala:92)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.sql.execution.streaming.state.StateStoreRDD.compute(StateStoreRDD.scala:123)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:161)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+
+Driver stacktrace:)
+26/12/19 16:28:07 WARN TaskSetManager: Lost task 3.2 in stage 18.0 (TID 52) (172.18.0.7 executor 0): TaskKilled (Stage cancelled: Job aborted due to stage failure: Task 0 in stage 18.0 failed 4 times, most recent failure: Lost task 0.3 in stage 18.0 (TID 50) (172.18.0.6 executor 1): org.apache.spark.sql.execution.streaming.state.StateSchemaNotCompatible: Provided schema doesn't match to the schema for existing state! Please note that Spark allow difference of field name: check count of fields and data type of each field.
+- Provided key schema: StructType(StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(sessionStartTime,TimestampType,false))
+- Existing key schema: StructType(StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(sessionStartTime,TimestampType,false))
+- Provided value schema: StructType(StructField(session_window,StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)),false),StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(max,TimestampType,true),StructField(min,TimestampType,true),StructField(count,LongType,false))
+- Existing value schema: StructType(StructField(session_window,StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)),false),StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(count,LongType,false))
+If you want to force running query without schema validation, please set spark.sql.streaming.stateStore.stateSchemaCheck to false.
+Please note running query with incompatible schema could cause indeterministic behavior.
+	at org.apache.spark.sql.execution.streaming.state.StateSchemaCompatibilityChecker.check(StateSchemaCompatibilityChecker.scala:77)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$getStateStoreProvider$2(StateStore.scala:529)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at scala.util.Try$.apply(Try.scala:213)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$getStateStoreProvider$1(StateStore.scala:528)
+	at scala.collection.mutable.HashMap.getOrElseUpdate(HashMap.scala:86)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.getStateStoreProvider(StateStore.scala:521)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.getReadOnly(StateStore.scala:491)
+	at org.apache.spark.sql.execution.streaming.state.ReadStateStoreRDD.compute(StateStoreRDD.scala:92)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.sql.execution.streaming.state.StateStoreRDD.compute(StateStoreRDD.scala:123)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:161)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+
+Driver stacktrace:)
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:25:00|2026-12-19 16:35:00|Marrakech |285   |33      |11.6               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Casablanca|756   |92      |12.2               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Marrakech |938   |91      |9.7                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|958   |109     |11.4               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Tanger    |1012  |105     |10.4               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Rabat     |790   |87      |11.0               |
+|2026-12-19 16:25:00|2026-12-19 16:35:00|Casablanca|270   |33      |12.2               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |994   |91      |9.2                |
+|2026-12-19 16:25:00|2026-12-19 16:35:00|Rabat     |288   |32      |11.1               |
+|2026-12-19 16:25:00|2026-12-19 16:35:00|Tanger    |267   |30      |11.2               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Marrakech |718   |78      |10.9               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Casablanca|980   |118     |12.0               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Tanger    |767   |84      |11.0               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |974   |101     |10.4               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Rabat     |953   |110     |11.5               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |967   |112     |11.6               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[STOP] id=ea9c5503-cd40-45cd-a852-4643aedfe618 exception=org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 18.0 failed 4 times, most recent failure: Lost task 0.3 in stage 18.0 (TID 50) (172.18.0.6 executor 1): org.apache.spark.sql.execution.streaming.state.StateSchemaNotCompatible: Provided schema doesn't match to the schema for existing state! Please note that Spark allow difference of field name: check count of fields and data type of each field.
+- Provided key schema: StructType(StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(sessionStartTime,TimestampType,false))
+- Existing key schema: StructType(StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(sessionStartTime,TimestampType,false))
+- Provided value schema: StructType(StructField(session_window,StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)),false),StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(max,TimestampType,true),StructField(min,TimestampType,true),StructField(count,LongType,false))
+- Existing value schema: StructType(StructField(session_window,StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)),false),StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(count,LongType,false))
+If you want to force running query without schema validation, please set spark.sql.streaming.stateStore.stateSchemaCheck to false.
+Please note running query with incompatible schema could cause indeterministic behavior.
+	at org.apache.spark.sql.execution.streaming.state.StateSchemaCompatibilityChecker.check(StateSchemaCompatibilityChecker.scala:77)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$getStateStoreProvider$2(StateStore.scala:529)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at scala.util.Try$.apply(Try.scala:213)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$getStateStoreProvider$1(StateStore.scala:528)
+	at scala.collection.mutable.HashMap.getOrElseUpdate(HashMap.scala:86)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.getStateStoreProvider(StateStore.scala:521)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.getReadOnly(StateStore.scala:491)
+	at org.apache.spark.sql.execution.streaming.state.ReadStateStoreRDD.compute(StateStoreRDD.scala:92)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.sql.execution.streaming.state.StateStoreRDD.compute(StateStoreRDD.scala:123)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:161)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+
+Driver stacktrace:
+	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2844)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:2780)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:2779)
+	at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62)
+	at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55)
+	at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49)
+	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:2779)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1242)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1242)
+	at scala.Option.foreach(Option.scala:407)
+	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1242)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3048)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2982)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2971)
+	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:49)
+	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:984)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2398)
+	at org.apache.spark.sql.execution.datasources.v2.V2TableWriteExec.writeWithV2(WriteToDataSourceV2Exec.scala:385)
+	at org.apache.spark.sql.execution.datasources.v2.V2TableWriteExec.writeWithV2$(WriteToDataSourceV2Exec.scala:359)
+	at org.apache.spark.sql.execution.datasources.v2.WriteToDataSourceV2Exec.writeWithV2(WriteToDataSourceV2Exec.scala:307)
+	at org.apache.spark.sql.execution.datasources.v2.WriteToDataSourceV2Exec.run(WriteToDataSourceV2Exec.scala:318)
+	at org.apache.spark.sql.execution.datasources.v2.V2CommandExec.result$lzycompute(V2CommandExec.scala:43)
+	at org.apache.spark.sql.execution.datasources.v2.V2CommandExec.result(V2CommandExec.scala:43)
+	at org.apache.spark.sql.execution.datasources.v2.V2CommandExec.executeCollect(V2CommandExec.scala:49)
+	at org.apache.spark.sql.Dataset.collectFromPlan(Dataset.scala:4344)
+	at org.apache.spark.sql.Dataset.$anonfun$collect$1(Dataset.scala:3585)
+	at org.apache.spark.sql.Dataset.$anonfun$withAction$2(Dataset.scala:4334)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:546)
+	at org.apache.spark.sql.Dataset.$anonfun$withAction$1(Dataset.scala:4332)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
+	at org.apache.spark.sql.Dataset.withAction(Dataset.scala:4332)
+	at org.apache.spark.sql.Dataset.collect(Dataset.scala:3585)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$17(MicroBatchExecution.scala:741)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$16(MicroBatchExecution.scala:729)
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427)
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runBatch(MicroBatchExecution.scala:729)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$2(MicroBatchExecution.scala:286)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427)
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:249)
+	at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.execute(TriggerExecutor.scala:67)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:239)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:311)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.org$apache$spark$sql$execution$streaming$StreamExecution$$runStream(StreamExecution.scala:289)
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.$anonfun$run$1(StreamExecution.scala:211)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.run(StreamExecution.scala:211)
+Caused by: org.apache.spark.sql.execution.streaming.state.StateSchemaNotCompatible: Provided schema doesn't match to the schema for existing state! Please note that Spark allow difference of field name: check count of fields and data type of each field.
+- Provided key schema: StructType(StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(sessionStartTime,TimestampType,false))
+- Existing key schema: StructType(StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(sessionStartTime,TimestampType,false))
+- Provided value schema: StructType(StructField(session_window,StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)),false),StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(max,TimestampType,true),StructField(min,TimestampType,true),StructField(count,LongType,false))
+- Existing value schema: StructType(StructField(session_window,StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)),false),StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(count,LongType,false))
+If you want to force running query without schema validation, please set spark.sql.streaming.stateStore.stateSchemaCheck to false.
+Please note running query with incompatible schema could cause indeterministic behavior.
+	at org.apache.spark.sql.execution.streaming.state.StateSchemaCompatibilityChecker.check(StateSchemaCompatibilityChecker.scala:77)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$getStateStoreProvider$2(StateStore.scala:529)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at scala.util.Try$.apply(Try.scala:213)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$getStateStoreProvider$1(StateStore.scala:528)
+	at scala.collection.mutable.HashMap.getOrElseUpdate(HashMap.scala:86)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.getStateStoreProvider(StateStore.scala:521)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.getReadOnly(StateStore.scala:491)
+	at org.apache.spark.sql.execution.streaming.state.ReadStateStoreRDD.compute(StateStoreRDD.scala:92)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.sql.execution.streaming.state.StateStoreRDD.compute(StateStoreRDD.scala:123)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:161)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+
+[PROGRESS] sliding_annulation batch=53 lignes=2886 watermark=2026-12-19T16:15:29.000Z rejetees_retard=37 start={"orders": {"2": 12195, "1": 11997, "0": 12379}} end={"orders": {"2": 13151, "1": 12997, "0": 13309}}
+[PROGRESS] silver_orders_clean batch=54 lignes=98 watermark=2026-12-19T16:18:00.000Z rejetees_retard=3 start={"orders": {"2": 13150, "1": 12997, "0": 13307}} end={"orders": {"2": 13185, "1": 13030, "0": 13337}}
+26/12/19 16:28:08 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[STOP] id=ac754fc5-89dc-420a-b7ae-c07a7b08ba47 exception=None
+26/12/19 16:28:10 WARN TaskSetManager: Lost task 32.0 in stage 28.0 (TID 107) (172.18.0.7 executor 0): TaskKilled (Stage cancelled: Job 16 cancelled part of cancelled job group 214b35f6-3052-486b-8dc4-0931b359f403)
+26/12/19 16:28:10 WARN TaskSetManager: Lost task 33.0 in stage 28.0 (TID 108) (172.18.0.7 executor 0): TaskKilled (Stage cancelled: Job 16 cancelled part of cancelled job group 214b35f6-3052-486b-8dc4-0931b359f403)
+[STOP] id=7452531c-d7ff-4959-b8bd-3e890028c902 exception=None
+[STOP] id=1042fdb9-ba17-459c-95cc-3b6fb89ec2b1 exception=None
+Pipeline arrêté proprement (les checkpoints conservent les offsets).
+26/12/19 16:28:10 WARN Dispatcher: Message RemoteProcessDisconnected(172.18.0.7:51664) dropped. Could not find BlockManagerEndpoint1.
+Traceback (most recent call last):
+  File "/home/jovyan/jobs/partie6_pipeline.py", line 297, in <module>
+    main()
+  File "/home/jovyan/jobs/partie6_pipeline.py", line 287, in main
+    raise RuntimeError(f"La requête {query.name} a échoué : {exc}")
+RuntimeError: La requête session_livreurs a échoué : Job aborted due to stage failure: Task 0 in stage 18.0 failed 4 times, most recent failure: Lost task 0.3 in stage 18.0 (TID 50) (172.18.0.6 executor 1): org.apache.spark.sql.execution.streaming.state.StateSchemaNotCompatible: Provided schema doesn't match to the schema for existing state! Please note that Spark allow difference of field name: check count of fields and data type of each field.
+- Provided key schema: StructType(StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(sessionStartTime,TimestampType,false))
+- Existing key schema: StructType(StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(sessionStartTime,TimestampType,false))
+- Provided value schema: StructType(StructField(session_window,StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)),false),StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(max,TimestampType,true),StructField(min,TimestampType,true),StructField(count,LongType,false))
+- Existing value schema: StructType(StructField(session_window,StructType(StructField(start,TimestampType,true),StructField(end,TimestampType,true)),false),StructField(courier_id,StringType,true),StructField(city,StringType,true),StructField(count,LongType,false))
+If you want to force running query without schema validation, please set spark.sql.streaming.stateStore.stateSchemaCheck to false.
+Please note running query with incompatible schema could cause indeterministic behavior.
+	at org.apache.spark.sql.execution.streaming.state.StateSchemaCompatibilityChecker.check(StateSchemaCompatibilityChecker.scala:77)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$getStateStoreProvider$2(StateStore.scala:529)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at scala.util.Try$.apply(Try.scala:213)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.$anonfun$getStateStoreProvider$1(StateStore.scala:528)
+	at scala.collection.mutable.HashMap.getOrElseUpdate(HashMap.scala:86)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.getStateStoreProvider(StateStore.scala:521)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.getReadOnly(StateStore.scala:491)
+	at org.apache.spark.sql.execution.streaming.state.ReadStateStoreRDD.compute(StateStoreRDD.scala:92)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.sql.execution.streaming.state.StateStoreRDD.compute(StateStoreRDD.scala:123)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:364)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:328)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:161)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+
+Driver stacktrace:
+=== Streaming Query ===
+Identifier: session_livreurs [id = ea9c5503-cd40-45cd-a852-4643aedfe618, runId = 6d9062d6-565b-427a-98e6-c4c78a5a1fc8]
+Current Committed Offsets: {KafkaV2[Subscribe[orders]]: {"orders":{"2":12195,"1":11997,"0":12379}}}
+Current Available Offsets: {KafkaV2[Subscribe[orders]]: {"orders":{"2":13154,"1":12999,"0":13311}}}
+
+Current State: ACTIVE
+Thread State: RUNNABLE
+
+Logical Plan:
+WriteToMicroBatchDataSource org.apache.spark.sql.execution.streaming.ConsoleTable$@3b907ad, ea9c5503-cd40-45cd-a852-4643aedfe618, [queryName=session_livreurs, truncate=false, numRows=40, checkpointLocation=s3a://lake/checkpoints/session_livreurs], Append
++- Project [courier_id#665, city#660, session_window#744-T600000ms.start AS session_debut#832, session_window#744-T600000ms.end AS session_fin#833, round((cast((unix_timestamp(session_window#744-T600000ms.end, yyyy-MM-dd HH:mm:ss, Some(UTC), false) - unix_timestamp(session_window#744-T600000ms.start, yyyy-MM-dd HH:mm:ss, Some(UTC), false)) as double) / cast(60 as double)), 1) AS duree_session_min#834, round((cast((unix_timestamp(dernier_evenement#767, yyyy-MM-dd HH:mm:ss, Some(UTC), false) - unix_timestamp(premier_evenement#765, yyyy-MM-dd HH:mm:ss, Some(UTC), false)) as double) / cast(60 as double)), 1) AS duree_active_min#835, nb_evenements#763L]
+   +- Aggregate [session_window#783-T600000ms, courier_id#665, city#660], [session_window#783-T600000ms AS session_window#744-T600000ms, courier_id#665, city#660, count(1) AS nb_evenements#763L, min(event_time#680-T600000ms) AS premier_evenement#765, max(event_time#680-T600000ms) AS dernier_evenement#767]
+      +- Filter isnotnull(event_time#680-T600000ms)
+         +- Project [named_struct(start, precisetimestampconversion(precisetimestampconversion(event_time#680-T600000ms, TimestampType, LongType), LongType, TimestampType), end, knownnullable(precisetimestampconversion(precisetimestampconversion(cast(event_time#680-T600000ms + cast(5 minutes as interval) as timestamp), TimestampType, LongType), LongType, TimestampType))) AS session_window#783-T600000ms, restaurant_id#658, order_id#657, customer_id#659, city#660, status#661, amount_mad#662, items_count#663, distance_km#664, courier_id#665, event_time#680-T600000ms, kafka_partition#640, kafka_offset#641L, kafka_timestamp#642, restaurant_name#1, category#2, distance_band#709, date#726]
+            +- Project [restaurant_id#658, order_id#657, customer_id#659, city#660, status#661, amount_mad#662, items_count#663, distance_km#664, courier_id#665, event_time#680-T600000ms, kafka_partition#640, kafka_offset#641L, kafka_timestamp#642, restaurant_name#1, category#2, distance_band#709, to_date(event_time#680-T600000ms, None, Some(UTC), false) AS date#726]
+               +- Project [restaurant_id#658, order_id#657, customer_id#659, city#660, status#661, amount_mad#662, items_count#663, distance_km#664, courier_id#665, event_time#680-T600000ms, kafka_partition#640, kafka_offset#641L, kafka_timestamp#642, restaurant_name#1, category#2, CASE WHEN (distance_km#664 < cast(2 as double)) THEN court WHEN (distance_km#664 <= cast(5 as double)) THEN moyen ELSE long END AS distance_band#709]
+                  +- Project [restaurant_id#658, order_id#657, customer_id#659, city#660, status#661, amount_mad#662, items_count#663, distance_km#664, courier_id#665, event_time#680-T600000ms, kafka_partition#640, kafka_offset#641L, kafka_timestamp#642, restaurant_name#1, category#2]
+                     +- Join LeftOuter, (restaurant_id#658 = restaurant_id#0)
+                        :- DeduplicateWithinWatermark [order_id#657, status#661]
+                        :  +- EventTimeWatermark event_time#680: timestamp, 10 minutes
+                        :     +- Filter (isnotnull(order_id#657) AND isnotnull(event_time#680))
+                        :        +- Project [order_id#657, restaurant_id#658, customer_id#659, city#660, status#661, amount_mad#662, items_count#663, distance_km#664, courier_id#665, to_timestamp(event_time#666, None, TimestampType, Some(UTC), false) AS event_time#680, kafka_partition#640, kafka_offset#641L, kafka_timestamp#642]
+                        :           +- Project [o#639.order_id AS order_id#657, o#639.restaurant_id AS restaurant_id#658, o#639.customer_id AS customer_id#659, o#639.city AS city#660, o#639.status AS status#661, o#639.amount_mad AS amount_mad#662, o#639.items_count AS items_count#663, o#639.distance_km AS distance_km#664, o#639.courier_id AS courier_id#665, o#639.event_time AS event_time#666, kafka_partition#640, kafka_offset#641L, kafka_timestamp#642]
+                        :              +- Project [from_json(StructField(order_id,StringType,false), StructField(restaurant_id,StringType,false), StructField(customer_id,StringType,true), StructField(city,StringType,false), StructField(status,StringType,false), StructField(amount_mad,DoubleType,false), StructField(items_count,IntegerType,true), StructField(distance_km,DoubleType,true), StructField(courier_id,StringType,true), StructField(event_time,StringType,true), cast(value#611 as string), Some(UTC)) AS o#639, partition#613 AS kafka_partition#640, offset#614L AS kafka_offset#641L, timestamp#615 AS kafka_timestamp#642]
+                        :                 +- StreamingDataSourceV2Relation [key#610, value#611, topic#612, partition#613, offset#614L, timestamp#615, timestampType#616], org.apache.spark.sql.kafka010.KafkaSourceProvider$KafkaScan@5de69103, KafkaV2[Subscribe[orders]]
+                        +- ResolvedHint (strategy=broadcast)
+                           +- Relation [restaurant_id#0,restaurant_name#1,category#2] json
+

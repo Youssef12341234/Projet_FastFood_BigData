@@ -1,0 +1,1523 @@
+redemarrage=16:07:22
+:: loading settings :: url = jar:file:/usr/local/spark-3.5.0-bin-hadoop3/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /opt/fastfood-data/.ivy2/cache
+The jars for the packages stored in: /opt/fastfood-data/.ivy2/jars
+org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
+io.delta#delta-spark_2.12 added as a dependency
+org.apache.hadoop#hadoop-aws added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-9ec48f4a-c09c-4c67-9fa8-d48a5b02b82d;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.0 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.0 in central
+	found org.apache.kafka#kafka-clients;3.4.1 in central
+	found org.lz4#lz4-java;1.8.0 in central
+	found org.xerial.snappy#snappy-java;1.1.10.3 in central
+	found org.slf4j#slf4j-api;2.0.7 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.3.4 in central
+	found org.apache.hadoop#hadoop-client-api;3.3.4 in central
+	found commons-logging#commons-logging;1.1.3 in central
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.apache.commons#commons-pool2;2.11.1 in central
+	found io.delta#delta-spark_2.12;3.2.0 in central
+	found io.delta#delta-storage;3.2.0 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+	found org.apache.hadoop#hadoop-aws;3.3.4 in central
+	found com.amazonaws#aws-java-sdk-bundle;1.12.262 in central
+	found org.wildfly.openssl#wildfly-openssl;1.0.7.Final in central
+:: resolution report :: resolve 222ms :: artifacts dl 10ms
+	:: modules in use:
+	com.amazonaws#aws-java-sdk-bundle;1.12.262 from central in [default]
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	commons-logging#commons-logging;1.1.3 from central in [default]
+	io.delta#delta-spark_2.12;3.2.0 from central in [default]
+	io.delta#delta-storage;3.2.0 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	org.apache.commons#commons-pool2;2.11.1 from central in [default]
+	org.apache.hadoop#hadoop-aws;3.3.4 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.3.4 from central in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.3.4 from central in [default]
+	org.apache.kafka#kafka-clients;3.4.1 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.0 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.0 from central in [default]
+	org.lz4#lz4-java;1.8.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.7 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.0.7.Final from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.3 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   17  |   0   |   0   |   0   ||   17  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-9ec48f4a-c09c-4c67-9fa8-d48a5b02b82d
+	confs: [default]
+	0 artifacts copied, 17 already retrieved (0kB/4ms)
+26/12/19 16:07:23 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/19 16:07:23 INFO SparkContext: Running Spark version 3.5.0
+26/12/19 16:07:23 INFO SparkContext: OS info Linux, 7.0.14-linuxkit, aarch64
+26/12/19 16:07:23 INFO SparkContext: Java version 17.0.8.1
+26/12/19 16:07:23 INFO ResourceUtils: ==============================================================
+26/12/19 16:07:23 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/19 16:07:23 INFO ResourceUtils: ==============================================================
+26/12/19 16:07:23 INFO SparkContext: Submitted application: fastfood-partie6-pipeline
+26/12/19 16:07:23 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 900, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/19 16:07:23 INFO ResourceProfile: Limiting resource is cpu
+26/12/19 16:07:23 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/19 16:07:23 INFO SecurityManager: Changing view acls to: jovyan
+26/12/19 16:07:23 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/19 16:07:23 INFO SecurityManager: Changing view acls groups to: 
+26/12/19 16:07:23 INFO SecurityManager: Changing modify acls groups to: 
+26/12/19 16:07:23 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan; groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY
+26/12/19 16:07:23 INFO Utils: Successfully started service 'sparkDriver' on port 35495.
+26/12/19 16:07:23 INFO SparkEnv: Registering MapOutputTracker
+26/12/19 16:07:23 INFO SparkEnv: Registering BlockManagerMaster
+26/12/19 16:07:23 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/19 16:07:23 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/19 16:07:23 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/19 16:07:23 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-1f8df35a-93ae-48b2-a1d9-554b66241c5d
+26/12/19 16:07:24 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/19 16:07:24 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/19 16:07:24 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/19 16:07:24 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/19 16:07:24 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar at spark://jupyter:35495/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/io.delta_delta-spark_2.12-3.2.0.jar at spark://jupyter:35495/jars/io.delta_delta-spark_2.12-3.2.0.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at spark://jupyter:35495/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar at spark://jupyter:35495/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar at spark://jupyter:35495/jars/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar at spark://jupyter:35495/jars/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar at spark://jupyter:35495/jars/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar at spark://jupyter:35495/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar at spark://jupyter:35495/jars/org.lz4_lz4-java-1.8.0.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar at spark://jupyter:35495/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar at spark://jupyter:35495/jars/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar at spark://jupyter:35495/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar at spark://jupyter:35495/jars/commons-logging_commons-logging-1.1.3.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/io.delta_delta-storage-3.2.0.jar at spark://jupyter:35495/jars/io.delta_delta-storage-3.2.0.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://jupyter:35495/jars/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at spark://jupyter:35495/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at spark://jupyter:35495/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO SparkContext: Added file file:///home/jovyan/jobs/common.py at spark://jupyter:35495/files/common.py with timestamp 1797696443856
+26/12/19 16:07:24 INFO Utils: Copying /home/jovyan/jobs/common.py to /tmp/spark-a2850650-16fa-49b2-9fb5-f063a979acc1/userFiles-8159ac33-220f-4a3b-b423-0563b80fc674/common.py
+26/12/19 16:07:24 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar at spark://jupyter:35495/files/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar to /tmp/spark-a2850650-16fa-49b2-9fb5-f063a979acc1/userFiles-8159ac33-220f-4a3b-b423-0563b80fc674/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar
+26/12/19 16:07:24 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/io.delta_delta-spark_2.12-3.2.0.jar at spark://jupyter:35495/files/io.delta_delta-spark_2.12-3.2.0.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/io.delta_delta-spark_2.12-3.2.0.jar to /tmp/spark-a2850650-16fa-49b2-9fb5-f063a979acc1/userFiles-8159ac33-220f-4a3b-b423-0563b80fc674/io.delta_delta-spark_2.12-3.2.0.jar
+26/12/19 16:07:24 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at spark://jupyter:35495/files/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar to /tmp/spark-a2850650-16fa-49b2-9fb5-f063a979acc1/userFiles-8159ac33-220f-4a3b-b423-0563b80fc674/org.apache.hadoop_hadoop-aws-3.3.4.jar
+26/12/19 16:07:24 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar at spark://jupyter:35495/files/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar to /tmp/spark-a2850650-16fa-49b2-9fb5-f063a979acc1/userFiles-8159ac33-220f-4a3b-b423-0563b80fc674/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar
+26/12/19 16:07:24 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar at spark://jupyter:35495/files/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar to /tmp/spark-a2850650-16fa-49b2-9fb5-f063a979acc1/userFiles-8159ac33-220f-4a3b-b423-0563b80fc674/org.apache.kafka_kafka-clients-3.4.1.jar
+26/12/19 16:07:24 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar at spark://jupyter:35495/files/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar to /tmp/spark-a2850650-16fa-49b2-9fb5-f063a979acc1/userFiles-8159ac33-220f-4a3b-b423-0563b80fc674/com.google.code.findbugs_jsr305-3.0.0.jar
+26/12/19 16:07:24 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar at spark://jupyter:35495/files/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar to /tmp/spark-a2850650-16fa-49b2-9fb5-f063a979acc1/userFiles-8159ac33-220f-4a3b-b423-0563b80fc674/org.apache.commons_commons-pool2-2.11.1.jar
+26/12/19 16:07:24 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar at spark://jupyter:35495/files/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar to /tmp/spark-a2850650-16fa-49b2-9fb5-f063a979acc1/userFiles-8159ac33-220f-4a3b-b423-0563b80fc674/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar
+26/12/19 16:07:24 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar at spark://jupyter:35495/files/org.lz4_lz4-java-1.8.0.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar to /tmp/spark-a2850650-16fa-49b2-9fb5-f063a979acc1/userFiles-8159ac33-220f-4a3b-b423-0563b80fc674/org.lz4_lz4-java-1.8.0.jar
+26/12/19 16:07:24 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar at spark://jupyter:35495/files/org.xerial.snappy_snappy-java-1.1.10.3.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar to /tmp/spark-a2850650-16fa-49b2-9fb5-f063a979acc1/userFiles-8159ac33-220f-4a3b-b423-0563b80fc674/org.xerial.snappy_snappy-java-1.1.10.3.jar
+26/12/19 16:07:24 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar at spark://jupyter:35495/files/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar to /tmp/spark-a2850650-16fa-49b2-9fb5-f063a979acc1/userFiles-8159ac33-220f-4a3b-b423-0563b80fc674/org.slf4j_slf4j-api-2.0.7.jar
+26/12/19 16:07:24 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar at spark://jupyter:35495/files/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar to /tmp/spark-a2850650-16fa-49b2-9fb5-f063a979acc1/userFiles-8159ac33-220f-4a3b-b423-0563b80fc674/org.apache.hadoop_hadoop-client-api-3.3.4.jar
+26/12/19 16:07:24 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar at spark://jupyter:35495/files/commons-logging_commons-logging-1.1.3.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar to /tmp/spark-a2850650-16fa-49b2-9fb5-f063a979acc1/userFiles-8159ac33-220f-4a3b-b423-0563b80fc674/commons-logging_commons-logging-1.1.3.jar
+26/12/19 16:07:24 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/io.delta_delta-storage-3.2.0.jar at spark://jupyter:35495/files/io.delta_delta-storage-3.2.0.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/io.delta_delta-storage-3.2.0.jar to /tmp/spark-a2850650-16fa-49b2-9fb5-f063a979acc1/userFiles-8159ac33-220f-4a3b-b423-0563b80fc674/io.delta_delta-storage-3.2.0.jar
+26/12/19 16:07:24 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://jupyter:35495/files/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar to /tmp/spark-a2850650-16fa-49b2-9fb5-f063a979acc1/userFiles-8159ac33-220f-4a3b-b423-0563b80fc674/org.antlr_antlr4-runtime-4.9.3.jar
+26/12/19 16:07:24 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at spark://jupyter:35495/files/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar to /tmp/spark-a2850650-16fa-49b2-9fb5-f063a979acc1/userFiles-8159ac33-220f-4a3b-b423-0563b80fc674/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar
+26/12/19 16:07:24 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at spark://jupyter:35495/files/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1797696443856
+26/12/19 16:07:24 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar to /tmp/spark-a2850650-16fa-49b2-9fb5-f063a979acc1/userFiles-8159ac33-220f-4a3b-b423-0563b80fc674/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar
+26/12/19 16:07:24 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/19 16:07:24 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.4:7077 after 7 ms (0 ms spent in bootstraps)
+26/12/19 16:07:24 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261219160724-0003
+26/12/19 16:07:24 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261219160724-0003/0 on worker-20261219155351-172.18.0.7-43765 (172.18.0.7:43765) with 2 core(s)
+26/12/19 16:07:24 INFO StandaloneSchedulerBackend: Granted executor ID app-20261219160724-0003/0 on hostPort 172.18.0.7:43765 with 2 core(s), 900.0 MiB RAM
+26/12/19 16:07:24 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261219160724-0003/1 on worker-20261219155351-172.18.0.6-45823 (172.18.0.6:45823) with 2 core(s)
+26/12/19 16:07:24 INFO StandaloneSchedulerBackend: Granted executor ID app-20261219160724-0003/1 on hostPort 172.18.0.6:45823 with 2 core(s), 900.0 MiB RAM
+26/12/19 16:07:24 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 46871.
+26/12/19 16:07:24 INFO NettyBlockTransferService: Server created on jupyter 0.0.0.0:46871
+26/12/19 16:07:24 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/19 16:07:24 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, jupyter, 46871, None)
+26/12/19 16:07:24 INFO BlockManagerMasterEndpoint: Registering block manager jupyter:46871 with 434.4 MiB RAM, BlockManagerId(driver, jupyter, 46871, None)
+26/12/19 16:07:24 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, jupyter, 46871, None)
+26/12/19 16:07:24 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, jupyter, 46871, None)
+26/12/19 16:07:24 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261219160724-0003/0 is now RUNNING
+26/12/19 16:07:24 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261219160724-0003/1 is now RUNNING
+26/12/19 16:07:24 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+Spark 3.5.0 | master spark://spark-master:7077
+26/12/19 16:07:25 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+Référentiel restaurants : 200 lignes
+26/12/19 16:07:28 WARN KafkaSourceProvider: Kafka option 'kafka.group.id' has been set on this query, it is
+ not recommended to set this option. This option is unsafe to use since multiple concurrent
+ queries or sources using the same group id will interfere with each other as they are part
+ of the same consumer group. Restarted queries may also suffer interference from the
+ previous run having the same group id. The user should have only one query per group id,
+ and/or set the option 'kafka.session.timeout.ms' to be very small so that the Kafka
+ consumers from the previous query are marked dead by the Kafka group coordinator before the
+ restarted query starts running.
+    
+26/12/19 16:07:29 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/19 16:07:29 WARN KafkaSourceProvider: Kafka option 'kafka.group.id' has been set on this query, it is
+ not recommended to set this option. This option is unsafe to use since multiple concurrent
+ queries or sources using the same group id will interfere with each other as they are part
+ of the same consumer group. Restarted queries may also suffer interference from the
+ previous run having the same group id. The user should have only one query per group id,
+ and/or set the option 'kafka.session.timeout.ms' to be very small so that the Kafka
+ consumers from the previous query are marked dead by the Kafka group coordinator before the
+ restarted query starts running.
+    
+26/12/19 16:07:29 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, group.id, auto.offset.reset]' were supplied but are not used yet.
+26/12/19 16:07:29 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/19 16:07:29 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/19 16:07:29 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/19 16:07:29 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/19 16:07:29 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/19 16:07:29 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+-------------------------------------------
+Batch: 15
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |227   |22      |9.7                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Tanger    |714   |84      |11.8               |
+|2026-12-19 15:50:00|2026-12-19 16:00:00|Marrakech |721   |63      |8.7                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |219   |35      |16.0               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Casablanca|665   |72      |10.8               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |231   |24      |10.4               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Marrakech |1036  |107     |10.3               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Tanger    |1009  |116     |11.5               |
+|2026-12-19 15:50:00|2026-12-19 16:00:00|Tanger    |727   |76      |10.5               |
+|2026-12-19 15:50:00|2026-12-19 16:00:00|Casablanca|737   |77      |10.4               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Marrakech |761   |74      |9.7                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |742   |80      |10.8               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Rabat     |1002  |112     |11.2               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Casablanca|977   |107     |11.0               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|218   |28      |12.8               |
+|2026-12-19 15:50:00|2026-12-19 16:00:00|Rabat     |712   |64      |9.0                |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+-------------------------------------------
+Batch: 15
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+[PROGRESS] silver_orders_clean batch=16 lignes=68 watermark=2026-12-19T15:57:29.000Z rejetees_retard=0 start={"orders": {"2": 5248, "1": 5028, "0": 5266}} end={"orders": {"2": 5269, "1": 5049, "0": 5292}}
+[PROGRESS] sliding_annulation batch=15 lignes=1734 watermark=2026-12-19T15:55:59.000Z rejetees_retard=9 start={"orders": {"2": 4665, "1": 4473, "0": 4674}} end={"orders": {"2": 5250, "1": 5028, "0": 5268}}
+[PROGRESS] session_livreurs batch=15 lignes=1736 watermark=2026-12-19T15:55:59.000Z rejetees_retard=9 start={"orders": {"2": 4665, "1": 4473, "0": 4674}} end={"orders": {"2": 5251, "1": 5028, "0": 5269}}
+-------------------------------------------
+Batch: 16
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 16
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Tanger    |721   |84      |11.7               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |232   |22      |9.5                |
+|2026-12-19 15:50:00|2026-12-19 16:00:00|Marrakech |721   |63      |8.7                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Casablanca|675   |74      |11.0               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |226   |35      |15.5               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |240   |25      |10.4               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Marrakech |1036  |107     |10.3               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |751   |81      |10.8               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Marrakech |766   |74      |9.7                |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Rabat     |1003  |112     |11.2               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|228   |30      |13.2               |
+|2026-12-19 15:50:00|2026-12-19 16:00:00|Rabat     |713   |64      |9.0                |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+26/12/19 16:07:35 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[PROGRESS] gold_kpi_city_10min batch=15 lignes=1731 watermark=2026-12-19T15:55:59.000Z rejetees_retard=9 start={"orders": {"2": 4665, "1": 4473, "0": 4674}} end={"orders": {"2": 5248, "1": 5028, "0": 5267}}
+[PROGRESS] sliding_annulation batch=16 lignes=82 watermark=2026-12-19T15:57:29.000Z rejetees_retard=0 start={"orders": {"2": 5250, "1": 5028, "0": 5268}} end={"orders": {"2": 5275, "1": 5053, "0": 5300}}
+[PROGRESS] session_livreurs batch=16 lignes=80 watermark=2026-12-19T15:57:29.000Z rejetees_retard=0 start={"orders": {"2": 5251, "1": 5028, "0": 5269}} end={"orders": {"2": 5275, "1": 5053, "0": 5300}}
+[PROGRESS] gold_kpi_city_10min batch=16 lignes=175 watermark=2026-12-19T15:57:29.000Z rejetees_retard=0 start={"orders": {"2": 5248, "1": 5028, "0": 5267}} end={"orders": {"2": 5308, "1": 5081, "0": 5329}}
+-------------------------------------------
+Batch: 17
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 17
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |278   |32      |11.5               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Tanger    |753   |89      |11.8               |
+|2026-12-19 15:50:00|2026-12-19 16:00:00|Marrakech |721   |63      |8.7                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |280   |27      |9.6                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Casablanca|726   |78      |10.7               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |257   |40      |15.6               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Marrakech |1039  |107     |10.3               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Tanger    |1010  |116     |11.5               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Marrakech |815   |84      |10.3               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |793   |83      |10.5               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Rabat     |1006  |113     |11.2               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|277   |34      |12.3               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Casablanca|979   |107     |10.9               |
+|2026-12-19 15:50:00|2026-12-19 16:00:00|Rabat     |714   |65      |9.1                |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=17 lignes=527 watermark=2026-12-19T15:57:32.000Z rejetees_retard=7 start={"orders": {"2": 5269, "1": 5049, "0": 5292}} end={"orders": {"2": 5441, "1": 5219, "0": 5477}}
+[PROGRESS] gold_kpi_city_10min batch=17 lignes=419 watermark=2026-12-19T15:57:38.000Z rejetees_retard=7 start={"orders": {"2": 5308, "1": 5081, "0": 5329}} end={"orders": {"2": 5441, "1": 5219, "0": 5477}}
+[PROGRESS] sliding_annulation batch=17 lignes=509 watermark=2026-12-19T15:57:33.000Z rejetees_retard=7 start={"orders": {"2": 5275, "1": 5053, "0": 5300}} end={"orders": {"2": 5441, "1": 5219, "0": 5477}}
+[PROGRESS] session_livreurs batch=17 lignes=509 watermark=2026-12-19T15:57:33.000Z rejetees_retard=7 start={"orders": {"2": 5275, "1": 5053, "0": 5300}} end={"orders": {"2": 5441, "1": 5219, "0": 5477}}
+-------------------------------------------
+Batch: 18
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 18
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Tanger    |803   |91      |11.3               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |323   |37      |11.5               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |304   |42      |13.8               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |332   |27      |8.1                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Casablanca|783   |84      |10.7               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Tanger    |1013  |116     |11.5               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Marrakech |1040  |107     |10.3               |
+|2026-12-19 15:50:00|2026-12-19 16:00:00|Casablanca|737   |77      |10.4               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Marrakech |861   |89      |10.3               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |846   |83      |9.8                |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Rabat     |1007  |113     |11.2               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|333   |39      |11.7               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Casablanca|980   |108     |11.0               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=18 lignes=600 watermark=2026-12-19T15:57:59.000Z rejetees_retard=10 start={"orders": {"2": 5441, "1": 5219, "0": 5477}} end={"orders": {"2": 5656, "1": 5400, "0": 5681}}
+[PROGRESS] gold_kpi_city_10min batch=18 lignes=600 watermark=2026-12-19T15:57:59.000Z rejetees_retard=10 start={"orders": {"2": 5441, "1": 5219, "0": 5477}} end={"orders": {"2": 5656, "1": 5400, "0": 5681}}
+[PROGRESS] sliding_annulation batch=18 lignes=600 watermark=2026-12-19T15:57:59.000Z rejetees_retard=10 start={"orders": {"2": 5441, "1": 5219, "0": 5477}} end={"orders": {"2": 5656, "1": 5400, "0": 5681}}
+[PROGRESS] session_livreurs batch=18 lignes=600 watermark=2026-12-19T15:57:59.000Z rejetees_retard=10 start={"orders": {"2": 5441, "1": 5219, "0": 5477}} end={"orders": {"2": 5656, "1": 5400, "0": 5681}}
+-------------------------------------------
+Batch: 19
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 19
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |368   |40      |10.9               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Tanger    |866   |96      |11.1               |
+|2026-12-19 15:50:00|2026-12-19 16:00:00|Marrakech |722   |63      |8.7                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Casablanca|841   |87      |10.3               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |367   |47      |12.8               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |374   |32      |8.6                |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Marrakech |1042  |107     |10.3               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Tanger    |1014  |116     |11.4               |
+|2026-12-19 15:50:00|2026-12-19 16:00:00|Tanger    |728   |76      |10.4               |
+|2026-12-19 15:50:00|2026-12-19 16:00:00|Casablanca|738   |77      |10.4               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Marrakech |907   |92      |10.1               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |890   |88      |9.9                |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Rabat     |1009  |113     |11.2               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|390   |42      |10.8               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Casablanca|982   |108     |11.0               |
+|2026-12-19 15:50:00|2026-12-19 16:00:00|Rabat     |714   |65      |9.1                |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=19 lignes=589 watermark=2026-12-19T15:58:29.000Z rejetees_retard=5 start={"orders": {"2": 5656, "1": 5400, "0": 5681}} end={"orders": {"2": 5852, "1": 5593, "0": 5881}}
+[PROGRESS] gold_kpi_city_10min batch=19 lignes=587 watermark=2026-12-19T15:58:29.000Z rejetees_retard=5 start={"orders": {"2": 5656, "1": 5400, "0": 5681}} end={"orders": {"2": 5850, "1": 5593, "0": 5881}}
+[PROGRESS] sliding_annulation batch=19 lignes=589 watermark=2026-12-19T15:58:29.000Z rejetees_retard=5 start={"orders": {"2": 5656, "1": 5400, "0": 5681}} end={"orders": {"2": 5852, "1": 5593, "0": 5881}}
+[PROGRESS] session_livreurs batch=19 lignes=589 watermark=2026-12-19T15:58:29.000Z rejetees_retard=5 start={"orders": {"2": 5656, "1": 5400, "0": 5681}} end={"orders": {"2": 5852, "1": 5593, "0": 5881}}
+-------------------------------------------
+Batch: 20
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Tanger    |918   |97      |10.6               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |402   |44      |10.9               |
+|2026-12-19 15:50:00|2026-12-19 16:00:00|Marrakech |722   |63      |8.7                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |410   |38      |9.3                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |416   |48      |11.5               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Casablanca|882   |91      |10.3               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Tanger    |1017  |116     |11.4               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Marrakech |1043  |107     |10.3               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |926   |94      |10.2               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Marrakech |942   |96      |10.2               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Rabat     |1010  |113     |11.2               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|429   |46      |10.7               |
+|2026-12-19 15:50:00|2026-12-19 16:00:00|Rabat     |715   |65      |9.1                |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Casablanca|984   |108     |11.0               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+-------------------------------------------
+Batch: 20
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+[PROGRESS] silver_orders_clean batch=20 lignes=580 watermark=2026-12-19T15:58:59.000Z rejetees_retard=6 start={"orders": {"2": 5852, "1": 5593, "0": 5881}} end={"orders": {"2": 6037, "1": 5774, "0": 6095}}
+[PROGRESS] gold_kpi_city_10min batch=20 lignes=582 watermark=2026-12-19T15:58:59.000Z rejetees_retard=6 start={"orders": {"2": 5850, "1": 5593, "0": 5881}} end={"orders": {"2": 6037, "1": 5774, "0": 6095}}
+[PROGRESS] sliding_annulation batch=20 lignes=580 watermark=2026-12-19T15:58:59.000Z rejetees_retard=6 start={"orders": {"2": 5852, "1": 5593, "0": 5881}} end={"orders": {"2": 6037, "1": 5774, "0": 6095}}
+[PROGRESS] session_livreurs batch=20 lignes=580 watermark=2026-12-19T15:58:59.000Z rejetees_retard=6 start={"orders": {"2": 5852, "1": 5593, "0": 5881}} end={"orders": {"2": 6037, "1": 5774, "0": 6095}}
+-------------------------------------------
+Batch: 21
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 21
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |454   |46      |10.1               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Tanger    |972   |104     |10.7               |
+|2026-12-19 15:50:00|2026-12-19 16:00:00|Marrakech |722   |63      |8.7                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |455   |40      |8.8                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Casablanca|935   |96      |10.3               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Tanger    |1022  |116     |11.4               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |465   |55      |11.8               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Marrakech |1043  |107     |10.3               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Marrakech |994   |98      |9.9                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |973   |96      |9.9                |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Rabat     |1012  |113     |11.2               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|482   |50      |10.4               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Casablanca|984   |109     |11.1               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=21 lignes=581 watermark=2026-12-19T15:59:29.000Z rejetees_retard=8 start={"orders": {"2": 6037, "1": 5774, "0": 6095}} end={"orders": {"2": 6236, "1": 5952, "0": 6299}}
+[PROGRESS] gold_kpi_city_10min batch=21 lignes=581 watermark=2026-12-19T15:59:29.000Z rejetees_retard=8 start={"orders": {"2": 6037, "1": 5774, "0": 6095}} end={"orders": {"2": 6236, "1": 5952, "0": 6299}}
+[PROGRESS] sliding_annulation batch=21 lignes=581 watermark=2026-12-19T15:59:29.000Z rejetees_retard=8 start={"orders": {"2": 6037, "1": 5774, "0": 6095}} end={"orders": {"2": 6236, "1": 5952, "0": 6299}}
+[PROGRESS] session_livreurs batch=21 lignes=581 watermark=2026-12-19T15:59:29.000Z rejetees_retard=8 start={"orders": {"2": 6037, "1": 5774, "0": 6095}} end={"orders": {"2": 6236, "1": 5952, "0": 6299}}
+-------------------------------------------
+Batch: 22
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 22
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|45    |6       |13.3               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |511   |52      |10.2               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Tanger    |974   |104     |10.7               |
+|2026-12-19 15:50:00|2026-12-19 16:00:00|Marrakech |723   |63      |8.7                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |512   |57      |11.1               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |514   |44      |8.6                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |56    |6       |10.7               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Casablanca|937   |96      |10.2               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Marrakech |1044  |107     |10.2               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Tanger    |1023  |116     |11.3               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |975   |96      |9.8                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Marrakech |995   |98      |9.8                |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Rabat     |1012  |113     |11.2               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|528   |56      |10.6               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |46    |2       |4.3                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |57    |4       |7.0                |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Casablanca|985   |109     |11.1               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=22 lignes=579 watermark=2026-12-19T15:59:59.000Z rejetees_retard=7 start={"orders": {"2": 6236, "1": 5952, "0": 6299}} end={"orders": {"2": 6445, "1": 6151, "0": 6470}}
+[PROGRESS] gold_kpi_city_10min batch=22 lignes=579 watermark=2026-12-19T15:59:59.000Z rejetees_retard=7 start={"orders": {"2": 6236, "1": 5952, "0": 6299}} end={"orders": {"2": 6445, "1": 6151, "0": 6470}}
+[PROGRESS] sliding_annulation batch=22 lignes=579 watermark=2026-12-19T15:59:59.000Z rejetees_retard=7 start={"orders": {"2": 6236, "1": 5952, "0": 6299}} end={"orders": {"2": 6445, "1": 6151, "0": 6470}}
+[PROGRESS] session_livreurs batch=22 lignes=579 watermark=2026-12-19T15:59:59.000Z rejetees_retard=7 start={"orders": {"2": 6236, "1": 5952, "0": 6299}} end={"orders": {"2": 6445, "1": 6151, "0": 6470}}
+-------------------------------------------
+Batch: 23
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 23
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |563   |57      |10.1               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|89    |9       |10.1               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Tanger    |975   |104     |10.7               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |565   |60      |10.6               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |108   |11      |10.2               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |572   |53      |9.3                |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Tanger    |1024  |116     |11.3               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Casablanca|940   |96      |10.2               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Marrakech |1045  |107     |10.2               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |976   |96      |9.8                |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Rabat     |1013  |113     |11.2               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Marrakech |996   |98      |9.8                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |99    |5       |5.1                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |115   |13      |11.3               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|574   |59      |10.3               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Casablanca|986   |109     |11.1               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=23 lignes=576 watermark=2026-12-19T16:00:29.000Z rejetees_retard=6 start={"orders": {"2": 6445, "1": 6151, "0": 6470}} end={"orders": {"2": 6633, "1": 6333, "0": 6676}}
+[PROGRESS] gold_kpi_city_10min batch=23 lignes=576 watermark=2026-12-19T16:00:29.000Z rejetees_retard=6 start={"orders": {"2": 6445, "1": 6151, "0": 6470}} end={"orders": {"2": 6633, "1": 6333, "0": 6676}}
+[PROGRESS] sliding_annulation batch=23 lignes=576 watermark=2026-12-19T16:00:29.000Z rejetees_retard=6 start={"orders": {"2": 6445, "1": 6151, "0": 6470}} end={"orders": {"2": 6633, "1": 6333, "0": 6676}}
+[PROGRESS] session_livreurs batch=23 lignes=576 watermark=2026-12-19T16:00:29.000Z rejetees_retard=6 start={"orders": {"2": 6445, "1": 6151, "0": 6470}} end={"orders": {"2": 6633, "1": 6333, "0": 6676}}
+-------------------------------------------
+Batch: 24
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 24
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|129   |14      |10.9               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |588   |61      |10.4               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Tanger    |977   |104     |10.6               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |604   |69      |11.4               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |614   |60      |9.8                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |132   |15      |11.4               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Marrakech |1045  |107     |10.2               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Casablanca|943   |96      |10.2               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Tanger    |1024  |116     |11.3               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Marrakech |997   |98      |9.8                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |976   |96      |9.8                |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Rabat     |1013  |113     |11.2               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |136   |14      |10.3               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|615   |64      |10.4               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |157   |20      |12.7               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Casablanca|988   |109     |11.0               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=24 lignes=583 watermark=2026-12-19T16:00:59.000Z rejetees_retard=7 start={"orders": {"2": 6633, "1": 6333, "0": 6676}} end={"orders": {"2": 6829, "1": 6530, "0": 6866}}
+[PROGRESS] gold_kpi_city_10min batch=24 lignes=583 watermark=2026-12-19T16:00:59.000Z rejetees_retard=7 start={"orders": {"2": 6633, "1": 6333, "0": 6676}} end={"orders": {"2": 6829, "1": 6530, "0": 6866}}
+[PROGRESS] sliding_annulation batch=24 lignes=583 watermark=2026-12-19T16:00:59.000Z rejetees_retard=7 start={"orders": {"2": 6633, "1": 6333, "0": 6676}} end={"orders": {"2": 6829, "1": 6530, "0": 6866}}
+[PROGRESS] session_livreurs batch=24 lignes=583 watermark=2026-12-19T16:00:59.000Z rejetees_retard=7 start={"orders": {"2": 6633, "1": 6333, "0": 6676}} end={"orders": {"2": 6829, "1": 6530, "0": 6866}}
+-------------------------------------------
+Batch: 25
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 25
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|185   |19      |10.3               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |642   |63      |9.8                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Tanger    |978   |104     |10.6               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |649   |74      |11.4               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |670   |65      |9.7                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |185   |17      |9.2                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Casablanca|944   |96      |10.2               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Tanger    |1025  |116     |11.3               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |977   |96      |9.8                |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Rabat     |1014  |113     |11.1               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Marrakech |998   |98      |9.8                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |181   |19      |10.5               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|672   |69      |10.3               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |213   |25      |11.7               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Casablanca|988   |109     |11.0               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=25 lignes=583 watermark=2026-12-19T16:01:29.000Z rejetees_retard=5 start={"orders": {"2": 6829, "1": 6530, "0": 6866}} end={"orders": {"2": 7017, "1": 6722, "0": 7069}}
+[PROGRESS] gold_kpi_city_10min batch=25 lignes=583 watermark=2026-12-19T16:01:29.000Z rejetees_retard=5 start={"orders": {"2": 6829, "1": 6530, "0": 6866}} end={"orders": {"2": 7017, "1": 6722, "0": 7069}}
+[PROGRESS] sliding_annulation batch=25 lignes=583 watermark=2026-12-19T16:01:29.000Z rejetees_retard=5 start={"orders": {"2": 6829, "1": 6530, "0": 6866}} end={"orders": {"2": 7017, "1": 6722, "0": 7069}}
+[PROGRESS] session_livreurs batch=25 lignes=583 watermark=2026-12-19T16:01:29.000Z rejetees_retard=5 start={"orders": {"2": 6829, "1": 6530, "0": 6866}} end={"orders": {"2": 7017, "1": 6722, "0": 7069}}
+-------------------------------------------
+Batch: 26
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 26
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|228   |24      |10.5               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |678   |65      |9.6                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Tanger    |978   |104     |10.6               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |690   |80      |11.6               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |724   |69      |9.5                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |221   |19      |8.6                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Casablanca|947   |96      |10.1               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Marrakech |1046  |107     |10.2               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Tanger    |1025  |116     |11.3               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |979   |96      |9.8                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Marrakech |999   |98      |9.8                |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Rabat     |1015  |113     |11.1               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |222   |25      |11.3               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |266   |29      |10.9               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|718   |74      |10.3               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Casablanca|988   |109     |11.0               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=26 lignes=579 watermark=2026-12-19T16:01:59.000Z rejetees_retard=13 start={"orders": {"2": 7017, "1": 6722, "0": 7069}} end={"orders": {"2": 7200, "1": 6919, "0": 7268}}
+[PROGRESS] gold_kpi_city_10min batch=26 lignes=579 watermark=2026-12-19T16:01:59.000Z rejetees_retard=13 start={"orders": {"2": 7017, "1": 6722, "0": 7069}} end={"orders": {"2": 7200, "1": 6919, "0": 7268}}
+[PROGRESS] sliding_annulation batch=26 lignes=579 watermark=2026-12-19T16:01:59.000Z rejetees_retard=13 start={"orders": {"2": 7017, "1": 6722, "0": 7069}} end={"orders": {"2": 7200, "1": 6919, "0": 7268}}
+[PROGRESS] session_livreurs batch=26 lignes=579 watermark=2026-12-19T16:01:59.000Z rejetees_retard=13 start={"orders": {"2": 7017, "1": 6722, "0": 7069}} end={"orders": {"2": 7200, "1": 6919, "0": 7268}}
+-------------------------------------------
+Batch: 27
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 27
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|282   |30      |10.6               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |746   |67      |9.0                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Tanger    |978   |104     |10.6               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |734   |83      |11.3               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |287   |21      |7.3                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |781   |71      |9.1                |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Tanger    |1025  |116     |11.3               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Casablanca|947   |96      |10.1               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Marrakech |1001  |98      |9.8                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |980   |96      |9.8                |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Rabat     |1015  |113     |11.1               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|772   |80      |10.4               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |266   |28      |10.5               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |322   |31      |9.6                |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Casablanca|988   |109     |11.0               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=27 lignes=592 watermark=2026-12-19T16:02:29.000Z rejetees_retard=5 start={"orders": {"2": 7200, "1": 6919, "0": 7268}} end={"orders": {"2": 7394, "1": 7085, "0": 7500}}
+[PROGRESS] gold_kpi_city_10min batch=27 lignes=592 watermark=2026-12-19T16:02:29.000Z rejetees_retard=5 start={"orders": {"2": 7200, "1": 6919, "0": 7268}} end={"orders": {"2": 7394, "1": 7085, "0": 7500}}
+[PROGRESS] sliding_annulation batch=27 lignes=592 watermark=2026-12-19T16:02:29.000Z rejetees_retard=5 start={"orders": {"2": 7200, "1": 6919, "0": 7268}} end={"orders": {"2": 7394, "1": 7085, "0": 7500}}
+[PROGRESS] session_livreurs batch=27 lignes=592 watermark=2026-12-19T16:02:29.000Z rejetees_retard=5 start={"orders": {"2": 7200, "1": 6919, "0": 7268}} end={"orders": {"2": 7394, "1": 7085, "0": 7500}}
+-------------------------------------------
+Batch: 28
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 28
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |796   |71      |8.9                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|312   |35      |11.2               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Tanger    |979   |104     |10.6               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |337   |25      |7.4                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |826   |77      |9.3                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |777   |88      |11.3               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Casablanca|949   |96      |10.1               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Marrakech |1046  |107     |10.2               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |984   |96      |9.8                |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Rabat     |1017  |113     |11.1               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Marrakech |1001  |98      |9.8                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |365   |37      |10.1               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |308   |33      |10.7               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|804   |85      |10.6               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Casablanca|988   |109     |11.0               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=28 lignes=580 watermark=2026-12-19T16:02:59.000Z rejetees_retard=6 start={"orders": {"2": 7394, "1": 7085, "0": 7500}} end={"orders": {"2": 7570, "1": 7283, "0": 7706}}
+[PROGRESS] gold_kpi_city_10min batch=28 lignes=580 watermark=2026-12-19T16:02:59.000Z rejetees_retard=6 start={"orders": {"2": 7394, "1": 7085, "0": 7500}} end={"orders": {"2": 7570, "1": 7283, "0": 7706}}
+[PROGRESS] sliding_annulation batch=28 lignes=580 watermark=2026-12-19T16:02:59.000Z rejetees_retard=6 start={"orders": {"2": 7394, "1": 7085, "0": 7500}} end={"orders": {"2": 7570, "1": 7283, "0": 7706}}
+[PROGRESS] session_livreurs batch=28 lignes=580 watermark=2026-12-19T16:02:59.000Z rejetees_retard=6 start={"orders": {"2": 7394, "1": 7085, "0": 7500}} end={"orders": {"2": 7570, "1": 7283, "0": 7706}}
+-------------------------------------------
+Batch: 29
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+26/12/19 16:14:01 WARN S3AInstrumentation: Closing output stream statistics while data is still marked as pending upload in OutputStreamStatistics{counters=((stream_write_queue_duration=0) (stream_write_total_time=0) (stream_write_block_uploads=1) (action_executor_acquired.failures=0) (multipart_upload_completed=0) (op_hflush=0) (multipart_upload_completed.failures=0) (object_multipart_aborted.failures=0) (object_multipart_aborted=0) (op_abort=0) (stream_write_bytes=41) (stream_write_exceptions_completing_upload=0) (stream_write_total_data=0) (stream_write_exceptions=0) (action_executor_acquired=0) (op_hsync=0) (op_abort.failures=0));
+gauges=((stream_write_block_uploads_pending=1) (stream_write_block_uploads_data_pending=41));
+minimums=((op_abort.failures.min=-1) (action_executor_acquired.min=-1) (op_abort.min=-1) (object_multipart_aborted.failures.min=-1) (multipart_upload_completed.failures.min=-1) (action_executor_acquired.failures.min=-1) (object_multipart_aborted.min=-1) (multipart_upload_completed.min=-1));
+maximums=((object_multipart_aborted.max=-1) (multipart_upload_completed.failures.max=-1) (op_abort.max=-1) (multipart_upload_completed.max=-1) (object_multipart_aborted.failures.max=-1) (action_executor_acquired.max=-1) (op_abort.failures.max=-1) (action_executor_acquired.failures.max=-1));
+means=((action_executor_acquired.mean=(samples=0, sum=0, mean=0.0000)) (action_executor_acquired.failures.mean=(samples=0, sum=0, mean=0.0000)) (multipart_upload_completed.mean=(samples=0, sum=0, mean=0.0000)) (op_abort.mean=(samples=0, sum=0, mean=0.0000)) (object_multipart_aborted.mean=(samples=0, sum=0, mean=0.0000)) (object_multipart_aborted.failures.mean=(samples=0, sum=0, mean=0.0000)) (op_abort.failures.mean=(samples=0, sum=0, mean=0.0000)) (multipart_upload_completed.failures.mean=(samples=0, sum=0, mean=0.0000)));
+, blocksActive=0, blockUploadsCompleted=0, blocksAllocated=1, blocksReleased=1, blocksActivelyAllocated=0, transferDuration=0 ms, totalUploadDuration=0 ms, effectiveBandwidth=0.0 bytes/s}
+-------------------------------------------
+Batch: 29
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|363   |38      |10.5               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |849   |78      |9.2                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Tanger    |982   |104     |10.6               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |821   |94      |11.4               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |389   |32      |8.2                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |876   |79      |9.0                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Casablanca|950   |96      |10.1               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Marrakech |1047  |107     |10.2               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Tanger    |1027  |116     |11.3               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Marrakech |1003  |98      |9.8                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |985   |96      |9.7                |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Rabat     |1018  |113     |11.1               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|855   |88      |10.3               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |351   |39      |11.1               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |415   |39      |9.4                |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Casablanca|989   |109     |11.0               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=29 lignes=576 watermark=2026-12-19T16:03:29.000Z rejetees_retard=11 start={"orders": {"2": 7570, "1": 7283, "0": 7706}} end={"orders": {"2": 7766, "1": 7472, "0": 7897}}
+[PROGRESS] gold_kpi_city_10min batch=29 lignes=576 watermark=2026-12-19T16:03:29.000Z rejetees_retard=11 start={"orders": {"2": 7570, "1": 7283, "0": 7706}} end={"orders": {"2": 7766, "1": 7472, "0": 7897}}
+[PROGRESS] sliding_annulation batch=29 lignes=576 watermark=2026-12-19T16:03:29.000Z rejetees_retard=11 start={"orders": {"2": 7570, "1": 7283, "0": 7706}} end={"orders": {"2": 7766, "1": 7472, "0": 7897}}
+[PROGRESS] session_livreurs batch=29 lignes=576 watermark=2026-12-19T16:03:29.000Z rejetees_retard=11 start={"orders": {"2": 7570, "1": 7283, "0": 7706}} end={"orders": {"2": 7766, "1": 7472, "0": 7897}}
+-------------------------------------------
+Batch: 30
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |888   |84      |9.5                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|403   |42      |10.4               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Tanger    |983   |105     |10.7               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |917   |88      |9.6                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |428   |38      |8.9                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |866   |100     |11.5               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Casablanca|953   |96      |10.1               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Tanger    |1027  |116     |11.3               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Marrakech |1003  |98      |9.8                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |986   |96      |9.7                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |455   |48      |10.5               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|897   |92      |10.3               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |395   |44      |11.1               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Casablanca|990   |109     |11.0               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+-------------------------------------------
+Batch: 30
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+[PROGRESS] silver_orders_clean batch=30 lignes=584 watermark=2026-12-19T16:03:59.000Z rejetees_retard=13 start={"orders": {"2": 7766, "1": 7472, "0": 7897}} end={"orders": {"2": 7945, "1": 7663, "0": 8111}}
+[PROGRESS] gold_kpi_city_10min batch=30 lignes=584 watermark=2026-12-19T16:03:59.000Z rejetees_retard=13 start={"orders": {"2": 7766, "1": 7472, "0": 7897}} end={"orders": {"2": 7945, "1": 7663, "0": 8111}}
+[PROGRESS] sliding_annulation batch=30 lignes=584 watermark=2026-12-19T16:03:59.000Z rejetees_retard=13 start={"orders": {"2": 7766, "1": 7472, "0": 7897}} end={"orders": {"2": 7945, "1": 7663, "0": 8111}}
+[PROGRESS] session_livreurs batch=30 lignes=584 watermark=2026-12-19T16:03:59.000Z rejetees_retard=13 start={"orders": {"2": 7766, "1": 7472, "0": 7897}} end={"orders": {"2": 7945, "1": 7663, "0": 8111}}
+-------------------------------------------
+Batch: 31
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |931   |89      |9.6                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|447   |47      |10.5               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Tanger    |983   |105     |10.7               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |921   |105     |11.4               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |963   |97      |10.1               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |471   |43      |9.1                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Casablanca|955   |96      |10.1               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Marrakech |1047  |107     |10.2               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Marrakech |1003  |98      |9.8                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |986   |96      |9.7                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |450   |49      |10.9               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |501   |57      |11.4               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|943   |97      |10.3               |
+|2026-12-19 15:55:00|2026-12-19 16:05:00|Casablanca|990   |109     |11.0               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+-------------------------------------------
+Batch: 31
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+[PROGRESS] silver_orders_clean batch=31 lignes=582 watermark=2026-12-19T16:04:29.000Z rejetees_retard=6 start={"orders": {"2": 7945, "1": 7663, "0": 8111}} end={"orders": {"2": 8121, "1": 7866, "0": 8314}}
+[PROGRESS] gold_kpi_city_10min batch=31 lignes=582 watermark=2026-12-19T16:04:29.000Z rejetees_retard=6 start={"orders": {"2": 7945, "1": 7663, "0": 8111}} end={"orders": {"2": 8121, "1": 7866, "0": 8314}}
+[PROGRESS] sliding_annulation batch=31 lignes=582 watermark=2026-12-19T16:04:29.000Z rejetees_retard=6 start={"orders": {"2": 7945, "1": 7663, "0": 8111}} end={"orders": {"2": 8121, "1": 7866, "0": 8314}}
+[PROGRESS] session_livreurs batch=31 lignes=582 watermark=2026-12-19T16:04:29.000Z rejetees_retard=6 start={"orders": {"2": 7945, "1": 7663, "0": 8111}} end={"orders": {"2": 8121, "1": 7866, "0": 8314}}
+-------------------------------------------
+Batch: 32
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 32
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|502   |52      |10.4               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Marrakech |47    |5       |10.6               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Tanger    |48    |3       |6.3                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |933   |89      |9.5                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Tanger    |984   |105     |10.7               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |519   |48      |9.2                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |966   |97      |10.0               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Casablanca|956   |96      |10.0               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |922   |105     |11.4               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Marrakech |1004  |98      |9.8                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |987   |96      |9.7                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|945   |97      |10.3               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Rabat     |32    |5       |15.6               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |535   |62      |11.6               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Casablanca|54    |5       |9.3                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |498   |52      |10.4               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=32 lignes=591 watermark=2026-12-19T16:04:59.000Z rejetees_retard=8 start={"orders": {"2": 8121, "1": 7866, "0": 8314}} end={"orders": {"2": 8315, "1": 8073, "0": 8504}}
+[PROGRESS] gold_kpi_city_10min batch=32 lignes=591 watermark=2026-12-19T16:04:59.000Z rejetees_retard=8 start={"orders": {"2": 8121, "1": 7866, "0": 8314}} end={"orders": {"2": 8315, "1": 8073, "0": 8504}}
+[PROGRESS] sliding_annulation batch=32 lignes=591 watermark=2026-12-19T16:04:59.000Z rejetees_retard=8 start={"orders": {"2": 8121, "1": 7866, "0": 8314}} end={"orders": {"2": 8315, "1": 8073, "0": 8504}}
+[PROGRESS] session_livreurs batch=32 lignes=591 watermark=2026-12-19T16:04:59.000Z rejetees_retard=8 start={"orders": {"2": 8121, "1": 7866, "0": 8314}} end={"orders": {"2": 8315, "1": 8073, "0": 8504}}
+-------------------------------------------
+Batch: 33
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 33
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|551   |56      |10.2               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Marrakech |97    |10      |10.3               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Tanger    |90    |9       |10.0               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |936   |89      |9.5                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Tanger    |985   |105     |10.7               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |969   |97      |10.0               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |572   |53      |9.3                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Casablanca|957   |96      |10.0               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |924   |105     |11.4               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |988   |96      |9.7                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Marrakech |1004  |98      |9.8                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |586   |69      |11.8               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Casablanca|101   |9       |8.9                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |541   |58      |10.7               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Rabat     |81    |12      |14.8               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|948   |97      |10.2               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=33 lignes=583 watermark=2026-12-19T16:05:29.000Z rejetees_retard=14 start={"orders": {"2": 8315, "1": 8073, "0": 8504}} end={"orders": {"2": 8512, "1": 8261, "0": 8702}}
+[PROGRESS] gold_kpi_city_10min batch=33 lignes=583 watermark=2026-12-19T16:05:29.000Z rejetees_retard=14 start={"orders": {"2": 8315, "1": 8073, "0": 8504}} end={"orders": {"2": 8512, "1": 8261, "0": 8702}}
+[PROGRESS] sliding_annulation batch=33 lignes=583 watermark=2026-12-19T16:05:29.000Z rejetees_retard=14 start={"orders": {"2": 8315, "1": 8073, "0": 8504}} end={"orders": {"2": 8512, "1": 8261, "0": 8702}}
+[PROGRESS] session_livreurs batch=33 lignes=583 watermark=2026-12-19T16:05:29.000Z rejetees_retard=14 start={"orders": {"2": 8315, "1": 8073, "0": 8504}} end={"orders": {"2": 8512, "1": 8261, "0": 8702}}
+-------------------------------------------
+Batch: 34
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 34
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|610   |61      |10.0               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Tanger    |143   |16      |11.2               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Marrakech |151   |18      |11.9               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |937   |89      |9.5                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Tanger    |985   |105     |10.7               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |627   |61      |9.7                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |927   |105     |11.3               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |969   |97      |10.0               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |988   |96      |9.7                |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Casablanca|158   |14      |8.9                |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Rabat     |125   |17      |13.6               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |630   |74      |11.7               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |597   |65      |10.9               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|950   |97      |10.2               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=34 lignes=589 watermark=2026-12-19T16:05:59.000Z rejetees_retard=7 start={"orders": {"2": 8512, "1": 8261, "0": 8702}} end={"orders": {"2": 8703, "1": 8459, "0": 8902}}
+[PROGRESS] gold_kpi_city_10min batch=34 lignes=589 watermark=2026-12-19T16:05:59.000Z rejetees_retard=7 start={"orders": {"2": 8512, "1": 8261, "0": 8702}} end={"orders": {"2": 8703, "1": 8459, "0": 8902}}
+[PROGRESS] sliding_annulation batch=34 lignes=589 watermark=2026-12-19T16:05:59.000Z rejetees_retard=7 start={"orders": {"2": 8512, "1": 8261, "0": 8702}} end={"orders": {"2": 8703, "1": 8459, "0": 8902}}
+[PROGRESS] session_livreurs batch=34 lignes=589 watermark=2026-12-19T16:05:59.000Z rejetees_retard=7 start={"orders": {"2": 8512, "1": 8261, "0": 8702}} end={"orders": {"2": 8703, "1": 8459, "0": 8902}}
+-------------------------------------------
+Batch: 35
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Tanger    |189   |20      |10.6               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Marrakech |202   |22      |10.9               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|662   |67      |10.1               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Tanger    |987   |105     |10.6               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |939   |89      |9.5                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |679   |65      |9.6                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |929   |105     |11.3               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Casablanca|957   |96      |10.0               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |969   |97      |10.0               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |988   |96      |9.7                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Marrakech |1005  |98      |9.8                |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Rabat     |168   |19      |11.3               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |673   |76      |11.3               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |643   |69      |10.7               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Casablanca|209   |20      |9.6                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|951   |97      |10.2               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+-------------------------------------------
+Batch: 35
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+[PROGRESS] silver_orders_clean batch=35 lignes=578 watermark=2026-12-19T16:06:29.000Z rejetees_retard=11 start={"orders": {"2": 8703, "1": 8459, "0": 8902}} end={"orders": {"2": 8890, "1": 8664, "0": 9088}}
+[PROGRESS] gold_kpi_city_10min batch=35 lignes=578 watermark=2026-12-19T16:06:29.000Z rejetees_retard=11 start={"orders": {"2": 8703, "1": 8459, "0": 8902}} end={"orders": {"2": 8890, "1": 8664, "0": 9088}}
+[PROGRESS] sliding_annulation batch=35 lignes=578 watermark=2026-12-19T16:06:29.000Z rejetees_retard=11 start={"orders": {"2": 8703, "1": 8459, "0": 8902}} end={"orders": {"2": 8890, "1": 8664, "0": 9088}}
+[PROGRESS] session_livreurs batch=35 lignes=578 watermark=2026-12-19T16:06:29.000Z rejetees_retard=11 start={"orders": {"2": 8703, "1": 8459, "0": 8902}} end={"orders": {"2": 8890, "1": 8664, "0": 9088}}
+-------------------------------------------
+Batch: 36
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Marrakech |244   |26      |10.7               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Tanger    |229   |26      |11.4               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|701   |78      |11.1               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |941   |89      |9.5                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Tanger    |987   |105     |10.6               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |722   |69      |9.6                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |970   |97      |10.0               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Casablanca|958   |96      |10.0               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |930   |105     |11.3               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |989   |96      |9.7                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Marrakech |1006  |98      |9.7                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |684   |75      |11.0               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Rabat     |202   |24      |11.9               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |707   |81      |11.5               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Casablanca|248   |31      |12.5               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|952   |97      |10.2               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+-------------------------------------------
+Batch: 36
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+[PROGRESS] silver_orders_clean batch=36 lignes=586 watermark=2026-12-19T16:06:59.000Z rejetees_retard=2 start={"orders": {"2": 8890, "1": 8664, "0": 9088}} end={"orders": {"2": 9104, "1": 8845, "0": 9279}}
+[PROGRESS] gold_kpi_city_10min batch=36 lignes=586 watermark=2026-12-19T16:06:59.000Z rejetees_retard=2 start={"orders": {"2": 8890, "1": 8664, "0": 9088}} end={"orders": {"2": 9104, "1": 8845, "0": 9279}}
+[PROGRESS] sliding_annulation batch=36 lignes=586 watermark=2026-12-19T16:06:59.000Z rejetees_retard=2 start={"orders": {"2": 8890, "1": 8664, "0": 9088}} end={"orders": {"2": 9104, "1": 8845, "0": 9279}}
+[PROGRESS] session_livreurs batch=36 lignes=586 watermark=2026-12-19T16:06:59.000Z rejetees_retard=2 start={"orders": {"2": 8890, "1": 8664, "0": 9088}} end={"orders": {"2": 9104, "1": 8845, "0": 9279}}
+-------------------------------------------
+Batch: 37
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 37
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Marrakech |288   |29      |10.1               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Tanger    |279   |31      |11.1               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|757   |85      |11.2               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |942   |89      |9.4                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Tanger    |988   |105     |10.6               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |767   |72      |9.4                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |973   |97      |10.0               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |932   |105     |11.3               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Casablanca|958   |96      |10.0               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Marrakech |1006  |98      |9.7                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |989   |96      |9.7                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |735   |80      |10.9               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Casablanca|304   |38      |12.5               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Rabat     |258   |27      |10.5               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |766   |84      |11.0               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|952   |97      |10.2               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=37 lignes=570 watermark=2026-12-19T16:07:29.000Z rejetees_retard=11 start={"orders": {"2": 9104, "1": 8845, "0": 9279}} end={"orders": {"2": 9307, "1": 9035, "0": 9456}}
+[PROGRESS] gold_kpi_city_10min batch=37 lignes=570 watermark=2026-12-19T16:07:29.000Z rejetees_retard=11 start={"orders": {"2": 9104, "1": 8845, "0": 9279}} end={"orders": {"2": 9307, "1": 9035, "0": 9456}}
+[PROGRESS] sliding_annulation batch=37 lignes=570 watermark=2026-12-19T16:07:29.000Z rejetees_retard=11 start={"orders": {"2": 9104, "1": 8845, "0": 9279}} end={"orders": {"2": 9307, "1": 9035, "0": 9456}}
+[PROGRESS] session_livreurs batch=37 lignes=570 watermark=2026-12-19T16:07:29.000Z rejetees_retard=11 start={"orders": {"2": 9104, "1": 8845, "0": 9279}} end={"orders": {"2": 9307, "1": 9035, "0": 9456}}
+-------------------------------------------
+Batch: 38
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 38
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Marrakech |349   |31      |8.9                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|803   |87      |10.8               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Tanger    |345   |38      |11.0               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |943   |89      |9.4                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |829   |74      |8.9                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |975   |97      |9.9                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |932   |105     |11.3               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Casablanca|958   |96      |10.0               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Marrakech |1006  |98      |9.7                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |991   |96      |9.7                |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Casablanca|348   |40      |11.5               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Rabat     |307   |32      |10.4               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |815   |89      |10.9               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |801   |87      |10.9               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|954   |97      |10.2               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=38 lignes=589 watermark=2026-12-19T16:07:59.000Z rejetees_retard=6 start={"orders": {"2": 9307, "1": 9035, "0": 9456}} end={"orders": {"2": 9506, "1": 9223, "0": 9658}}
+[PROGRESS] gold_kpi_city_10min batch=38 lignes=589 watermark=2026-12-19T16:07:59.000Z rejetees_retard=6 start={"orders": {"2": 9307, "1": 9035, "0": 9456}} end={"orders": {"2": 9506, "1": 9223, "0": 9658}}
+[PROGRESS] sliding_annulation batch=38 lignes=589 watermark=2026-12-19T16:07:59.000Z rejetees_retard=6 start={"orders": {"2": 9307, "1": 9035, "0": 9456}} end={"orders": {"2": 9506, "1": 9223, "0": 9658}}
+[PROGRESS] session_livreurs batch=38 lignes=589 watermark=2026-12-19T16:07:59.000Z rejetees_retard=6 start={"orders": {"2": 9307, "1": 9035, "0": 9456}} end={"orders": {"2": 9506, "1": 9223, "0": 9658}}
+-------------------------------------------
+Batch: 39
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 39
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Tanger    |401   |40      |10.0               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Marrakech |392   |34      |8.7                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|855   |94      |11.0               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |946   |89      |9.4                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |872   |77      |8.8                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |977   |97      |9.9                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |992   |96      |9.7                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Marrakech |1009  |98      |9.7                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |857   |89      |10.4               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Rabat     |357   |38      |10.6               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |866   |95      |11.0               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Casablanca|400   |47      |11.8               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=39 lignes=579 watermark=2026-12-19T16:08:29.000Z rejetees_retard=10 start={"orders": {"2": 9506, "1": 9223, "0": 9658}} end={"orders": {"2": 9688, "1": 9420, "0": 9858}}
+[PROGRESS] gold_kpi_city_10min batch=39 lignes=579 watermark=2026-12-19T16:08:29.000Z rejetees_retard=10 start={"orders": {"2": 9506, "1": 9223, "0": 9658}} end={"orders": {"2": 9688, "1": 9420, "0": 9858}}
+[PROGRESS] sliding_annulation batch=39 lignes=579 watermark=2026-12-19T16:08:29.000Z rejetees_retard=10 start={"orders": {"2": 9506, "1": 9223, "0": 9658}} end={"orders": {"2": 9688, "1": 9420, "0": 9858}}
+[PROGRESS] session_livreurs batch=39 lignes=579 watermark=2026-12-19T16:08:29.000Z rejetees_retard=10 start={"orders": {"2": 9506, "1": 9223, "0": 9658}} end={"orders": {"2": 9688, "1": 9420, "0": 9858}}
+-------------------------------------------
+Batch: 40
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 40
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|891   |101     |11.3               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Marrakech |434   |40      |9.2                |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Tanger    |444   |48      |10.8               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |946   |90      |9.5                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |914   |84      |9.2                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |980   |97      |9.9                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Casablanca|958   |96      |10.0               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |932   |105     |11.3               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |995   |96      |9.6                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Marrakech |1009  |98      |9.7                |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Casablanca|435   |53      |12.2               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Rabat     |398   |43      |10.8               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |907   |100     |11.0               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |900   |97      |10.8               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|955   |98      |10.3               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=40 lignes=578 watermark=2026-12-19T16:08:59.000Z rejetees_retard=7 start={"orders": {"2": 9688, "1": 9420, "0": 9858}} end={"orders": {"2": 9887, "1": 9624, "0": 10033}}
+[PROGRESS] gold_kpi_city_10min batch=40 lignes=578 watermark=2026-12-19T16:08:59.000Z rejetees_retard=7 start={"orders": {"2": 9688, "1": 9420, "0": 9858}} end={"orders": {"2": 9887, "1": 9624, "0": 10033}}
+[PROGRESS] sliding_annulation batch=40 lignes=578 watermark=2026-12-19T16:08:59.000Z rejetees_retard=7 start={"orders": {"2": 9688, "1": 9420, "0": 9858}} end={"orders": {"2": 9887, "1": 9624, "0": 10033}}
+[PROGRESS] session_livreurs batch=40 lignes=578 watermark=2026-12-19T16:08:59.000Z rejetees_retard=7 start={"orders": {"2": 9688, "1": 9420, "0": 9858}} end={"orders": {"2": 9887, "1": 9624, "0": 10033}}
+[PROGRESS] silver_orders_clean batch=41 lignes=584 watermark=2026-12-19T16:09:29.000Z rejetees_retard=7 start={"orders": {"2": 9887, "1": 9624, "0": 10033}} end={"orders": {"2": 10077, "1": 9818, "0": 10233}}
+-------------------------------------------
+Batch: 41
+-------------------------------------------
++----------+-----+-------------------+-------------------+-----------------+-------------+
+|courier_id|city |session_debut      |session_fin        |duree_session_min|nb_evenements|
++----------+-----+-------------------+-------------------+-----------------+-------------+
+|L-RAB-03  |Rabat|2026-12-19 15:54:07|2026-12-19 16:09:08|15.0             |759          |
++----------+-----+-------------------+-------------------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 41
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|938   |104     |11.1               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Marrakech |489   |44      |9.0                |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Tanger    |487   |50      |10.3               |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Tanger    |988   |105     |10.6               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |946   |91      |9.6                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |969   |89      |9.2                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |932   |105     |11.3               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |980   |97      |9.9                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |995   |96      |9.6                |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Casablanca|480   |56      |11.7               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Rabat     |441   |51      |11.6               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |950   |108     |11.4               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |943   |99      |10.5               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|957   |98      |10.2               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] gold_kpi_city_10min batch=41 lignes=584 watermark=2026-12-19T16:09:29.000Z rejetees_retard=7 start={"orders": {"2": 9887, "1": 9624, "0": 10033}} end={"orders": {"2": 10077, "1": 9818, "0": 10233}}
+[PROGRESS] sliding_annulation batch=41 lignes=584 watermark=2026-12-19T16:09:29.000Z rejetees_retard=7 start={"orders": {"2": 9887, "1": 9624, "0": 10033}} end={"orders": {"2": 10077, "1": 9818, "0": 10233}}
+[PROGRESS] session_livreurs batch=41 lignes=584 watermark=2026-12-19T16:09:29.000Z rejetees_retard=7 start={"orders": {"2": 9887, "1": 9624, "0": 10033}} end={"orders": {"2": 10077, "1": 9818, "0": 10233}}
+-------------------------------------------
+Batch: 42
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 42
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Marrakech |535   |46      |8.6                |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Tanger    |544   |57      |10.5               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Casablanca|55    |2       |3.6                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |947   |91      |9.6                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|940   |104     |11.1               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Rabat     |58    |8       |13.8               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |981   |97      |9.9                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |933   |105     |11.3               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |971   |89      |9.2                |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Marrakech |45    |2       |4.4                |
+|2026-12-19 16:00:00|2026-12-19 16:10:00|Rabat     |995   |96      |9.6                |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Rabat     |499   |59      |11.8               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Tanger    |55    |6       |10.9               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Casablanca|536   |58      |10.8               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |946   |100     |10.6               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |951   |108     |11.4               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|958   |98      |10.2               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=42 lignes=582 watermark=2026-12-19T16:09:59.000Z rejetees_retard=5 start={"orders": {"2": 10077, "1": 9818, "0": 10233}} end={"orders": {"2": 10265, "1": 10031, "0": 10414}}
+[PROGRESS] gold_kpi_city_10min batch=42 lignes=582 watermark=2026-12-19T16:09:59.000Z rejetees_retard=5 start={"orders": {"2": 10077, "1": 9818, "0": 10233}} end={"orders": {"2": 10265, "1": 10031, "0": 10414}}
+[PROGRESS] sliding_annulation batch=42 lignes=582 watermark=2026-12-19T16:09:59.000Z rejetees_retard=5 start={"orders": {"2": 10077, "1": 9818, "0": 10233}} end={"orders": {"2": 10265, "1": 10031, "0": 10414}}
+[PROGRESS] session_livreurs batch=42 lignes=582 watermark=2026-12-19T16:09:59.000Z rejetees_retard=5 start={"orders": {"2": 10077, "1": 9818, "0": 10233}} end={"orders": {"2": 10265, "1": 10031, "0": 10414}}
+[PROGRESS] silver_orders_clean batch=43 lignes=588 watermark=2026-12-19T16:10:29.000Z rejetees_retard=15 start={"orders": {"2": 10265, "1": 10031, "0": 10414}} end={"orders": {"2": 10455, "1": 10227, "0": 10616}}
+-------------------------------------------
+Batch: 43
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 43
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Casablanca|102   |8       |7.8                |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Tanger    |609   |64      |10.5               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Marrakech |570   |52      |9.1                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |950   |91      |9.6                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|941   |105     |11.2               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Rabat     |103   |14      |13.6               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |982   |97      |9.9                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |975   |91      |9.3                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |933   |105     |11.3               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Marrakech |79    |6       |7.6                |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Rabat     |544   |65      |11.9               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Casablanca|583   |64      |11.0               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Tanger    |118   |13      |11.0               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |952   |108     |11.3               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |948   |100     |10.5               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|959   |99      |10.3               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] gold_kpi_city_10min batch=43 lignes=588 watermark=2026-12-19T16:10:29.000Z rejetees_retard=15 start={"orders": {"2": 10265, "1": 10031, "0": 10414}} end={"orders": {"2": 10455, "1": 10227, "0": 10616}}
+[PROGRESS] sliding_annulation batch=43 lignes=588 watermark=2026-12-19T16:10:29.000Z rejetees_retard=15 start={"orders": {"2": 10265, "1": 10031, "0": 10414}} end={"orders": {"2": 10455, "1": 10227, "0": 10616}}
+[PROGRESS] session_livreurs batch=43 lignes=588 watermark=2026-12-19T16:10:29.000Z rejetees_retard=15 start={"orders": {"2": 10265, "1": 10031, "0": 10414}} end={"orders": {"2": 10455, "1": 10227, "0": 10616}}
+-------------------------------------------
+Batch: 44
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 44
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Tanger    |653   |68      |10.4               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Casablanca|143   |16      |11.2               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|945   |105     |11.1               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Marrakech |619   |55      |8.9                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |950   |91      |9.6                |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Rabat     |157   |19      |12.1               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |976   |91      |9.3                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |935   |105     |11.2               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |983   |97      |9.9                |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Marrakech |127   |9       |7.1                |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Tanger    |161   |17      |10.6               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Casablanca|626   |72      |11.5               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Rabat     |598   |70      |11.7               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |951   |100     |10.5               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|961   |99      |10.3               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |953   |108     |11.3               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=44 lignes=582 watermark=2026-12-19T16:10:59.000Z rejetees_retard=7 start={"orders": {"2": 10455, "1": 10227, "0": 10616}} end={"orders": {"2": 10661, "1": 10400, "0": 10819}}
+[PROGRESS] gold_kpi_city_10min batch=44 lignes=582 watermark=2026-12-19T16:10:59.000Z rejetees_retard=7 start={"orders": {"2": 10455, "1": 10227, "0": 10616}} end={"orders": {"2": 10661, "1": 10400, "0": 10819}}
+[PROGRESS] sliding_annulation batch=44 lignes=582 watermark=2026-12-19T16:10:59.000Z rejetees_retard=7 start={"orders": {"2": 10455, "1": 10227, "0": 10616}} end={"orders": {"2": 10661, "1": 10400, "0": 10819}}
+[PROGRESS] session_livreurs batch=44 lignes=582 watermark=2026-12-19T16:10:59.000Z rejetees_retard=7 start={"orders": {"2": 10455, "1": 10227, "0": 10616}} end={"orders": {"2": 10661, "1": 10400, "0": 10819}}
+-------------------------------------------
+Batch: 45
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+[PROGRESS] session_livreurs batch=45 lignes=581 watermark=2026-12-19T16:11:29.000Z rejetees_retard=10 start={"orders": {"2": 10661, "1": 10400, "0": 10819}} end={"orders": {"2": 10843, "1": 10588, "0": 11030}}
+-------------------------------------------
+Batch: 45
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Tanger    |703   |74      |10.5               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |953   |91      |9.5                |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Marrakech |653   |61      |9.3                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|947   |106     |11.2               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Casablanca|185   |25      |13.5               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Rabat     |215   |24      |11.2               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |979   |91      |9.3                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |936   |105     |11.2               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |985   |97      |9.8                |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Marrakech |161   |15      |9.3                |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Tanger    |208   |23      |11.1               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |955   |100     |10.5               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Rabat     |656   |75      |11.4               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Casablanca|670   |82      |12.2               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |955   |108     |11.3               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=45 lignes=581 watermark=2026-12-19T16:11:29.000Z rejetees_retard=10 start={"orders": {"2": 10661, "1": 10400, "0": 10819}} end={"orders": {"2": 10843, "1": 10588, "0": 11030}}
+[PROGRESS] gold_kpi_city_10min batch=45 lignes=581 watermark=2026-12-19T16:11:29.000Z rejetees_retard=10 start={"orders": {"2": 10661, "1": 10400, "0": 10819}} end={"orders": {"2": 10843, "1": 10588, "0": 11030}}
+[PROGRESS] sliding_annulation batch=45 lignes=581 watermark=2026-12-19T16:11:29.000Z rejetees_retard=10 start={"orders": {"2": 10661, "1": 10400, "0": 10819}} end={"orders": {"2": 10843, "1": 10588, "0": 11030}}
+[PROGRESS] silver_orders_clean batch=46 lignes=579 watermark=2026-12-19T16:11:59.000Z rejetees_retard=4 start={"orders": {"2": 10843, "1": 10588, "0": 11030}} end={"orders": {"2": 11037, "1": 10779, "0": 11224}}
+-------------------------------------------
+Batch: 46
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 46
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Casablanca|240   |31      |12.9               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Tanger    |749   |79      |10.5               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Marrakech |703   |66      |9.4                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|947   |106     |11.2               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Rabat     |258   |30      |11.6               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |985   |97      |9.8                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |981   |91      |9.3                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |936   |105     |11.2               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Marrakech |209   |20      |9.6                |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Casablanca|725   |88      |12.1               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Rabat     |701   |81      |11.6               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Tanger    |253   |28      |11.1               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |957   |108     |11.3               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |956   |100     |10.5               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] gold_kpi_city_10min batch=46 lignes=579 watermark=2026-12-19T16:11:59.000Z rejetees_retard=4 start={"orders": {"2": 10843, "1": 10588, "0": 11030}} end={"orders": {"2": 11037, "1": 10779, "0": 11224}}
+[PROGRESS] sliding_annulation batch=46 lignes=579 watermark=2026-12-19T16:11:59.000Z rejetees_retard=4 start={"orders": {"2": 10843, "1": 10588, "0": 11030}} end={"orders": {"2": 11037, "1": 10779, "0": 11224}}
+[PROGRESS] session_livreurs batch=46 lignes=579 watermark=2026-12-19T16:11:59.000Z rejetees_retard=4 start={"orders": {"2": 10843, "1": 10588, "0": 11030}} end={"orders": {"2": 11037, "1": 10779, "0": 11224}}
+-------------------------------------------
+Batch: 47
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 47
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Tanger    |791   |89      |11.3               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Casablanca|280   |35      |12.5               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Marrakech |746   |70      |9.4                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|948   |106     |11.2               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |954   |91      |9.5                |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Rabat     |288   |35      |12.2               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |983   |91      |9.3                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |985   |97      |9.8                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |936   |105     |11.2               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Marrakech |251   |24      |9.6                |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Rabat     |732   |86      |11.7               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Tanger    |292   |38      |13.0               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Casablanca|765   |92      |12.0               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |958   |108     |11.3               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|962   |99      |10.3               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |959   |100     |10.4               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=47 lignes=576 watermark=2026-12-19T16:12:29.000Z rejetees_retard=15 start={"orders": {"2": 11037, "1": 10779, "0": 11224}} end={"orders": {"2": 11221, "1": 10970, "0": 11425}}
+[PROGRESS] sliding_annulation batch=47 lignes=576 watermark=2026-12-19T16:12:29.000Z rejetees_retard=15 start={"orders": {"2": 11037, "1": 10779, "0": 11224}} end={"orders": {"2": 11221, "1": 10970, "0": 11425}}
+[PROGRESS] session_livreurs batch=47 lignes=576 watermark=2026-12-19T16:12:29.000Z rejetees_retard=15 start={"orders": {"2": 11037, "1": 10779, "0": 11224}} end={"orders": {"2": 11221, "1": 10970, "0": 11425}}
+[PROGRESS] gold_kpi_city_10min batch=47 lignes=576 watermark=2026-12-19T16:12:29.000Z rejetees_retard=15 start={"orders": {"2": 11037, "1": 10779, "0": 11224}} end={"orders": {"2": 11221, "1": 10970, "0": 11425}}
+-------------------------------------------
+Batch: 48
+-------------------------------------------
++----------+----------+-------------------+-------------------+-----------------+-------------+
+|courier_id|city      |session_debut      |session_fin        |duree_session_min|nb_evenements|
++----------+----------+-------------------+-------------------+-----------------+-------------+
+|L-CAS-01  |Casablanca|2026-12-19 15:59:43|2026-12-19 16:12:38|12.9             |747          |
++----------+----------+-------------------+-------------------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 48
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|949   |106     |11.2               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Tanger    |850   |92      |10.8               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Casablanca|321   |41      |12.8               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Marrakech |792   |76      |9.6                |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Rabat     |347   |38      |11.0               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |983   |91      |9.3                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |937   |105     |11.2               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |986   |97      |9.8                |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Marrakech |297   |30      |10.1               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Rabat     |791   |90      |11.4               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Casablanca|807   |98      |12.1               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Tanger    |350   |41      |11.7               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |959   |109     |11.4               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |961   |100     |10.4               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|962   |99      |10.3               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=48 lignes=595 watermark=2026-12-19T16:12:59.000Z rejetees_retard=12 start={"orders": {"2": 11221, "1": 10970, "0": 11425}} end={"orders": {"2": 11438, "1": 11168, "0": 11605}}
+[PROGRESS] session_livreurs batch=48 lignes=595 watermark=2026-12-19T16:12:59.000Z rejetees_retard=12 start={"orders": {"2": 11221, "1": 10970, "0": 11425}} end={"orders": {"2": 11438, "1": 11168, "0": 11605}}
+[PROGRESS] gold_kpi_city_10min batch=48 lignes=595 watermark=2026-12-19T16:12:59.000Z rejetees_retard=12 start={"orders": {"2": 11221, "1": 10970, "0": 11425}} end={"orders": {"2": 11438, "1": 11168, "0": 11605}}
+[PROGRESS] sliding_annulation batch=48 lignes=595 watermark=2026-12-19T16:12:59.000Z rejetees_retard=12 start={"orders": {"2": 11221, "1": 10970, "0": 11425}} end={"orders": {"2": 11438, "1": 11168, "0": 11605}}
+-------------------------------------------
+Batch: 49
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+[PROGRESS] silver_orders_clean batch=49 lignes=578 watermark=2026-12-19T16:13:29.000Z rejetees_retard=9 start={"orders": {"2": 11438, "1": 11168, "0": 11605}} end={"orders": {"2": 11628, "1": 11373, "0": 11788}}
+[PROGRESS] session_livreurs batch=49 lignes=578 watermark=2026-12-19T16:13:29.000Z rejetees_retard=9 start={"orders": {"2": 11438, "1": 11168, "0": 11605}} end={"orders": {"2": 11628, "1": 11373, "0": 11788}}
+-------------------------------------------
+Batch: 49
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Tanger    |912   |95      |10.4               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Marrakech |848   |83      |9.8                |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Casablanca|371   |47      |12.7               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|949   |107     |11.3               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Rabat     |388   |43      |11.1               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |983   |91      |9.3                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |986   |97      |9.8                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |937   |105     |11.2               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Marrakech |353   |37      |10.5               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Tanger    |411   |44      |10.7               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Casablanca|857   |105     |12.3               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Rabat     |833   |95      |11.4               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |962   |100     |10.4               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|962   |99      |10.3               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |960   |109     |11.4               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] gold_kpi_city_10min batch=49 lignes=578 watermark=2026-12-19T16:13:29.000Z rejetees_retard=9 start={"orders": {"2": 11438, "1": 11168, "0": 11605}} end={"orders": {"2": 11628, "1": 11373, "0": 11788}}
+[PROGRESS] sliding_annulation batch=49 lignes=578 watermark=2026-12-19T16:13:29.000Z rejetees_retard=9 start={"orders": {"2": 11438, "1": 11168, "0": 11605}} end={"orders": {"2": 11628, "1": 11373, "0": 11788}}
+-------------------------------------------
+Batch: 50
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 50
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Tanger    |952   |102     |10.7               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Casablanca|413   |52      |12.6               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Marrakech |886   |87      |9.8                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|950   |107     |11.3               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Marrakech |955   |91      |9.5                |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Rabat     |448   |47      |10.5               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |986   |91      |9.2                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |938   |105     |11.2               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Marrakech |389   |41      |10.5               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Tanger    |448   |51      |11.4               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Rabat     |895   |100     |11.2               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Casablanca|899   |110     |12.2               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |966   |100     |10.4               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |962   |110     |11.4               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|963   |99      |10.3               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=50 lignes=587 watermark=2026-12-19T16:13:59.000Z rejetees_retard=8 start={"orders": {"2": 11628, "1": 11373, "0": 11788}} end={"orders": {"2": 11804, "1": 11593, "0": 11979}}
+[PROGRESS] sliding_annulation batch=50 lignes=587 watermark=2026-12-19T16:13:59.000Z rejetees_retard=8 start={"orders": {"2": 11628, "1": 11373, "0": 11788}} end={"orders": {"2": 11804, "1": 11593, "0": 11979}}
+[PROGRESS] session_livreurs batch=50 lignes=587 watermark=2026-12-19T16:13:59.000Z rejetees_retard=8 start={"orders": {"2": 11628, "1": 11373, "0": 11788}} end={"orders": {"2": 11804, "1": 11593, "0": 11979}}
+[PROGRESS] gold_kpi_city_10min batch=50 lignes=587 watermark=2026-12-19T16:13:59.000Z rejetees_retard=8 start={"orders": {"2": 11628, "1": 11373, "0": 11788}} end={"orders": {"2": 11804, "1": 11593, "0": 11979}}
+-------------------------------------------
+Batch: 51
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 51
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Tanger    |1000  |105     |10.5               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Casablanca|482   |57      |11.8               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Marrakech |929   |91      |9.8                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|952   |108     |11.3               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Rabat     |501   |53      |10.6               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |988   |91      |9.2                |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |938   |105     |11.2               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Marrakech |430   |45      |10.5               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Tanger    |494   |54      |10.9               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Rabat     |951   |106     |11.1               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Casablanca|970   |116     |12.0               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |968   |100     |10.3               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |965   |110     |11.4               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|963   |99      |10.3               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=51 lignes=597 watermark=2026-12-19T16:14:29.000Z rejetees_retard=6 start={"orders": {"2": 11804, "1": 11593, "0": 11979}} end={"orders": {"2": 12005, "1": 11797, "0": 12171}}
+[PROGRESS] sliding_annulation batch=51 lignes=597 watermark=2026-12-19T16:14:29.000Z rejetees_retard=6 start={"orders": {"2": 11804, "1": 11593, "0": 11979}} end={"orders": {"2": 12005, "1": 11797, "0": 12171}}
+[PROGRESS] session_livreurs batch=51 lignes=597 watermark=2026-12-19T16:14:29.000Z rejetees_retard=6 start={"orders": {"2": 11804, "1": 11593, "0": 11979}} end={"orders": {"2": 12005, "1": 11797, "0": 12171}}
+[PROGRESS] gold_kpi_city_10min batch=51 lignes=597 watermark=2026-12-19T16:14:29.000Z rejetees_retard=6 start={"orders": {"2": 11804, "1": 11593, "0": 11979}} end={"orders": {"2": 12005, "1": 11797, "0": 12171}}
+-------------------------------------------
+Batch: 52
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+-------------+
++----------+----+-------------+-----------+-----------------+-------------+
+
+-------------------------------------------
+Batch: 52
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Casablanca|520   |64      |12.3               |
+|2026-12-19 16:25:00|2026-12-19 16:35:00|Marrakech |44    |3       |6.8                |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Tanger    |1002  |105     |10.5               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Marrakech |932   |91      |9.8                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Casablanca|953   |109     |11.4               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Rabat     |541   |55      |10.2               |
+|2026-12-19 16:25:00|2026-12-19 16:35:00|Casablanca|38    |7       |18.4               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Tanger    |938   |106     |11.3               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Rabat     |987   |97      |9.8                |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Marrakech |990   |91      |9.2                |
+|2026-12-19 16:25:00|2026-12-19 16:35:00|Tanger    |52    |2       |3.8                |
+|2026-12-19 16:25:00|2026-12-19 16:35:00|Rabat     |40    |2       |5.0                |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Marrakech |475   |48      |10.1               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Tanger    |546   |56      |10.3               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Rabat     |952   |106     |11.1               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Casablanca|971   |116     |11.9               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Tanger    |970   |101     |10.4               |
+|2026-12-19 16:10:00|2026-12-19 16:20:00|Rabat     |967   |110     |11.4               |
+|2026-12-19 16:05:00|2026-12-19 16:15:00|Casablanca|963   |100     |10.4               |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] silver_orders_clean batch=52 lignes=598 watermark=2026-12-19T16:14:59.000Z rejetees_retard=10 start={"orders": {"2": 12005, "1": 11797, "0": 12171}} end={"orders": {"2": 12195, "1": 11997, "0": 12379}}
+[PROGRESS] sliding_annulation batch=52 lignes=598 watermark=2026-12-19T16:14:59.000Z rejetees_retard=10 start={"orders": {"2": 12005, "1": 11797, "0": 12171}} end={"orders": {"2": 12195, "1": 11997, "0": 12379}}
+[PROGRESS] session_livreurs batch=52 lignes=598 watermark=2026-12-19T16:14:59.000Z rejetees_retard=10 start={"orders": {"2": 12005, "1": 11797, "0": 12171}} end={"orders": {"2": 12195, "1": 11997, "0": 12379}}
+26/12/19 16:25:31 ERROR TorrentBroadcast: Store broadcast broadcast_2033 fail, remove all pieces of the broadcast
+Pipeline arrêté proprement (les checkpoints conservent les offsets).

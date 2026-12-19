@@ -8,3 +8,6 @@ data/checkpoints/
 data/lake/
 data/orders_history.jsonl
 data/orders_history_from_minio.jsonl
+data/.ivy2/
+data/logs/.arret_epoch
+jobs/__pycache__/

@@ -1,0 +1,386 @@
+:: loading settings :: url = jar:file:/usr/local/spark-3.5.0-bin-hadoop3/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /opt/fastfood-data/.ivy2/cache
+The jars for the packages stored in: /opt/fastfood-data/.ivy2/jars
+org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
+io.delta#delta-spark_2.12 added as a dependency
+org.apache.hadoop#hadoop-aws added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-037545eb-f6f0-4893-a09d-e0907f20afbf;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.0 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.0 in central
+	found org.apache.kafka#kafka-clients;3.4.1 in central
+	found org.lz4#lz4-java;1.8.0 in central
+	found org.xerial.snappy#snappy-java;1.1.10.3 in central
+	found org.slf4j#slf4j-api;2.0.7 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.3.4 in central
+	found org.apache.hadoop#hadoop-client-api;3.3.4 in central
+	found commons-logging#commons-logging;1.1.3 in central
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.apache.commons#commons-pool2;2.11.1 in central
+	found io.delta#delta-spark_2.12;3.2.0 in central
+	found io.delta#delta-storage;3.2.0 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+	found org.apache.hadoop#hadoop-aws;3.3.4 in central
+	found com.amazonaws#aws-java-sdk-bundle;1.12.262 in central
+	found org.wildfly.openssl#wildfly-openssl;1.0.7.Final in central
+:: resolution report :: resolve 233ms :: artifacts dl 13ms
+	:: modules in use:
+	com.amazonaws#aws-java-sdk-bundle;1.12.262 from central in [default]
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	commons-logging#commons-logging;1.1.3 from central in [default]
+	io.delta#delta-spark_2.12;3.2.0 from central in [default]
+	io.delta#delta-storage;3.2.0 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	org.apache.commons#commons-pool2;2.11.1 from central in [default]
+	org.apache.hadoop#hadoop-aws;3.3.4 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.3.4 from central in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.3.4 from central in [default]
+	org.apache.kafka#kafka-clients;3.4.1 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.0 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.0 from central in [default]
+	org.lz4#lz4-java;1.8.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.7 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.0.7.Final from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.3 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   17  |   0   |   0   |   0   ||   17  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-037545eb-f6f0-4893-a09d-e0907f20afbf
+	confs: [default]
+	0 artifacts copied, 17 already retrieved (0kB/5ms)
+26/12/19 17:00:03 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/19 17:00:04 INFO SparkContext: Running Spark version 3.5.0
+26/12/19 17:00:04 INFO SparkContext: OS info Linux, 7.0.14-linuxkit, aarch64
+26/12/19 17:00:04 INFO SparkContext: Java version 17.0.8.1
+26/12/19 17:00:04 INFO ResourceUtils: ==============================================================
+26/12/19 17:00:04 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/19 17:00:04 INFO ResourceUtils: ==============================================================
+26/12/19 17:00:04 INFO SparkContext: Submitted application: fastfood-partie6-pipeline
+26/12/19 17:00:04 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 900, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/19 17:00:04 INFO ResourceProfile: Limiting resource is cpu
+26/12/19 17:00:04 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/19 17:00:04 INFO SecurityManager: Changing view acls to: jovyan
+26/12/19 17:00:04 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/19 17:00:04 INFO SecurityManager: Changing view acls groups to: 
+26/12/19 17:00:04 INFO SecurityManager: Changing modify acls groups to: 
+26/12/19 17:00:04 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan; groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY
+26/12/19 17:00:04 INFO Utils: Successfully started service 'sparkDriver' on port 37891.
+26/12/19 17:00:04 INFO SparkEnv: Registering MapOutputTracker
+26/12/19 17:00:04 INFO SparkEnv: Registering BlockManagerMaster
+26/12/19 17:00:04 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/19 17:00:04 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/19 17:00:04 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/19 17:00:04 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-824c941f-955d-4dd7-8c2c-93a4cb3afec0
+26/12/19 17:00:04 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/19 17:00:04 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/19 17:00:04 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/19 17:00:04 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/19 17:00:04 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar at spark://jupyter:37891/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/io.delta_delta-spark_2.12-3.2.0.jar at spark://jupyter:37891/jars/io.delta_delta-spark_2.12-3.2.0.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at spark://jupyter:37891/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar at spark://jupyter:37891/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar at spark://jupyter:37891/jars/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar at spark://jupyter:37891/jars/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar at spark://jupyter:37891/jars/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar at spark://jupyter:37891/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar at spark://jupyter:37891/jars/org.lz4_lz4-java-1.8.0.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar at spark://jupyter:37891/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar at spark://jupyter:37891/jars/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar at spark://jupyter:37891/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar at spark://jupyter:37891/jars/commons-logging_commons-logging-1.1.3.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/io.delta_delta-storage-3.2.0.jar at spark://jupyter:37891/jars/io.delta_delta-storage-3.2.0.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://jupyter:37891/jars/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at spark://jupyter:37891/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO SparkContext: Added JAR file:///opt/fastfood-data/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at spark://jupyter:37891/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO SparkContext: Added file file:///home/jovyan/jobs/common.py at spark://jupyter:37891/files/common.py with timestamp 1797699604128
+26/12/19 17:00:04 INFO Utils: Copying /home/jovyan/jobs/common.py to /tmp/spark-4369bee6-9496-4702-b01a-e1c8be067c70/userFiles-17c53067-74dc-409f-adef-60e5995d9f99/common.py
+26/12/19 17:00:04 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar at spark://jupyter:37891/files/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar to /tmp/spark-4369bee6-9496-4702-b01a-e1c8be067c70/userFiles-17c53067-74dc-409f-adef-60e5995d9f99/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.0.jar
+26/12/19 17:00:04 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/io.delta_delta-spark_2.12-3.2.0.jar at spark://jupyter:37891/files/io.delta_delta-spark_2.12-3.2.0.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/io.delta_delta-spark_2.12-3.2.0.jar to /tmp/spark-4369bee6-9496-4702-b01a-e1c8be067c70/userFiles-17c53067-74dc-409f-adef-60e5995d9f99/io.delta_delta-spark_2.12-3.2.0.jar
+26/12/19 17:00:04 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at spark://jupyter:37891/files/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar to /tmp/spark-4369bee6-9496-4702-b01a-e1c8be067c70/userFiles-17c53067-74dc-409f-adef-60e5995d9f99/org.apache.hadoop_hadoop-aws-3.3.4.jar
+26/12/19 17:00:04 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar at spark://jupyter:37891/files/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar to /tmp/spark-4369bee6-9496-4702-b01a-e1c8be067c70/userFiles-17c53067-74dc-409f-adef-60e5995d9f99/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.0.jar
+26/12/19 17:00:04 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar at spark://jupyter:37891/files/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar to /tmp/spark-4369bee6-9496-4702-b01a-e1c8be067c70/userFiles-17c53067-74dc-409f-adef-60e5995d9f99/org.apache.kafka_kafka-clients-3.4.1.jar
+26/12/19 17:00:04 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar at spark://jupyter:37891/files/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar to /tmp/spark-4369bee6-9496-4702-b01a-e1c8be067c70/userFiles-17c53067-74dc-409f-adef-60e5995d9f99/com.google.code.findbugs_jsr305-3.0.0.jar
+26/12/19 17:00:04 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar at spark://jupyter:37891/files/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar to /tmp/spark-4369bee6-9496-4702-b01a-e1c8be067c70/userFiles-17c53067-74dc-409f-adef-60e5995d9f99/org.apache.commons_commons-pool2-2.11.1.jar
+26/12/19 17:00:04 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar at spark://jupyter:37891/files/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar to /tmp/spark-4369bee6-9496-4702-b01a-e1c8be067c70/userFiles-17c53067-74dc-409f-adef-60e5995d9f99/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar
+26/12/19 17:00:04 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar at spark://jupyter:37891/files/org.lz4_lz4-java-1.8.0.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar to /tmp/spark-4369bee6-9496-4702-b01a-e1c8be067c70/userFiles-17c53067-74dc-409f-adef-60e5995d9f99/org.lz4_lz4-java-1.8.0.jar
+26/12/19 17:00:04 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar at spark://jupyter:37891/files/org.xerial.snappy_snappy-java-1.1.10.3.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar to /tmp/spark-4369bee6-9496-4702-b01a-e1c8be067c70/userFiles-17c53067-74dc-409f-adef-60e5995d9f99/org.xerial.snappy_snappy-java-1.1.10.3.jar
+26/12/19 17:00:04 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar at spark://jupyter:37891/files/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar to /tmp/spark-4369bee6-9496-4702-b01a-e1c8be067c70/userFiles-17c53067-74dc-409f-adef-60e5995d9f99/org.slf4j_slf4j-api-2.0.7.jar
+26/12/19 17:00:04 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar at spark://jupyter:37891/files/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar to /tmp/spark-4369bee6-9496-4702-b01a-e1c8be067c70/userFiles-17c53067-74dc-409f-adef-60e5995d9f99/org.apache.hadoop_hadoop-client-api-3.3.4.jar
+26/12/19 17:00:04 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar at spark://jupyter:37891/files/commons-logging_commons-logging-1.1.3.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar to /tmp/spark-4369bee6-9496-4702-b01a-e1c8be067c70/userFiles-17c53067-74dc-409f-adef-60e5995d9f99/commons-logging_commons-logging-1.1.3.jar
+26/12/19 17:00:04 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/io.delta_delta-storage-3.2.0.jar at spark://jupyter:37891/files/io.delta_delta-storage-3.2.0.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/io.delta_delta-storage-3.2.0.jar to /tmp/spark-4369bee6-9496-4702-b01a-e1c8be067c70/userFiles-17c53067-74dc-409f-adef-60e5995d9f99/io.delta_delta-storage-3.2.0.jar
+26/12/19 17:00:04 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://jupyter:37891/files/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.antlr_antlr4-runtime-4.9.3.jar to /tmp/spark-4369bee6-9496-4702-b01a-e1c8be067c70/userFiles-17c53067-74dc-409f-adef-60e5995d9f99/org.antlr_antlr4-runtime-4.9.3.jar
+26/12/19 17:00:04 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at spark://jupyter:37891/files/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar to /tmp/spark-4369bee6-9496-4702-b01a-e1c8be067c70/userFiles-17c53067-74dc-409f-adef-60e5995d9f99/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar
+26/12/19 17:00:04 INFO SparkContext: Added file file:///opt/fastfood-data/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at spark://jupyter:37891/files/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1797699604128
+26/12/19 17:00:04 INFO Utils: Copying /opt/fastfood-data/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar to /tmp/spark-4369bee6-9496-4702-b01a-e1c8be067c70/userFiles-17c53067-74dc-409f-adef-60e5995d9f99/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar
+26/12/19 17:00:04 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/19 17:00:04 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.4:7077 after 7 ms (0 ms spent in bootstraps)
+26/12/19 17:00:04 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261219170004-0009
+26/12/19 17:00:04 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 43435.
+26/12/19 17:00:04 INFO NettyBlockTransferService: Server created on jupyter 0.0.0.0:43435
+26/12/19 17:00:04 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/19 17:00:04 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261219170004-0009/0 on worker-20261219155351-172.18.0.7-43765 (172.18.0.7:43765) with 2 core(s)
+26/12/19 17:00:04 INFO StandaloneSchedulerBackend: Granted executor ID app-20261219170004-0009/0 on hostPort 172.18.0.7:43765 with 2 core(s), 900.0 MiB RAM
+26/12/19 17:00:04 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261219170004-0009/1 on worker-20261219155351-172.18.0.6-45823 (172.18.0.6:45823) with 2 core(s)
+26/12/19 17:00:04 INFO StandaloneSchedulerBackend: Granted executor ID app-20261219170004-0009/1 on hostPort 172.18.0.6:45823 with 2 core(s), 900.0 MiB RAM
+26/12/19 17:00:04 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, jupyter, 43435, None)
+26/12/19 17:00:04 INFO BlockManagerMasterEndpoint: Registering block manager jupyter:43435 with 434.4 MiB RAM, BlockManagerId(driver, jupyter, 43435, None)
+26/12/19 17:00:04 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, jupyter, 43435, None)
+26/12/19 17:00:04 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, jupyter, 43435, None)
+26/12/19 17:00:04 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261219170004-0009/1 is now RUNNING
+26/12/19 17:00:04 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261219170004-0009/0 is now RUNNING
+26/12/19 17:00:04 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+Spark 3.5.0 | master spark://spark-master:7077
+26/12/19 17:00:05 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+Référentiel restaurants : 200 lignes
+26/12/19 17:00:09 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+[START] silver_orders_clean id=ac754fc5-89dc-420a-b7ae-c07a7b08ba47 run=a2e7916f-57ad-4727-9361-4b867590d6bb
+26/12/19 17:00:09 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/19 17:00:09 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+[START] gold_kpi_city_10min id=7452531c-d7ff-4959-b8bd-3e890028c902 run=96bd97e3-3312-41c3-9a24-5f7306b44d3c
+26/12/19 17:00:09 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/19 17:00:09 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+[START] sliding_annulation id=1042fdb9-ba17-459c-95cc-3b6fb89ec2b1 run=ca76d61f-d370-4f4c-bd25-21be38e19447
+26/12/19 17:00:09 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/19 17:00:09 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+[START] session_livreurs id=7877fef4-c781-4e6b-bfbc-a85dadb67e01 run=35106891-9ea6-4696-975d-4581a2a92f5a
+26/12/19 17:00:09 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+-------------------------------------------
+Batch: 65
+-------------------------------------------
+[PROGRESS] silver_orders_clean batch=66 lignes=8615 watermark=2026-12-19T16:23:29.000Z rejetees_retard=40 start={"orders": {"2": 15324, "1": 15151, "0": 15379}} end={"orders": {"2": 18321, "1": 18036, "0": 18112}}
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:30:00|2026-12-19 16:40:00|Marrakech |935   |98      |10.5               |
+|2026-12-19 16:25:00|2026-12-19 16:35:00|Marrakech |968   |96      |9.9                |
+|2026-12-19 16:35:00|2026-12-19 16:45:00|Tanger    |564   |46      |8.2                |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Tanger    |1027  |106     |10.3               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Casablanca|967   |110     |11.4               |
+|2026-12-19 16:40:00|2026-12-19 16:50:00|Marrakech |64    |6       |9.4                |
+|2026-12-19 16:55:00|2026-12-19 17:05:00|Casablanca|31    |0       |0.0                |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Marrakech |946   |91      |9.6                |
+|2026-12-19 16:25:00|2026-12-19 16:35:00|Casablanca|964   |96      |10.0               |
+|2026-12-19 16:35:00|2026-12-19 16:45:00|Rabat     |516   |50      |9.7                |
+|2026-12-19 16:35:00|2026-12-19 16:45:00|Marrakech |540   |58      |10.7               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Rabat     |1014  |109     |10.7               |
+|2026-12-19 16:40:00|2026-12-19 16:50:00|Rabat     |73    |10      |13.7               |
+|2026-12-19 17:00:00|2026-12-19 17:10:00|Casablanca|31    |0       |0.0                |
+|2026-12-19 17:00:00|2026-12-19 17:10:00|Marrakech |29    |0       |0.0                |
+|2026-12-19 16:55:00|2026-12-19 17:05:00|Marrakech |29    |0       |0.0                |
+|2026-12-19 17:00:00|2026-12-19 17:10:00|Rabat     |38    |0       |0.0                |
+|2026-12-19 16:55:00|2026-12-19 17:05:00|Rabat     |38    |0       |0.0                |
+|2026-12-19 17:00:00|2026-12-19 17:10:00|Tanger    |30    |0       |0.0                |
+|2026-12-19 16:30:00|2026-12-19 16:40:00|Casablanca|954   |96      |10.1               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Marrakech |950   |95      |10.0               |
+|2026-12-19 16:25:00|2026-12-19 16:35:00|Rabat     |998   |114     |11.4               |
+|2026-12-19 16:30:00|2026-12-19 16:40:00|Tanger    |971   |99      |10.2               |
+|2026-12-19 16:25:00|2026-12-19 16:35:00|Tanger    |954   |103     |10.8               |
+|2026-12-19 16:40:00|2026-12-19 16:50:00|Casablanca|65    |12      |18.5               |
+|2026-12-19 16:55:00|2026-12-19 17:05:00|Tanger    |30    |0       |0.0                |
+|2026-12-19 16:30:00|2026-12-19 16:40:00|Rabat     |942   |101     |10.7               |
+|2026-12-19 16:20:00|2026-12-19 16:30:00|Tanger    |996   |103     |10.3               |
+|2026-12-19 16:35:00|2026-12-19 16:45:00|Casablanca|526   |61      |11.6               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Rabat     |966   |111     |11.5               |
+|2026-12-19 16:15:00|2026-12-19 16:25:00|Casablanca|993   |120     |12.1               |
+|2026-12-19 16:40:00|2026-12-19 16:50:00|Tanger    |65    |2       |3.1                |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+-------------------------------------------
+Batch: 11
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|duree_active_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+----------------+-------------+
++----------+----+-------------+-----------+-----------------+----------------+-------------+
+
+[PROGRESS] sliding_annulation batch=65 lignes=8618 watermark=2026-12-19T16:23:29.000Z rejetees_retard=40 start={"orders": {"2": 15324, "1": 15151, "0": 15379}} end={"orders": {"2": 18322, "1": 18037, "0": 18113}}
+[PROGRESS] session_livreurs batch=11 lignes=8620 watermark=2026-12-19T16:23:29.000Z rejetees_retard=40 start={"orders": {"2": 15324, "1": 15151, "0": 15379}} end={"orders": {"2": 18323, "1": 18038, "0": 18113}}
+26/12/19 17:00:16 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[PROGRESS] gold_kpi_city_10min batch=63 lignes=8615 watermark=2026-12-19T16:23:29.000Z rejetees_retard=40 start={"orders": {"2": 15324, "1": 15151, "0": 15379}} end={"orders": {"2": 18321, "1": 18036, "0": 18112}}
+[PROGRESS] silver_orders_clean batch=67 lignes=397 watermark=2026-12-19T16:50:09.000Z rejetees_retard=0 start={"orders": {"2": 18321, "1": 18036, "0": 18112}} end={"orders": {"2": 18454, "1": 18177, "0": 18235}}
+-------------------------------------------
+Batch: 12
+-------------------------------------------
++----------+----------+-------------------+-------------------+-----------------+----------------+-------------+
+|courier_id|city      |session_debut      |session_fin        |duree_session_min|duree_active_min|nb_evenements|
++----------+----------+-------------------+-------------------+-----------------+----------------+-------------+
+|L-TAN-04  |Tanger    |2026-12-19 16:02:07|2026-12-19 16:29:15|27.1             |22.1            |806          |
+|L-MAR-04  |Marrakech |2026-12-19 16:00:32|2026-12-19 16:45:41|45.2             |40.2            |2003         |
+|L-CAS-03  |Casablanca|2026-12-19 15:54:07|2026-12-19 16:45:46|51.7             |46.7            |2121         |
+|L-RAB-02  |Rabat     |2026-12-19 16:04:13|2026-12-19 16:45:46|41.6             |36.6            |1889         |
+|L-CAS-01  |Casablanca|2026-12-19 16:13:01|2026-12-19 16:43:23|30.4             |25.4            |1858         |
+|L-TAN-04  |Tanger    |2026-12-19 16:29:48|2026-12-19 16:45:40|15.9             |10.9            |825          |
+|L-CAS-06  |Casablanca|2026-12-19 16:01:32|2026-12-19 16:45:45|44.2             |39.2            |2455         |
+|L-MAR-02  |Marrakech |2026-12-19 15:54:08|2026-12-19 16:45:45|51.6             |46.6            |3435         |
+|L-MAR-03  |Marrakech |2026-12-19 15:54:07|2026-12-19 16:45:45|51.6             |46.6            |3408         |
+|L-TAN-01  |Tanger    |2026-12-19 15:54:07|2026-12-19 16:44:03|49.9             |44.9            |2203         |
+|L-CAS-02  |Casablanca|2026-12-19 16:04:05|2026-12-19 16:45:44|41.7             |36.7            |1459         |
+|L-RAB-05  |Rabat     |2026-12-19 16:02:43|2026-12-19 16:45:45|43.0             |38.0            |1436         |
+|L-RAB-06  |Rabat     |2026-12-19 15:54:08|2026-12-19 16:45:42|51.6             |46.6            |2265         |
+|L-TAN-03  |Tanger    |2026-12-19 16:03:27|2026-12-19 16:45:46|42.3             |37.3            |2584         |
+|L-TAN-05  |Tanger    |2026-12-19 16:00:20|2026-12-19 16:42:49|42.5             |37.5            |1457         |
+|L-TAN-06  |Tanger    |2026-12-19 15:54:07|2026-12-19 16:34:52|40.8             |35.8            |1798         |
+|L-MAR-06  |Marrakech |2026-12-19 16:01:15|2026-12-19 16:42:54|41.7             |36.7            |1333         |
+|L-TAN-02  |Tanger    |2026-12-19 15:54:07|2026-12-19 16:45:46|51.7             |46.7            |2957         |
+|L-CAS-05  |Casablanca|2026-12-19 15:54:08|2026-12-19 16:45:43|51.6             |46.6            |2575         |
+|L-RAB-03  |Rabat     |2026-12-19 16:09:45|2026-12-19 16:45:45|36.0             |31.0            |2278         |
+|L-CAS-04  |Casablanca|2026-12-19 16:18:20|2026-12-19 16:45:44|27.4             |22.4            |1090         |
+|L-TAN-06  |Tanger    |2026-12-19 16:35:29|2026-12-19 16:45:45|10.3             |5.3             |773          |
+|L-RAB-01  |Rabat     |2026-12-19 15:54:08|2026-12-19 16:45:43|51.6             |46.6            |2970         |
+|L-MAR-01  |Marrakech |2026-12-19 16:40:32|2026-12-19 16:45:44|5.2              |0.2             |7            |
+|L-MAR-05  |Marrakech |2026-12-19 16:29:10|2026-12-19 16:45:43|16.6             |11.6            |697          |
+|L-MAR-05  |Marrakech |2026-12-19 16:02:00|2026-12-19 16:28:59|27.0             |22.0            |975          |
+|L-MAR-01  |Marrakech |2026-12-19 16:01:26|2026-12-19 16:40:25|39.0             |34.0            |1402         |
+|L-RAB-04  |Rabat     |2026-12-19 16:16:54|2026-12-19 16:44:49|27.9             |22.9            |746          |
++----------+----------+-------------------+-------------------+-----------------+----------------+-------------+
+
+[PROGRESS] session_livreurs batch=12 lignes=392 watermark=2026-12-19T16:50:09.000Z rejetees_retard=0 start={"orders": {"2": 18323, "1": 18038, "0": 18113}} end={"orders": {"2": 18454, "1": 18177, "0": 18235}}
+-------------------------------------------
+Batch: 66
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:55:00|2026-12-19 17:05:00|Casablanca|133   |1       |0.8                |
+|2026-12-19 17:00:00|2026-12-19 17:10:00|Casablanca|133   |1       |0.8                |
+|2026-12-19 17:00:00|2026-12-19 17:10:00|Tanger    |118   |0       |0.0                |
+|2026-12-19 17:00:00|2026-12-19 17:10:00|Rabat     |135   |1       |0.7                |
+|2026-12-19 16:55:00|2026-12-19 17:05:00|Rabat     |135   |1       |0.7                |
+|2026-12-19 17:00:00|2026-12-19 17:10:00|Marrakech |122   |0       |0.0                |
+|2026-12-19 16:55:00|2026-12-19 17:05:00|Marrakech |122   |0       |0.0                |
+|2026-12-19 16:55:00|2026-12-19 17:05:00|Tanger    |118   |0       |0.0                |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] sliding_annulation batch=66 lignes=394 watermark=2026-12-19T16:50:09.000Z rejetees_retard=0 start={"orders": {"2": 18322, "1": 18037, "0": 18113}} end={"orders": {"2": 18454, "1": 18177, "0": 18235}}
+[PROGRESS] gold_kpi_city_10min batch=64 lignes=397 watermark=2026-12-19T16:50:09.000Z rejetees_retard=0 start={"orders": {"2": 18321, "1": 18036, "0": 18112}} end={"orders": {"2": 18454, "1": 18177, "0": 18235}}
+[PROGRESS] silver_orders_clean batch=68 lignes=589 watermark=2026-12-19T16:50:29.000Z rejetees_retard=0 start={"orders": {"2": 18454, "1": 18177, "0": 18235}} end={"orders": {"2": 18640, "1": 18386, "0": 18429}}
+-------------------------------------------
+Batch: 13
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|duree_active_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+----------------+-------------+
++----------+----+-------------+-----------+-----------------+----------------+-------------+
+
+[PROGRESS] session_livreurs batch=13 lignes=589 watermark=2026-12-19T16:50:29.000Z rejetees_retard=0 start={"orders": {"2": 18454, "1": 18177, "0": 18235}} end={"orders": {"2": 18640, "1": 18386, "0": 18429}}
+-------------------------------------------
+Batch: 67
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:55:00|2026-12-19 17:05:00|Casablanca|244   |16      |6.6                |
+|2026-12-19 17:00:00|2026-12-19 17:10:00|Casablanca|244   |16      |6.6                |
+|2026-12-19 17:00:00|2026-12-19 17:10:00|Rabat     |219   |8       |3.7                |
+|2026-12-19 16:55:00|2026-12-19 17:05:00|Rabat     |219   |8       |3.7                |
+|2026-12-19 17:00:00|2026-12-19 17:10:00|Tanger    |213   |11      |5.2                |
+|2026-12-19 17:00:00|2026-12-19 17:10:00|Marrakech |217   |10      |4.6                |
+|2026-12-19 16:55:00|2026-12-19 17:05:00|Marrakech |217   |10      |4.6                |
+|2026-12-19 16:55:00|2026-12-19 17:05:00|Tanger    |213   |11      |5.2                |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] sliding_annulation batch=67 lignes=589 watermark=2026-12-19T16:50:29.000Z rejetees_retard=0 start={"orders": {"2": 18454, "1": 18177, "0": 18235}} end={"orders": {"2": 18640, "1": 18386, "0": 18429}}
+[PROGRESS] gold_kpi_city_10min batch=65 lignes=589 watermark=2026-12-19T16:50:29.000Z rejetees_retard=0 start={"orders": {"2": 18454, "1": 18177, "0": 18235}} end={"orders": {"2": 18640, "1": 18386, "0": 18429}}
+-------------------------------------------
+Batch: 14
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|duree_active_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+----------------+-------------+
++----------+----+-------------+-----------+-----------------+----------------+-------------+
+
+[PROGRESS] silver_orders_clean batch=69 lignes=587 watermark=2026-12-19T16:50:59.000Z rejetees_retard=0 start={"orders": {"2": 18640, "1": 18386, "0": 18429}} end={"orders": {"2": 18834, "1": 18595, "0": 18613}}
+-------------------------------------------
+Batch: 68
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:55:00|2026-12-19 17:05:00|Casablanca|305   |23      |7.5                |
+|2026-12-19 17:00:00|2026-12-19 17:10:00|Tanger    |282   |24      |8.5                |
+|2026-12-19 17:00:00|2026-12-19 17:10:00|Marrakech |270   |20      |7.4                |
+|2026-12-19 16:55:00|2026-12-19 17:05:00|Marrakech |270   |20      |7.4                |
+|2026-12-19 17:00:00|2026-12-19 17:10:00|Rabat     |266   |19      |7.1                |
+|2026-12-19 16:55:00|2026-12-19 17:05:00|Rabat     |266   |19      |7.1                |
+|2026-12-19 17:00:00|2026-12-19 17:10:00|Casablanca|305   |23      |7.5                |
+|2026-12-19 16:55:00|2026-12-19 17:05:00|Tanger    |282   |24      |8.5                |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] session_livreurs batch=14 lignes=587 watermark=2026-12-19T16:50:59.000Z rejetees_retard=0 start={"orders": {"2": 18640, "1": 18386, "0": 18429}} end={"orders": {"2": 18834, "1": 18595, "0": 18613}}
+[PROGRESS] sliding_annulation batch=68 lignes=587 watermark=2026-12-19T16:50:59.000Z rejetees_retard=0 start={"orders": {"2": 18640, "1": 18386, "0": 18429}} end={"orders": {"2": 18834, "1": 18595, "0": 18613}}
+[PROGRESS] gold_kpi_city_10min batch=66 lignes=587 watermark=2026-12-19T16:50:59.000Z rejetees_retard=0 start={"orders": {"2": 18640, "1": 18386, "0": 18429}} end={"orders": {"2": 18834, "1": 18595, "0": 18613}}
+[PROGRESS] silver_orders_clean batch=70 lignes=580 watermark=2026-12-19T16:51:29.000Z rejetees_retard=0 start={"orders": {"2": 18834, "1": 18595, "0": 18613}} end={"orders": {"2": 19040, "1": 18799, "0": 18783}}
+-------------------------------------------
+Batch: 15
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|duree_active_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+----------------+-------------+
++----------+----+-------------+-----------+-----------------+----------------+-------------+
+
+[PROGRESS] session_livreurs batch=15 lignes=580 watermark=2026-12-19T16:51:29.000Z rejetees_retard=0 start={"orders": {"2": 18834, "1": 18595, "0": 18613}} end={"orders": {"2": 19040, "1": 18799, "0": 18783}}
+-------------------------------------------
+Batch: 69
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:55:00|2026-12-19 17:05:00|Casablanca|362   |29      |8.0                |
+|2026-12-19 17:00:00|2026-12-19 17:10:00|Rabat     |296   |28      |9.5                |
+|2026-12-19 16:55:00|2026-12-19 17:05:00|Rabat     |296   |28      |9.5                |
+|2026-12-19 17:00:00|2026-12-19 17:10:00|Casablanca|362   |29      |8.0                |
+|2026-12-19 17:00:00|2026-12-19 17:10:00|Tanger    |335   |29      |8.7                |
+|2026-12-19 17:00:00|2026-12-19 17:10:00|Marrakech |317   |32      |10.1               |
+|2026-12-19 16:55:00|2026-12-19 17:05:00|Marrakech |317   |32      |10.1               |
+|2026-12-19 16:55:00|2026-12-19 17:05:00|Tanger    |335   |29      |8.7                |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] sliding_annulation batch=69 lignes=580 watermark=2026-12-19T16:51:29.000Z rejetees_retard=0 start={"orders": {"2": 18834, "1": 18595, "0": 18613}} end={"orders": {"2": 19040, "1": 18799, "0": 18783}}
+[PROGRESS] gold_kpi_city_10min batch=67 lignes=580 watermark=2026-12-19T16:51:29.000Z rejetees_retard=0 start={"orders": {"2": 18834, "1": 18595, "0": 18613}} end={"orders": {"2": 19040, "1": 18799, "0": 18783}}
+[PROGRESS] silver_orders_clean batch=71 lignes=152 watermark=2026-12-19T16:51:59.000Z rejetees_retard=0 start={"orders": {"2": 19040, "1": 18799, "0": 18783}} end={"orders": {"2": 19093, "1": 18854, "0": 18827}}
+-------------------------------------------
+Batch: 70
+-------------------------------------------
++-------------------+-------------------+----------+------+--------+-------------------+
+|debut              |fin                |city      |creees|annulees|taux_annulation_pct|
++-------------------+-------------------+----------+------+--------+-------------------+
+|2026-12-19 16:55:00|2026-12-19 17:05:00|Casablanca|386   |31      |8.0                |
+|2026-12-19 17:00:00|2026-12-19 17:10:00|Tanger    |354   |29      |8.2                |
+|2026-12-19 17:00:00|2026-12-19 17:10:00|Marrakech |338   |32      |9.5                |
+|2026-12-19 16:55:00|2026-12-19 17:05:00|Marrakech |338   |32      |9.5                |
+|2026-12-19 17:00:00|2026-12-19 17:10:00|Rabat     |310   |29      |9.4                |
+|2026-12-19 16:55:00|2026-12-19 17:05:00|Rabat     |310   |29      |9.4                |
+|2026-12-19 17:00:00|2026-12-19 17:10:00|Casablanca|386   |31      |8.0                |
+|2026-12-19 16:55:00|2026-12-19 17:05:00|Tanger    |354   |29      |8.2                |
++-------------------+-------------------+----------+------+--------+-------------------+
+
+[PROGRESS] sliding_annulation batch=70 lignes=152 watermark=2026-12-19T16:51:59.000Z rejetees_retard=0 start={"orders": {"2": 19040, "1": 18799, "0": 18783}} end={"orders": {"2": 19093, "1": 18854, "0": 18827}}
+-------------------------------------------
+Batch: 16
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|duree_active_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+----------------+-------------+
++----------+----+-------------+-----------+-----------------+----------------+-------------+
+
+[PROGRESS] session_livreurs batch=16 lignes=152 watermark=2026-12-19T16:51:59.000Z rejetees_retard=0 start={"orders": {"2": 19040, "1": 18799, "0": 18783}} end={"orders": {"2": 19093, "1": 18854, "0": 18827}}
+[PROGRESS] gold_kpi_city_10min batch=68 lignes=152 watermark=2026-12-19T16:51:59.000Z rejetees_retard=0 start={"orders": {"2": 19040, "1": 18799, "0": 18783}} end={"orders": {"2": 19093, "1": 18854, "0": 18827}}

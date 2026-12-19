@@ -1,0 +1,2 @@
+arret=16:25:39
+redemarrage=16:27:50 (apres 131s d'arret)

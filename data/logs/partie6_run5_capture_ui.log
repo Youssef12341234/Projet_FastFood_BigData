@@ -384,3 +384,28 @@ Batch: 16
 
 [PROGRESS] session_livreurs batch=16 lignes=152 watermark=2026-12-19T16:51:59.000Z rejetees_retard=0 start={"orders": {"2": 19040, "1": 18799, "0": 18783}} end={"orders": {"2": 19093, "1": 18854, "0": 18827}}
 [PROGRESS] gold_kpi_city_10min batch=68 lignes=152 watermark=2026-12-19T16:51:59.000Z rejetees_retard=0 start={"orders": {"2": 19040, "1": 18799, "0": 18783}} end={"orders": {"2": 19093, "1": 18854, "0": 18827}}
+[PROGRESS] silver_orders_clean batch=72 lignes=0 watermark=2026-12-19T16:52:07.000Z rejetees_retard=0 start={"orders": {"2": 19093, "1": 18854, "0": 18827}} end={"orders": {"2": 19093, "1": 18854, "0": 18827}}
+-------------------------------------------
+Batch: 17
+-------------------------------------------
++----------+----+-------------+-----------+-----------------+----------------+-------------+
+|courier_id|city|session_debut|session_fin|duree_session_min|duree_active_min|nb_evenements|
++----------+----+-------------+-----------+-----------------+----------------+-------------+
++----------+----+-------------+-----------+-----------------+----------------+-------------+
+
+[PROGRESS] session_livreurs batch=17 lignes=0 watermark=2026-12-19T16:52:07.000Z rejetees_retard=0 start={"orders": {"2": 19093, "1": 18854, "0": 18827}} end={"orders": {"2": 19093, "1": 18854, "0": 18827}}
+-------------------------------------------
+Batch: 71
+-------------------------------------------
++-----+---+----+------+--------+-------------------+
+|debut|fin|city|creees|annulees|taux_annulation_pct|
++-----+---+----+------+--------+-------------------+
++-----+---+----+------+--------+-------------------+
+
+[PROGRESS] sliding_annulation batch=71 lignes=0 watermark=2026-12-19T16:52:07.000Z rejetees_retard=0 start={"orders": {"2": 19093, "1": 18854, "0": 18827}} end={"orders": {"2": 19093, "1": 18854, "0": 18827}}
+[PROGRESS] gold_kpi_city_10min batch=69 lignes=0 watermark=2026-12-19T16:52:07.000Z rejetees_retard=0 start={"orders": {"2": 19093, "1": 18854, "0": 18827}} end={"orders": {"2": 19093, "1": 18854, "0": 18827}}
+[STOP] id=ac754fc5-89dc-420a-b7ae-c07a7b08ba47 exception=None
+[STOP] id=7452531c-d7ff-4959-b8bd-3e890028c902 exception=None
+[STOP] id=1042fdb9-ba17-459c-95cc-3b6fb89ec2b1 exception=None
+[STOP] id=7877fef4-c781-4e6b-bfbc-a85dadb67e01 exception=None
+Pipeline arrêté proprement (les checkpoints conservent les offsets).

@@ -1,0 +1,7 @@
+
+Consumer group 'fastfood-partie6-silver' has no active members.
+
+GROUP                   TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+fastfood-partie6-silver orders          0          13337           13361           24              -               -               -
+fastfood-partie6-silver orders          1          13030           13057           27              -               -               -
+fastfood-partie6-silver orders          2          13185           13217           32              -               -               -

@@ -8,3 +8,11 @@ data/checkpoints/
 data/lake/
 data/orders_history.jsonl
 data/orders_history_from_minio.jsonl
+data/.ivy2/
+data/logs/.arret_epoch
+jobs/__pycache__/
+rapport/latex/*.aux
+rapport/latex/*.log
+rapport/latex/*.toc
+rapport/latex/*.out
+rapport/latex/rapport.pdf

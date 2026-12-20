@@ -134,6 +134,9 @@ services:
           sleep 2
         done
         mc mb --ignore-existing local/lake
+        if [ -f /opt/fastfood-data/restaurants.json ]; then
+          mc cp /opt/fastfood-data/restaurants.json local/lake/bronze/restaurants.json
+        fi
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER:-fastfoodminio}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-fastfood-local-2026}
@@ -147,16 +150,39 @@ services:
     hostname: jupyter
     environment:
       JUPYTER_TOKEN: ${JUPYTER_TOKEN:-fastfood-local}
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-fastfoodminio}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-fastfood-local-2026}
+      KAFKA_BOOTSTRAP: kafka:9092
       PYTHONPATH: /usr/local/spark/python:/usr/local/spark/python/lib/py4j-0.10.9.7-src.zip
       PYSPARK_PYTHON: /opt/conda/bin/python
     ports:
       - "127.0.0.1:8888:8888"
       - "127.0.0.1:4040:4040"
+      - "127.0.0.1:4041:4041"
+      - "127.0.0.1:4042:4042"
     volumes:
       - ./notebooks:/home/jovyan/work
+      - ./jobs:/home/jovyan/jobs
       - ./data:/opt/fastfood-data
     depends_on:
       - spark-master
+    networks:
+      - fastfood
+
+  producer:
+    build:
+      context: ./docker/producer
+    profiles:
+      - producer
+    environment:
+      KAFKA_BOOTSTRAP: kafka:9092
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./producer.py:/app/producer.py:ro
+      - ./data:/app/data
+    depends_on:
+      kafka:
+        condition: service_healthy
     networks:
       - fastfood
 

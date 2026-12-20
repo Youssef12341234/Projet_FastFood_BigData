@@ -1,0 +1,533 @@
+% Rapport du projet Écosystème Big Data 2 : pipeline temps réel FastFood.ma
+% Compilation : tectonic rapport.tex   (ou xelatex rapport.tex, deux passes)
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage[french]{babel}
+\frenchsetup{AutoSpacePunctuation=false}
+\usepackage[a4paper,top=1.9cm,bottom=2cm,left=2cm,right=2cm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{float}
+\usepackage[nobottomtitles*]{titlesec}
+\renewcommand{\bottomtitlespace}{0.12\textheight}
+\usepackage{titletoc}
+\titlecontents{section}[0pt]{\addvspace{3pt}}{\bfseries Partie \thecontentslabel\ :\ }{\bfseries}{\hfill\contentspage}
+\setcounter{tocdepth}{1}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------- couleurs
+\definecolor{bleu}{HTML}{1A4F8B}
+\definecolor{bleuclair}{HTML}{EAF1F9}
+\definecolor{gris}{HTML}{5A5F66}
+\definecolor{fondcode}{HTML}{F5F6F8}
+
+% ---------------------------------------------------------------- mise en forme
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\tolerance=2000
+\setlength{\parskip}{4pt}
+\linespread{1.03}
+\captionsetup{font=small,labelfont={bf,color=bleu},labelsep=colon,skip=4pt}
+\renewcommand{\arraystretch}{1.12}
+
+\titleformat{\section}{\Large\bfseries\color{bleu}}{Partie \thesection\ :}{0.4em}{}
+\titleformat{name=\section,numberless}{\Large\bfseries\color{bleu}}{}{0pt}{}
+\titleformat{\subsection}{\large\bfseries\color{bleu!85!black}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt}{2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gris}Écosystème Big Data 2}
+\fancyhead[R]{\small\color{gris}Pipeline temps réel FastFood.ma}
+\fancyfoot[C]{\small\color{gris}Page \thepage\ sur \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+
+\newtcolorbox{retenir}{enhanced,colback=bleuclair,colframe=bleu,
+  boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt,
+  fonttitle=\bfseries\small,title=À retenir,fontupper=\small}
+
+\lstset{basicstyle=\ttfamily\scriptsize,backgroundcolor=\color{fondcode},
+  frame=single,rulecolor=\color{black!15},columns=fullflexible,keepspaces=true,
+  breaklines=true,aboveskip=4pt,belowskip=4pt,xleftmargin=2pt,xrightmargin=2pt}
+
+\tikzset{
+  boite/.style={draw=bleu,thick,rounded corners=3pt,fill=bleuclair,align=center,
+    font=\small,minimum height=1.25cm,text width=2.75cm,inner sep=3pt},
+  couche/.style={draw=bleu!70,rounded corners=2pt,fill=white,align=center,
+    font=\footnotesize,minimum height=0.85cm,text width=2.75cm,inner sep=2pt},
+  fleche/.style={-{Stealth[length=2.4mm]},thick,color=bleu}
+}
+
+\begin{document}
+
+% ================================================================ PAGE DE GARDE
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+{\large\scshape École Marocaine des Sciences de l'Ingénieur\par}
+\vspace{2pt}
+{\normalsize\color{gris}EMSI, cinquième année\par}
+\vspace{2.6cm}
+
+{\color{bleu}\rule{\linewidth}{1.4pt}}\par\vspace{10pt}
+{\normalsize\scshape\color{gris}Projet du module Écosystème Big Data 2\par}
+\vspace{12pt}
+{\fontsize{24}{30}\selectfont\bfseries\color{bleu}Pipeline temps réel\\[2pt] avec Spark et Kafka\par}
+\vspace{10pt}
+{\Large Analyse des commandes de la plateforme FastFood.ma\par}
+\vspace{10pt}
+{\color{bleu}\rule{\linewidth}{1.4pt}}\par
+\vspace{1.4cm}
+
+\begin{tikzpicture}[node distance=0.9cm]
+  \node[boite,text width=2.2cm] (a) {\textbf{Kafka}\\ flux de commandes};
+  \node[boite,text width=2.2cm,right=of a] (b) {\textbf{Spark}\\ traitement};
+  \node[boite,text width=2.2cm,right=of b] (c) {\textbf{MinIO}\\ Data Lake};
+  \draw[fleche] (a) -- (b);
+  \draw[fleche] (b) -- (c);
+\end{tikzpicture}
+
+\vspace{1.6cm}
+{\large Rapport de projet, jalons 1 et 2 (parties 1 à 6)\par}
+\vfill
+
+\begin{tabular}{@{}l@{}}
+  {\color{gris}\small Réalisé par}\\[3pt]
+  {\Large Aya \textsc{El Mahi}}\\[3pt]
+  {\Large Youssef \textsc{Hachimi Alaoui}}
+\end{tabular}
+
+\vfill
+{\color{bleu}\rule{0.4\linewidth}{0.6pt}}\par\vspace{6pt}
+{\large Année universitaire 2026-2027\par}
+{\color{gris}Décembre 2026\par}
+\end{titlepage}
+
+% ================================================================ SOMMAIRE
+\setcounter{page}{2}
+{\small
+\setlength{\parskip}{0pt}
+\renewcommand{\contentsname}{\color{bleu}Sommaire}
+\tableofcontents
+}
+\vspace{4pt}
+
+% ================================================================ INTRODUCTION
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+\subsection{Contexte et objectif}
+FastFood.ma est une plateforme fictive de livraison de repas présente à Casablanca, Rabat, Marrakech et Tanger. Sa direction souhaite suivre en continu le volume de commandes, le chiffre d'affaires et les annulations par ville, afin de réaffecter les livreurs vers les zones en tension. Chaque changement d'état d'une commande (création, prise en charge, livraison ou annulation) est publié sous forme d'événement JSON dans Apache Kafka. Notre travail consiste à traiter ces événements avec Apache Spark et à stocker les résultats dans un Data Lake MinIO compatible S3.
+
+Le projet est découpé en deux jalons. Le premier (parties 1 à 4) porte sur le traitement batch d'un historique de 50\,000 commandes avec les RDD, les DataFrames et les graphes. Le second (parties 5 et 6) porte sur le traitement en temps réel du flux Kafka jusqu'à des indicateurs fiables en Delta Lake.
+
+\subsection{Architecture mise en place}
+La figure~\ref{fig:archi} résume le chemin d'une commande. Le producteur publie environ 20 événements par seconde. Spark les lit, les nettoie puis les range dans le bucket \code{lake} selon l'architecture dite médaillon : la couche Bronze garde les données brutes, la couche Silver les données nettoyées et enrichies, et la couche Gold les indicateurs prêts à être consultés.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[node distance=0.6cm]
+  \node[boite] (p) {\textbf{producer.py}\\ 20 événements/s};
+  \node[boite,right=of p] (k) {\textbf{Kafka}\\ topic \code{orders},\\ 3 partitions};
+  \node[boite,right=of k] (s) {\textbf{Spark 3.5}\\ Master et 2 Workers};
+  \node[boite,right=of s] (m) {\textbf{MinIO}\\ bucket \code{lake}};
+  \draw[fleche] (p) -- (k);
+  \draw[fleche] (k) -- (s);
+  \draw[fleche] (s) -- (m);
+  \node[couche,below=1.15cm of p] (ck) {\textbf{checkpoints}\\ offsets et état};
+  \node[couche,below=1.15cm of k] (br) {\textbf{Bronze}\\ JSON brut};
+  \node[couche,below=1.15cm of s] (si) {\textbf{Silver}\\ Parquet nettoyé};
+  \node[couche,below=1.15cm of m] (go) {\textbf{Gold}\\ Delta Lake, KPI};
+  \draw[fleche] (br) -- (si);
+  \draw[fleche] (si) -- (go);
+  \node[draw=bleu!55,dashed,rounded corners=4pt,fit=(ck)(go),inner sep=5pt] (lake) {};
+  \node[font=\footnotesize\color{gris},anchor=north] at (lake.south) {contenu du bucket \code{lake}};
+  \draw[fleche] (m.south) -- (m.south |- lake.north);
+\end{tikzpicture}
+\caption{Architecture du pipeline et organisation du bucket \code{lake}.}
+\label{fig:archi}
+\end{figure}
+
+L'ensemble est déployé avec Docker Compose sur un seul poste. Le tableau~\ref{tab:env} donne le rôle de chaque service.
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+Service & Version & Rôle dans le projet \\
+\midrule
+Kafka & 3.9.1, mode KRaft & Bus de messages ; topic \code{orders} à 3 partitions \\
+Spark Master et 2 Workers & 3.5.0, standalone & Cluster de calcul ; 2 cœurs et 1 Go par Worker \\
+Jupyter & PySpark 3.5.0 & Héberge le Driver ; notebooks des parties 1 à 4 et scripts des parties 5 et 6 \\
+MinIO & compatible S3 & Data Lake ; couches Bronze, Silver, Gold et checkpoints \\
+Producteur & Python 3.12 & Génère l'historique (mode fichier) ou le flux continu (mode Kafka) \\
+\bottomrule
+\end{tabularx}
+\caption{Services déployés avec Docker Compose.}
+\label{tab:env}
+\end{table}
+
+Deux éléments n'étaient pas fournis avec l'énoncé : le générateur \code{producer.py} et le référentiel \code{restaurants.json}. Nous avons donc écrit un générateur qui respecte le format d'événement demandé (environ 5\,\% d'événements en retard jusqu'à 15 minutes et environ 2\,\% de doublons), ainsi qu'un référentiel synthétique de 200 restaurants. Les noms et catégories de restaurants sont donc illustratifs.
+
+% ================================================================ PARTIE 1
+\section{Mise en place du cluster et positionnement}
+
+\subsection{Démarche et résultat}
+Docker Compose démarre Kafka, le Spark Master, deux Workers, MinIO et Jupyter. Au démarrage, un service d'initialisation crée le bucket \code{lake} et le topic \code{orders} à trois partitions. Depuis Jupyter, nous avons ouvert une SparkSession connectée à \code{spark://spark-master:7077}. Elle affiche la version 3.5.0, le nom d'application \code{fastfood-partie1-validation} et \code{sc.defaultParallelism = 2}. L'interface du Master (figure~\ref{fig:master}) confirme les deux Workers actifs, soit quatre cœurs au total.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.58\linewidth,trim=0 240 0 0,clip]{../../captures/spark-master-2-workers.png}
+\caption{Interface du Spark Master (port 8080) avec les deux Workers à l'état ALIVE.}
+\label{fig:master}
+\end{figure}
+
+\subsection{Rôle des composants Spark}
+Le \textbf{Driver} est le programme principal : dans notre cas, c'est le noyau PySpark de Jupyter. Il construit le plan de calcul, le découpe en tâches et suit leur exécution. Les \textbf{Executors} sont des processus lancés sur les Workers ; ils exécutent ces tâches et peuvent garder des données en mémoire. Le \textbf{Cluster Manager} est ici le Spark Master en mode standalone : il connaît les Workers et attribue à chaque application les cœurs et la mémoire demandés. Enfin, le \textbf{SparkContext}, créé par la SparkSession, est la connexion entre le Driver et le cluster. Le Master gère donc les ressources, mais il n'exécute pas notre code : c'est le Driver qui pilote le calcul.
+
+\subsection{Deux limites de MapReduce corrigées par Spark}
+La première limite est le passage systématique par le disque. MapReduce écrit le résultat de chaque étape sur HDFS avant l'étape suivante, ce qui ralentit les traitements en plusieurs étapes. Spark enchaîne les opérations dans un même graphe (DAG) et garde les données intermédiaires en mémoire ; c'est utile pour nos calculs successifs sur les mêmes commandes (chiffre d'affaires, panier moyen, classement). La seconde limite est que MapReduce ne fait que du batch, avec une latence de plusieurs minutes. Spark propose dans le même moteur le batch, le SQL, les graphes et le streaming, ce qui nous permet de passer de l'historique (jalon 1) au flux Kafka en temps réel (jalon 2) sans changer d'outil.
+
+% ================================================================ PARTIE 2
+\section{Traitement batch avec SparkCore (RDD)}
+
+\subsection{Démarche}
+Le producteur en mode fichier a généré 50\,000 commandes (11,3 Mo), copiées dans \code{lake/bronze/history/}. Le fichier est chargé avec \code{sc.textFile()}, puis chaque ligne est décodée avec \code{json.loads}. Un \code{filter} garde les 39\,045 commandes livrées. Le chiffre d'affaires par ville est obtenu par \code{map} puis \code{reduceByKey}. Pour le panier moyen, chaque commande devient une paire (montant, 1), et un seul \code{reduceByKey} additionne en même temps les montants et les nombres de commandes ; la division se fait ensuite. Le top 5 des restaurants est obtenu avec \code{takeOrdered}. L'historique couvre six villes, car le générateur en mode fichier en simule deux de plus que le flux temps réel.
+
+\begin{table}[!htb]
+\centering\small
+\begin{minipage}[t]{0.55\linewidth}\centering
+\begin{tabular}[t]{@{}lrrr@{}}
+\toprule
+Ville & CA (MAD) & Panier (MAD) & Livrées \\
+\midrule
+Agadir & 1\,744\,833,79 & 262,82 & 6\,639 \\
+Casablanca & 1\,721\,761,53 & 265,21 & 6\,492 \\
+Fes & 1\,722\,413,71 & 263,77 & 6\,530 \\
+Marrakech & 1\,692\,246,49 & 262,36 & 6\,450 \\
+Rabat & 1\,708\,352,25 & 262,22 & 6\,515 \\
+Tanger & 1\,693\,779,19 & 263,87 & 6\,419 \\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}\centering
+\begin{tabular}[t]{@{}clr@{}}
+\toprule
+Rang & Restaurant & Livrées \\
+\midrule
+1 & R-137 & 228 \\
+2 & R-119 & 226 \\
+3 & R-114 & 224 \\
+4 & R-186 & 223 \\
+5 & R-134 & 222 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\caption{Chiffre d'affaires et panier moyen par ville (à gauche), top 5 des restaurants par commandes livrées (à droite).}
+\end{table}
+
+\subsection{Transformations, actions et DAG}
+Les opérations \code{map}, \code{filter} et \code{reduceByKey} sont des \textbf{transformations} : elles sont paresseuses et se contentent de décrire le calcul. Les opérations \code{count}, \code{collect} et \code{takeOrdered} sont des \textbf{actions} : ce sont elles qui déclenchent réellement un job. La Spark UI a enregistré quatre jobs et sept stages : un stage pour le comptage, puis deux stages pour chacune des trois agrégations (capture \code{partie2-spark-ui-dag.png}).
+
+Chaque \code{reduceByKey} coupe le job en deux stages, car il provoque un \textbf{shuffle} : toutes les paires d'une même ville doivent être regroupées sur la même partition, donc les données sont redistribuées sur le réseau. Pour limiter ce coût, \code{reduceByKey} additionne d'abord localement les valeurs d'une même clé dans chaque partition, puis n'envoie que ces sommes partielles.
+
+\subsection{Lineage et tolérance aux pannes}
+La méthode \code{toDebugString()} affiche le \textbf{lineage}, c'est-à-dire la chaîne des transformations qui mène au résultat ; on y voit le \code{ShuffledRDD} créé par \code{reduceByKey}. Si un Executor tombe et qu'une partition est perdue, Spark n'a pas besoin d'une copie de sauvegarde : il recalcule seulement cette partition en rejouant ses transformations depuis le fichier source.
+
+\begin{retenir}
+Un RDD ne calcule rien tant qu'une action n'est pas appelée. Chaque shuffle crée une frontière de stage, et le lineage permet de reconstruire une partition perdue au lieu de la stocker en double.
+\end{retenir}
+
+% ================================================================ PARTIE 3
+\section{Spark SQL et DataFrames}
+
+\subsection{Lecture, calculs et jointure}
+Les commandes et les restaurants sont lus en DataFrames avec un schéma explicite (\code{StructType}), sans inférence : Spark ne parcourt donc pas les fichiers pour deviner les types, et un champ mal formé est détecté. Le chiffre d'affaires par ville, recalculé avec l'API DataFrame puis en SQL sur une vue temporaire, donne exactement les mêmes montants qu'en partie 2. La jointure avec le référentiel sur \code{restaurant_id} donne le chiffre d'affaires par catégorie et par ville (tableau~\ref{tab:cat}). Le résultat nettoyé est écrit en Parquet dans \code{lake/silver/orders_history/}, partitionné par ville (par exemple \code{city=Rabat}).
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Ville & Asiatique & Fast-food & Grillades & Italienne & Marocaine \\
+\midrule
+Agadir & \textbf{360,2} & 339,5 & 357,2 & 333,5 & 354,4 \\
+Casablanca & \textbf{376,5} & 347,0 & 337,7 & 329,0 & 331,5 \\
+Fes & 350,1 & \textbf{362,7} & 330,3 & 354,0 & 325,3 \\
+Marrakech & 337,2 & 346,4 & 324,5 & \textbf{358,6} & 325,5 \\
+Rabat & 333,7 & 338,8 & 339,7 & \textbf{361,3} & 335,0 \\
+Tanger & 340,3 & \textbf{344,4} & 339,4 & 332,7 & 337,1 \\
+\bottomrule
+\end{tabular}
+\caption{Chiffre d'affaires livré par catégorie et par ville, en milliers de MAD (catégorie en tête en gras).}
+\label{tab:cat}
+\end{table}
+
+\subsection{Plans d'exécution et stratégie de jointure}
+La commande \code{explain(True)} affiche les étapes de préparation de la requête. Le \textbf{plan logique analysé} décrit la requête telle qu'elle est écrite : un filtre sur le statut \code{DELIVERED} suivi d'une jointure interne sur \code{restaurant_id}. Le \textbf{plan optimisé par Catalyst} ajoute des filtres \code{isnotnull} sur les clés de jointure et applique les filtres avant la jointure, afin de réduire le volume joint. Le \textbf{plan physique} choisit un \code{BroadcastHashJoin} : comme le référentiel ne compte que 200 lignes, Spark l'envoie en entier à chaque Executor, ce qui évite de redistribuer les 50\,000 commandes (captures \code{partie3-explain-*.png}).
+
+\subsection{UDF ou expression native}
+La fonction \code{distance_band} classe une livraison en court (moins de 2 km), moyen (de 2 à 5 km) ou long (plus de 5 km). Les deux versions donnent le même résultat (6\,064 courtes, 10\,425 moyennes, 33\,511 longues), mais la version native \code{when}/\code{otherwise} a pris 3,42 s contre 6,27 s pour l'UDF Python. L'UDF est une boîte noire pour Catalyst : il ne peut pas l'optimiser, et chaque ligne doit être sérialisée, envoyée à un processus Python puis renvoyée à la JVM. L'expression native, elle, reste dans la JVM et profite de la génération de code de Tungsten.
+
+\subsection{RDD, DataFrame et Dataset}
+\begin{table}[!htb]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l X X r@{}}
+\toprule
+API & Typage & Optimisation & CA par ville \\
+\midrule
+RDD & Objets Python, sans schéma & Aucune : Spark exécute le code tel quel & 6,77 s \\
+DataFrame & Schéma connu, vérifié à l'exécution & Catalyst (plan) et Tungsten (mémoire, code généré) & 12,69 s \\
+SQL & Identique au DataFrame & Même moteur que le DataFrame & 4,43 s \\
+Dataset & Typage fort à la compilation & Catalyst et Tungsten & non disponible \\
+\bottomrule
+\end{tabularx}
+\caption{Comparaison des API, avec les temps mesurés pour le chiffre d'affaires par ville.}
+\end{table}
+
+Le Dataset typé n'existe qu'en Scala et en Java ; il n'a donc pas pu être mesuré en PySpark. Nos mesures, prises lors d'exécutions séparées, ne permettent pas de conclure seules : le premier calcul DataFrame inclut le démarrage de la session, et la requête SQL lancée ensuite dans la même session est la plus rapide. L'avantage des API structurées vient surtout de l'optimisation automatique du plan, qui devient décisive quand les données et les requêtes grossissent.
+
+\begin{retenir}
+Plus Spark connaît la structure des données, mieux il optimise. Un schéma explicite, des expressions natives plutôt que des UDF et une jointure broadcast pour une petite table sont les trois bonnes pratiques mises en évidence dans cette partie.
+\end{retenir}
+
+% ================================================================ PARTIE 4
+\section{Analyse de graphes avec GraphFrames}
+
+\subsection{Construction du graphe}
+À partir des 39\,045 commandes livrées de la couche Silver, nous avons construit un graphe orienté de \textbf{9\,999 sommets} (9\,799 clients et 200 restaurants) et \textbf{38\,674 arêtes}. Chaque arête relie un client à un restaurant et porte le nombre de commandes et le montant total du couple. Le graphe est créé avec GraphFrames 0.8.3 pour Spark 3.5.
+
+\subsection{Degrés et PageRank}
+Le degré entrant d'un restaurant compte ses clients distincts, et le degré sortant d'un client compte les restaurants différents qu'il fréquente. PageRank (\code{resetProbability=0.15}, 10 itérations) mesure l'importance d'un restaurant dans la structure du graphe. Le tableau~\ref{tab:graphe} rassemble les trois classements.
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabular}{@{}c lr lr lr@{}}
+\toprule
+& \multicolumn{2}{c}{Clients distincts} & \multicolumn{2}{c}{Restaurants fréquentés} & \multicolumn{2}{c}{PageRank} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Rang & Restaurant & Degré & Client & Degré & Restaurant & Score \\
+\midrule
+1 & R-137 & 226 & C-05973 & 15 & R-186 & 28,78 \\
+2 & R-119 & 224 & C-00033 & 12 & R-085 & 28,54 \\
+3 & R-098 & 221 & C-01719 & 11 & R-164 & 28,06 \\
+4 & R-114 & 221 & C-02084 & 11 & R-114 & 27,81 \\
+5 & R-186 & 220 & C-02202 & 11 & R-065 & 27,43 \\
+6 & R-123 & 218 & C-02252 & 11 & R-134 & 26,77 \\
+7 & R-134 & 218 & C-02900 & 11 & R-046 & 26,68 \\
+8 & R-027 & 217 & C-03380 & 11 & R-051 & 26,59 \\
+9 & R-085 & 217 & C-06035 & 11 & R-059 & 26,57 \\
+10 & R-164 & 216 & C-07680 & 11 & R-111 & 26,50 \\
+\bottomrule
+\end{tabular}
+\caption{Top 10 par degré entrant, par degré sortant et par PageRank.}
+\label{tab:graphe}
+\end{table}
+
+Le top 5 de la partie 2 (R-137, R-119, R-114, R-186, R-134) et le top 5 PageRank n'ont en commun que R-114 et R-186. Cette différence est attendue, car les trois classements ne mesurent pas la même chose. Le top de la partie 2 compte toutes les commandes, même répétées par un même client. Le degré entrant compte les clients distincts. PageRank donne plus de poids à un restaurant choisi par des clients qui fréquentent peu d'autres restaurants, et nos arêtes ne sont pas pondérées par le nombre de commandes.
+
+\subsection{Composantes connexes, motifs et chiffre d'affaires}
+Après avoir défini un répertoire de checkpoint avec \code{sc.setCheckpointDir}, l'algorithme \code{connectedComponents()} trouve \textbf{une seule composante} qui contient les 9\,999 sommets : tous les clients et restaurants sont reliés entre eux par une chaîne de commandes. La recherche du motif \code{(c)-[e1]->(r1); (c)-[e2]->(r2)}, filtrée sur deux restaurants différents de la même catégorie, trouve 14\,440 cas. Par exemple, le client C-00001 a commandé dans deux restaurants de type Fast-food (R-109 et R-189). Nous en déduisons une recommandation simple : lui proposer R-119, le restaurant Fast-food qu'il ne connaît pas encore et qui a le plus de clients distincts (224).
+
+Avec \code{aggregateMessages}, chaque arête envoie son montant au restaurant de destination, qui additionne les messages reçus. Le restaurant en tête est R-119, avec 61\,280,68 MAD. Le résultat a été vérifié avec un simple \code{groupBy} sur les 200 restaurants : l'écart maximal est de $10^{-10}$ MAD, soit une simple erreur d'arrondi.
+
+\subsection{GraphX, GraphFrames et modèle Pregel}
+GraphX est l'API historique de graphes de Spark. Elle repose sur les RDD, n'existe qu'en Scala et représente un graphe par le type \code{Graph[VD, ED]}, qui associe des attributs aux sommets et aux arêtes. GraphFrames représente le même graphe par deux DataFrames (sommets avec une colonne \code{id}, arêtes avec \code{src} et \code{dst}). Elle profite donc de Catalyst, ajoute la recherche de motifs avec \code{find} et s'utilise directement en Python ; c'est pourquoi nous l'avons choisie.
+
+Le modèle Pregel fonctionne par super-étapes. À chaque super-étape, chaque sommet lit les messages reçus de ses voisins, met à jour sa valeur puis envoie de nouveaux messages le long de ses arêtes. On répète jusqu'à stabilisation ou jusqu'à un nombre maximal d'itérations. PageRank applique ce principe dix fois, en propageant les scores. L'opération \code{aggregateMessages} correspond à une seule super-étape : un envoi de messages suivi d'une agrégation.
+
+\begin{retenir}
+Un même jeu de données ne donne pas le même classement selon la mesure choisie : volume de commandes, nombre de clients distincts ou importance dans le réseau. Le modèle en graphe révèle des relations (motifs, recommandations) invisibles dans un simple tableau.
+\end{retenir}
+
+% ================================================================ PARTIE 5
+\section{Structured Streaming depuis Kafka}
+
+\subsection{Démarche}
+Le producteur en mode Kafka publie environ 20 événements par seconde. La clé de chaque message est l'identifiant de commande, si bien que tous les événements d'une même commande vont dans la même partition. Le script \code{jobs/partie5_streaming.py} lit le topic avec \code{spark.readStream.format("kafka")}, puis convertit la colonne binaire \code{value} en colonnes typées avec \code{from_json} et le schéma de la partie 3. Un micro-batch est déclenché toutes les 15 secondes. Quatre requêtes tournent en parallèle sur ce flux, chacune avec son propre checkpoint, comme le montre le tableau~\ref{tab:req5}.
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+Requête & Mode de sortie & Rôle \\
+\midrule
+\code{console_brut} & append & Affiche en console les nouveaux événements de chaque batch \\
+\code{bronze_orders_raw} & append & Écrit le message brut en JSON dans \code{lake/bronze/orders_raw/}, avec sa partition et son offset Kafka \\
+\code{compte_ville_statut} & complete & Compte les événements par ville et par statut depuis le démarrage \\
+\code{watermark_5min} & update & Compte par fenêtre de 5 minutes avec un watermark de 10 minutes \\
+\bottomrule
+\end{tabularx}
+\caption{Les quatre requêtes de la partie 5.}
+\label{tab:req5}
+\end{table}
+
+\subsection{Résultats}
+Sur deux exécutions de 4 minutes, chaque batch contient entre 281 et 304 lignes, soit environ 19,5 événements par seconde, ce qui correspond au débit du producteur. L'extrait ci-dessous montre trois lignes du sink console d'un batch : on y lit la partition et l'offset Kafka de chaque événement (la capture \code{partie5-console-microbatches.png} montre trois batchs successifs).
+
+\begin{lstlisting}
+|order_id         |city      |status   |amount_mad|courier_id|event_time         |kafka_partition|kafka_offset|
+|ORD-191554-016557|Marrakech |PICKED_UP|109.83    |L-MAR-04  |2026-12-19 16:35:44|2              |16222       |
+|ORD-191554-015936|Tanger    |DELIVERED|229.2     |L-TAN-04  |2026-12-19 16:35:45|2              |16223       |
+|ORD-191554-017152|Casablanca|CREATED  |458.07    |L-CAS-03  |2026-12-19 16:35:45|2              |16227       |
+\end{lstlisting}
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Ville & CREATED & PICKED\_UP & DELIVERED & CANCELLED \\
+\midrule
+Casablanca & 393 & 372 & 352 & 33 \\
+Marrakech & 352 & 334 & 331 & 39 \\
+Rabat & 366 & 313 & 357 & 38 \\
+Tanger & 388 & 361 & 358 & 35 \\
+\bottomrule
+\end{tabular}
+\caption{Comptage par ville et par statut en mode complete (dernier batch de l'exécution).}
+\end{table}
+
+La couche Bronze contient 134 fichiers JSON. Lors du second lancement, la requête Bronze a repris depuis son checkpoint : son premier batch a lu d'un coup les 19\,998 messages produits pendant l'arrêt, puis le rythme est revenu à environ 290 messages par batch.
+
+\subsection{Que devient un événement en retard de 15 minutes ?}
+Le watermark est une borne qui avance avec le flux : il vaut la plus grande date d'événement déjà vue, moins 10 minutes. Tout ce qui est plus ancien que cette borne est considéré comme définitivement passé. Une fenêtre dont la fin est antérieure au watermark est fermée, et Spark supprime son état de la mémoire. Un événement qui arrive ensuite pour cette fenêtre est ignoré par les opérateurs avec état (agrégations, dédoublonnage) et compté dans la métrique \code{numRowsDroppedByWatermark}.
+
+Notre journal en donne un exemple réel. Le producteur a retenu l'événement de création de la commande ORD-191554-011692, daté de 16:21:58, et ne l'a envoyé que 14,9 minutes plus tard :
+
+\begin{lstlisting}
+[RETARD] ORD-191554-011692 CREATED event_time=2026-12-19T16:21:58Z arrive avec 14.9 min de retard
+[WATERMARK] batch=10 lignes=295 max_event_time=2026-12-19T16:36:59.000Z watermark=2026-12-19T16:26:44.000Z rejetees_car_trop_en_retard=4
+\end{lstlisting}
+
+Cet événement appartient à la fenêtre de 16:20 à 16:25. Quand il arrive au batch 10, le watermark vaut déjà 16:26:44 : la fenêtre est fermée, et l'événement fait partie des 4 lignes rejetées. Il n'est pas perdu pour autant : il reste visible dans la couche Bronze et dans la console, car ces sinks sans état ne sont pas concernés par le watermark. À l'inverse, un événement en retard de moins de 10 minutes est encore accepté et met à jour sa fenêtre.
+
+\subsection{Modèle de traitement et modes de sortie}
+Structured Streaming considère le flux comme une \textbf{table infinie} : chaque message Kafka ajoute une ligne à la table. On écrit la requête comme une requête batch ordinaire (source, transformations, sink), et Spark la recalcule de façon incrémentale à chaque déclenchement, en ne traitant que les nouvelles lignes.
+
+En mode \textbf{micro-batch} (\code{trigger(processingTime="15 seconds")}), le flux est découpé en petits jobs batch successifs. La latence est de l'ordre de la seconde, toutes les opérations sont disponibles et l'exactly-once est garanti grâce au checkpoint. En mode \textbf{continu} (\code{trigger(continuous="1 second")}, encore expérimental), des tâches permanentes traitent chaque message dès son arrivée, avec une latence de quelques millisecondes. En contrepartie, seules les projections et les filtres sont autorisés, et la garantie n'est plus que at-least-once.
+
+Le mode de sortie précise ce qui est écrit à chaque batch. En \textbf{append}, seules les nouvelles lignes définitives sont écrites. En \textbf{update}, seules les lignes du résultat modifiées depuis le batch précédent sont écrites. En \textbf{complete}, la table de résultat entière est réécrite à chaque fois, ce qui n'est possible que pour une agrégation.
+
+\begin{retenir}
+Le watermark fixe jusqu'à quand on attend les retardataires. Avec 10 minutes de tolérance, un événement en retard de 15 minutes est exclu des agrégats, mais il reste conservé dans la couche Bronze.
+\end{retenir}
+
+% ================================================================ PARTIE 6
+\section{Pipeline de production Spark-Kafka}
+
+\subsection{Architecture du pipeline}
+Le script \code{jobs/partie6_pipeline.py} applique au flux une chaîne commune (figure~\ref{fig:pipeline}), puis alimente quatre sorties qui ont chacune leur checkpoint dans \code{lake/checkpoints/}.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[node distance=0.55cm]
+  \node[boite,text width=2.9cm] (k) {\textbf{Kafka} \code{orders}\\ lecture et \code{from_json}};
+  \node[boite,text width=2.9cm,right=of k] (w) {\textbf{Watermark}\\ 10 minutes sur \code{event_time}};
+  \node[boite,text width=2.9cm,right=of w] (d) {\textbf{Dédoublonnage}\\ clé \code{order_id}\\ et \code{status}};
+  \node[boite,text width=2.9cm,right=of d] (j) {\textbf{Enrichissement}\\ jointure broadcast et \code{distance_band}};
+  \draw[fleche] (k) -- (w);
+  \draw[fleche] (w) -- (d);
+  \draw[fleche] (d) -- (j);
+  \node[couche,text width=2.9cm,below=1.0cm of k] (s1) {\textbf{Silver}\\ Parquet, par ville\\ et par date};
+  \node[couche,text width=2.9cm,below=1.0cm of w] (s2) {\textbf{Gold}\\ Delta Lake\\ tumbling 10 min};
+  \node[couche,text width=2.9cm,below=1.0cm of d] (s3) {\textbf{Console}\\ sliding 10 min\\ pas de 5 min};
+  \node[couche,text width=2.9cm,below=1.0cm of j] (s4) {\textbf{Console}\\ session\\ par livreur};
+  \foreach \c in {s1,s2,s3,s4} { \draw[fleche] (j.south) -- ++(0,-0.4) -| (\c.north); }
+\end{tikzpicture}
+\caption{Chaîne de traitement de la partie 6 et ses quatre sorties.}
+\label{fig:pipeline}
+\end{figure}
+
+\textbf{Dédoublonnage.} L'énoncé demande \code{dropDuplicates(["order_id", "status"])} combiné au watermark. En Spark 3.5, lorsque la colonne de temps ne fait pas partie de la clé, cette fonction garde en mémoire, sans limite de durée, chaque couple déjà vu. Nous avons donc utilisé sa variante \code{dropDuplicatesWithinWatermark}, qui applique exactement la même clé mais oublie les couples plus anciens que le watermark. La mémoire reste ainsi bornée.
+
+\textbf{Enrichissement.} Le flux est joint au référentiel statique des restaurants (jointure stream-static). Comme le référentiel est petit, il est diffusé à chaque Executor avec \code{broadcast}. On ajoute aussi la colonne \code{distance_band}, calculée avec \code{when}/\code{otherwise} comme en partie 3.
+
+\textbf{Gold.} Les indicateurs de la fenêtre tumbling sont produits en mode update, puis fusionnés dans la table Delta par un \code{MERGE} sur la clé (ville, début de fenêtre). Une fenêtre encore ouverte est donc mise à jour à chaque batch, sans jamais créer de doublon.
+
+\subsection{Résultats des sorties}
+La couche Silver est partitionnée en quatre dossiers, un par ville, chacun contenant le sous-dossier \code{date=2026-12-19}. La table Gold, relue en batch, contient 20 fenêtres (tableau~\ref{tab:gold}). Son \code{DESCRIBE HISTORY} montre une version Delta par micro-batch non vide (versions 1 à 63), toutes de type \code{MERGE} (capture \code{partie6-describe-history.png}).
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Fenêtre & Ville & Commandes & Livrées & Annulées & CA livré (MAD) \\
+\midrule
+16:20 à 16:30 & Casablanca & 947 & 851 & 108 & 222\,523,33 \\
+16:20 à 16:30 & Marrakech & 936 & 821 & 94 & 208\,313,46 \\
+16:20 à 16:30 & Rabat & 997 & 872 & 109 & 235\,825,65 \\
+16:20 à 16:30 & Tanger & 981 & 893 & 101 & 237\,380,96 \\
+\bottomrule
+\end{tabular}
+\caption{Extrait de la table Delta Gold \code{kpi_city_10min} (fenêtre tumbling de 10 minutes).}
+\label{tab:gold}
+\end{table}
+
+La fenêtre sliding de 10 minutes avance toutes les 5 minutes : les fenêtres se chevauchent, et un événement de 15:57 compte à la fois dans la fenêtre 15:50 à 16:00 et dans la fenêtre 15:55 à 16:05. Le taux d'annulation observé (par exemple 10,4\,\% à Casablanca et 12,7\,\% à Tanger) est proche des 10\,\% simulés par le producteur. La fenêtre de session regroupe les événements d'un livreur tant qu'il ne reste pas inactif plus de 5 minutes. Par exemple, le livreur L-CAS-04 a eu une session de 24,2 minutes, dont 19,2 minutes d'activité réelle, car Spark ajoute les 5 minutes d'attente à la fin de la session. Ajouter des colonnes à cette agrégation a changé la structure de son état ; Spark a alors refusé de reprendre l'ancien checkpoint, et nous avons dû en créer un nouveau.
+
+\subsection{Reprise après arrêt : offsets et consumer groups}
+Nous avons arrêté le pipeline à 16:25:39 en laissant tourner le producteur, puis nous l'avons relancé à 16:27:50, soit 131 secondes plus tard. Avant chaque batch, Spark écrit dans \code{offsets/N} la plage d'offsets qu'il va lire, et il écrit \code{commits/N} une fois le résultat enregistré. Au redémarrage, il repart donc de la fin du dernier batch validé. Le dernier batch validé avant l'arrêt, le batch 52, s'est terminé aux offsets \code{{0: 12379, 1: 11997, 2: 12195}} (un offset par partition). Le premier batch après la reprise, le batch 53, a commencé exactement à ces mêmes offsets : rien n'est relu deux fois et rien n'est sauté. Il a rattrapé d'un coup les 2\,883 événements produits pendant l'arrêt. Le tableau~\ref{tab:reprise} compare les données avant et après le redémarrage.
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabularx}{0.8\linewidth}{@{}X r r@{}}
+\toprule
+Mesure & Avant l'arrêt & Après le redémarrage \\
+\midrule
+Dernier batch validé & 52 & 65 \\
+Lignes dans Silver & 35\,550 & 44\,566 \\
+Doublons (\code{order_id}, \code{status}) dans Silver & 0 & 0 \\
+Doublons Kafka supprimés par le dédoublonnage & 710 & 855 \\
+Événements absents de Silver, tous rejetés par le watermark & 311 & 433 \\
+Événements absents arrivés avec moins de 5 minutes de retard & 0 & 0 \\
+\bottomrule
+\end{tabularx}
+\caption{Comptages avant et après le redémarrage.}
+\label{tab:reprise}
+\end{table}
+
+Les comptages confirment l'absence de perte et de doublon. Tous les événements absents de Silver étaient en retard de plus de 10 minutes et ont donc été écartés volontairement par le watermark. Aucun événement arrivé à temps ne manque.
+
+Par défaut, Spark ne déclare pas ses offsets à Kafka : il lit les partitions directement, sans rejoindre de consumer group, et la reprise ne dépend que du checkpoint. Pour pouvoir utiliser l'outil \code{kafka-consumer-groups.sh}, notre job recopie après chaque batch l'offset de fin dans le groupe \code{fastfood-partie6-silver}, à titre de suivi uniquement.
+
+\begin{lstlisting}
+GROUP                   TOPIC  PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG
+fastfood-partie6-silver orders 0          13337           13361           24
+fastfood-partie6-silver orders 1          13030           13057           27
+fastfood-partie6-silver orders 2          13185           13217           32
+\end{lstlisting}
+
+La colonne \code{CURRENT-OFFSET} est identique à la fin du batch 54 enregistrée dans le checkpoint. Le \code{LAG} correspond aux messages arrivés depuis ce batch, qui seront lus au batch suivant.
+
+\subsection{Garantie exactly-once}
+L'exactly-once signifie que chaque événement est pris en compte une fois et une seule dans le résultat, même après une panne. Notre pipeline l'obtient grâce à trois éléments complémentaires. La source est \textbf{rejouable} : Kafka conserve les messages, et Spark peut relire exactement une plage d'offsets. Le \textbf{checkpoint} enregistre la plage de chaque batch avant le traitement et sa validation après, ainsi que l'état des agrégations ; un batch commencé mais non validé est rejoué à l'identique. Enfin, le sink est \textbf{transactionnel ou idempotent} : le sink Parquet ne rend visibles que les fichiers des batchs validés, Delta Lake valide chaque écriture par une transaction atomique, et le \code{MERGE} réécrit les mêmes valeurs si un batch est rejoué.
+
+Le sink console n'offre pas cette garantie, car il affiche les lignes dès qu'elles sont calculées, sans transaction et sans possibilité d'annuler. Si le Driver tombe après l'affichage mais avant la validation du batch, ce batch est rejoué et affiché une seconde fois. La console est donc au mieux at-least-once, ce qui la réserve au débogage.
+
+\begin{retenir}
+La reprise fiable repose sur le checkpoint, pas sur Kafka. L'exactly-once demande trois conditions réunies : une source rejouable, un checkpoint et un sink transactionnel ou idempotent.
+\end{retenir}
+
+% ================================================================ CONCLUSION
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+Ce projet nous a permis de construire une chaîne complète de traitement des commandes FastFood.ma, de l'historique batch jusqu'au flux temps réel. Les parties 1 à 4 ont montré comment Spark répartit le calcul et pourquoi les API structurées sont mieux optimisées que les RDD. Les parties 5 et 6 ont abouti à un pipeline qui tolère les retards et les doublons, reprend exactement là où il s'était arrêté et produit dans Delta Lake des indicateurs par ville fiables.
+
+Les principales difficultés ont été l'absence du générateur et du référentiel officiels, que nous avons remplacés par des versions synthétiques, ainsi que trois comportements de Spark qu'il a fallu comprendre : l'état non borné de \code{dropDuplicates}, le changement de checkpoint imposé par la modification d'une agrégation avec état, et l'absence de consumer group pour Spark. Pour aller plus loin, on pourrait brancher un tableau de bord sur la table Gold, déclencher une alerte quand le taux d'annulation d'une ville dépasse un seuil, et déployer le cluster sur plusieurs machines.
+
+Le code, les notebooks, les journaux d'exécution et l'ensemble des captures d'écran se trouvent dans le dépôt Git du projet (dossiers \code{notebooks/}, \code{jobs/}, \code{data/logs/} et \code{captures/}).
+
+\end{document}

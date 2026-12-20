@@ -184,5 +184,5 @@ Les captures de terminal reprennent la sortie réelle des commandes indiquées e
 
 ## Rapport et soutenance
 
-- Rapport PDF (10 pages) : [rapport/Rapport_FastFood_BigData.pdf](rapport/Rapport_FastFood_BigData.pdf), généré depuis `rapport/partie1.md` à `partie6.md` avec `python rapport/build_pdf.py` (nécessite `pip install markdown` et Google Chrome ; les noms du binôme se règlent dans la variable `BINOME`).
+- Rapport PDF : [rapport/Rapport_FastFood_BigData.pdf](rapport/Rapport_FastFood_BigData.pdf) (page de garde et 10 pages), rédigé en LaTeX dans [rapport/latex/rapport.tex](rapport/latex/rapport.tex). Pour le recompiler : `cd rapport/latex && tectonic rapport.tex` (Tectonic : `brew install tectonic`), puis copier `rapport.pdf` sous `rapport/Rapport_FastFood_BigData.pdf`. Les fichiers `rapport/partie1.md` à `partie6.md` gardent les notes détaillées de chaque partie.
 - Déroulé de la démonstration et questions probables : [SOUTENANCE.md](SOUTENANCE.md).

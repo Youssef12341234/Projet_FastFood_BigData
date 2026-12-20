@@ -27,8 +27,8 @@
 \usepackage[hidelinks]{hyperref}
 
 % ---------------------------------------------------------------- couleurs
-\definecolor{bleu}{HTML}{1A4F8B}
-\definecolor{bleuclair}{HTML}{EAF1F9}
+\definecolor{vert}{HTML}{007A30}
+\definecolor{vertclair}{HTML}{E9F5EC}
 \definecolor{gris}{HTML}{5A5F66}
 \definecolor{fondcode}{HTML}{F5F6F8}
 
@@ -38,12 +38,12 @@
 \tolerance=2000
 \setlength{\parskip}{4pt}
 \linespread{1.03}
-\captionsetup{font=small,labelfont={bf,color=bleu},labelsep=colon,skip=4pt}
+\captionsetup{font=small,labelfont={bf,color=vert},labelsep=colon,skip=4pt}
 \renewcommand{\arraystretch}{1.12}
 
-\titleformat{\section}{\Large\bfseries\color{bleu}}{Partie \thesection\ :}{0.4em}{}
-\titleformat{name=\section,numberless}{\Large\bfseries\color{bleu}}{}{0pt}{}
-\titleformat{\subsection}{\large\bfseries\color{bleu!85!black}}{}{0pt}{}
+\titleformat{\section}{\Large\bfseries\color{vert}}{Partie \thesection\ :}{0.4em}{}
+\titleformat{name=\section,numberless}{\Large\bfseries\color{vert}}{}{0pt}{}
+\titleformat{\subsection}{\large\bfseries\color{vert!85!black}}{}{0pt}{}
 \titlespacing*{\section}{0pt}{10pt}{4pt}
 \titlespacing*{\subsection}{0pt}{7pt}{2pt}
 
@@ -56,7 +56,7 @@
 
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 
-\newtcolorbox{retenir}{enhanced,colback=bleuclair,colframe=bleu,
+\newtcolorbox{retenir}{enhanced,colback=vertclair,colframe=vert,
   boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt,
   fonttitle=\bfseries\small,title=À retenir,fontupper=\small}
 
@@ -65,11 +65,11 @@
   breaklines=true,aboveskip=4pt,belowskip=4pt,xleftmargin=2pt,xrightmargin=2pt}
 
 \tikzset{
-  boite/.style={draw=bleu,thick,rounded corners=3pt,fill=bleuclair,align=center,
+  boite/.style={draw=vert,thick,rounded corners=3pt,fill=vertclair,align=center,
     font=\small,minimum height=1.25cm,text width=2.75cm,inner sep=3pt},
-  couche/.style={draw=bleu!70,rounded corners=2pt,fill=white,align=center,
+  couche/.style={draw=vert!70,rounded corners=2pt,fill=white,align=center,
     font=\footnotesize,minimum height=0.85cm,text width=2.75cm,inner sep=2pt},
-  fleche/.style={-{Stealth[length=2.4mm]},thick,color=bleu}
+  fleche/.style={-{Stealth[length=2.4mm]},thick,color=vert}
 }
 
 \begin{document}
@@ -78,19 +78,19 @@
 \begin{titlepage}
 \thispagestyle{empty}
 \centering
-{\large\scshape École Marocaine des Sciences de l'Ingénieur\par}
-\vspace{2pt}
-{\normalsize\color{gris}EMSI, cinquième année\par}
-\vspace{2.6cm}
+\includegraphics[width=7.2cm]{figures/logo-emsi.png}\par
+\vspace{6pt}
+{\normalsize\color{gris}Cinquième année, cycle ingénieur\par}
+\vspace{1.6cm}
 
-{\color{bleu}\rule{\linewidth}{1.4pt}}\par\vspace{10pt}
+{\color{vert}\rule{\linewidth}{1.4pt}}\par\vspace{10pt}
 {\normalsize\scshape\color{gris}Projet du module Écosystème Big Data 2\par}
 \vspace{12pt}
-{\fontsize{24}{30}\selectfont\bfseries\color{bleu}Pipeline temps réel\\[2pt] avec Spark et Kafka\par}
+{\fontsize{24}{30}\selectfont\bfseries\color{vert}Pipeline temps réel\\[2pt] avec Spark et Kafka\par}
 \vspace{10pt}
 {\Large Analyse des commandes de la plateforme FastFood.ma\par}
 \vspace{10pt}
-{\color{bleu}\rule{\linewidth}{1.4pt}}\par
+{\color{vert}\rule{\linewidth}{1.4pt}}\par
 \vspace{1.4cm}
 
 \begin{tikzpicture}[node distance=0.9cm]
@@ -112,7 +112,7 @@
 \end{tabular}
 
 \vfill
-{\color{bleu}\rule{0.4\linewidth}{0.6pt}}\par\vspace{6pt}
+{\color{vert}\rule{0.4\linewidth}{0.6pt}}\par\vspace{6pt}
 {\large Année universitaire 2026-2027\par}
 {\color{gris}Décembre 2026\par}
 \end{titlepage}
@@ -121,7 +121,7 @@
 \setcounter{page}{2}
 {\small
 \setlength{\parskip}{0pt}
-\renewcommand{\contentsname}{\color{bleu}Sommaire}
+\renewcommand{\contentsname}{\color{vert}Sommaire}
 \tableofcontents
 }
 \vspace{4pt}
@@ -154,7 +154,7 @@ La figure~\ref{fig:archi} résume le chemin d'une commande. Le producteur publie
   \node[couche,below=1.15cm of m] (go) {\textbf{Gold}\\ Delta Lake, KPI};
   \draw[fleche] (br) -- (si);
   \draw[fleche] (si) -- (go);
-  \node[draw=bleu!55,dashed,rounded corners=4pt,fit=(ck)(go),inner sep=5pt] (lake) {};
+  \node[draw=vert!55,dashed,rounded corners=4pt,fit=(ck)(go),inner sep=5pt] (lake) {};
   \node[font=\footnotesize\color{gris},anchor=north] at (lake.south) {contenu du bucket \code{lake}};
   \draw[fleche] (m.south) -- (m.south |- lake.north);
 \end{tikzpicture}

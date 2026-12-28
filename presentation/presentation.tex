@@ -112,12 +112,12 @@
 \centering
 \begin{tikzpicture}[st/.style={draw=vert,rounded corners=2pt,fill=vertclair,font=\scriptsize,inner sep=4pt},node distance=0.5cm]
   \node[st] (a) {CREATED};
-  \node[st,right=of a] (b) {PICKED\_UP};
-  \node[st,right=of b,yshift=0.35cm] (c) {DELIVERED};
-  \node[st,right=of b,yshift=-0.35cm] (d) {CANCELLED};
-  \draw[fleche] (a) -- (b);
+  \node[st,right=of a,yshift=0.35cm] (b) {PICKED\_UP};
+  \node[st,right=of b] (c) {DELIVERED};
+  \node[st,right=of a,yshift=-0.35cm] (d) {CANCELLED};
+  \draw[fleche] (a.east) -- (b.west);
   \draw[fleche] (b.east) -- (c.west);
-  \draw[fleche] (b.east) -- (d.west);
+  \draw[fleche] (a.east) -- (d.west);
 \end{tikzpicture}\par
 \vskip4pt
 {\scriptsize\color{gris}Cycle de vie d'une commande. Un référentiel statique décrit aussi les 200 restaurants.\par}

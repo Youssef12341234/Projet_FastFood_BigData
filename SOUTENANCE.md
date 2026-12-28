@@ -29,7 +29,7 @@ Plan de secours, si Internet ou Docker posent problème : toutes les sorties de 
 | Temps | Action | Ce qu'on dit |
 |---|---|---|
 | 0:00 – 1:00 | Spark Master (2 Workers), puis le schéma `producer → Kafka → Spark → MinIO` | Architecture : Driver dans Jupyter, Master comme Cluster Manager, 2 Workers avec 2 cœurs chacun. Medallion Bronze/Silver/Gold. |
-| 1:00 – 2:00 | Terminal 1 : lignes `[RETARD]` et `[DOUBLON]` du producteur | Cycle CREATED → PICKED_UP → DELIVERED/CANCELLED, environ 5 % de retards jusqu'à 15 minutes, environ 2 % de doublons, clé Kafka = `order_id`. |
+| 1:00 – 2:00 | Terminal 1 : lignes `[RETARD]` et `[DOUBLON]` du producteur | Cycle CREATED → PICKED_UP → DELIVERED, ou CREATED → CANCELLED, environ 5 % de retards jusqu'à 15 minutes, environ 2 % de doublons, clé Kafka = `order_id`. |
 | 2:00 – 4:30 | Terminal 2 : Partie 5 (commande ci-dessous) | Table infinie, micro-batch toutes les 15 s, `append` contre `complete`, Bronze en JSON brut avec partition et offset. Montrer une ligne `[WATERMARK] ... rejetees_car_trop_en_retard=N`. |
 | 4:30 – 7:30 | Terminal 2 : Partie 6 ; navigateur : onglet *Structured Streaming* de la Spark UI | 4 requêtes, chacune avec son checkpoint. Dédoublonnage avec watermark, jointure broadcast, 3 fenêtres. Gold = MERGE Delta idempotent. |
 | 7:30 – 9:00 | Ctrl+C sur la Partie 6, attente, relance, puis `kafka-consumer-groups` | Le premier batch reprend à l'offset de `commits/N` et rattrape le retard. La reprise ne dépend que du checkpoint, pas de Kafka. |

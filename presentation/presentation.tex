@@ -1,0 +1,422 @@
+% Présentation de soutenance du projet Écosystème Big Data 2 : pipeline temps réel FastFood.ma
+% Compilation : tectonic presentation.tex   (ou xelatex presentation.tex, deux passes)
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage{fontspec}
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage[french]{babel}
+\frenchsetup{AutoSpacePunctuation=false}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,decorations.pathreplacing}
+
+% ---------------------------------------------------------------- couleurs
+\definecolor{vert}{HTML}{007A30}
+\definecolor{vertclair}{HTML}{EEF6F0}
+\definecolor{gris}{HTML}{5A5F66}
+\definecolor{rouge}{HTML}{B03A2E}
+
+% ---------------------------------------------------------------- thème sobre
+\setbeamercolor{structure}{fg=vert}
+\setbeamercolor{normal text}{fg=black!85}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=1cm,text margin right=1cm}
+\setbeamertemplate{itemize item}{\raisebox{0.2ex}{\color{vert}\tiny$\blacktriangleright$}}
+\setbeamertemplate{enumerate item}{\color{vert}\bfseries\insertenumlabel.}
+\setlength{\leftmargini}{1.2em}
+
+\setbeamertemplate{frametitle}{%
+  \vskip0.35cm
+  {\scriptsize\color{gris}\ifnum\value{section}>0 \thesection.\ \insertsection\fi\par}\vskip1pt
+  {\large\bfseries\color{vert}\insertframetitle}\par\vskip3pt
+  {\color{vert}\rule{\textwidth}{0.5pt}}%
+}
+
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{\hspace{1cm}\tiny\color{gris}%
+    Aya El Mahi et Youssef Hachimi Alaoui\hfill
+    Écosystème Big Data 2, EMSI\hfill
+    \insertframenumber\,/\,\inserttotalframenumber\hspace{1cm}}%
+  \vskip0.3cm
+}
+
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+
+\tikzset{
+  boite/.style={draw=vert,rounded corners=2pt,fill=vertclair,align=center,
+    font=\scriptsize,minimum height=1cm,text width=2.4cm,inner sep=2pt},
+  couche/.style={draw=gris!50,rounded corners=2pt,fill=white,align=center,
+    font=\scriptsize,minimum height=0.75cm,text width=2.4cm,inner sep=2pt},
+  fleche/.style={-{Stealth[length=2mm]},semithick,color=vert}
+}
+
+\renewcommand{\arraystretch}{1.25}
+
+\begin{document}
+
+% ================================================================ PAGE DE TITRE
+{\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+\centering
+\includegraphics[width=3.4cm]{../rapport/latex/figures/logo-emsi.png}\par
+\vskip0.6cm
+{\footnotesize\color{gris}Projet du module Écosystème Big Data 2\par}
+\vskip6pt
+{\fontsize{20}{24}\selectfont\bfseries\color{vert}Pipeline temps réel avec Spark et Kafka\par}
+\vskip6pt
+{\normalsize Analyse des commandes de la plateforme FastFood.ma\par}
+\vskip6pt
+{\color{vert}\rule{0.3\textwidth}{0.6pt}}\par
+\vskip0.6cm
+{\small Aya \textsc{El Mahi} \quad et \quad Youssef \textsc{Hachimi Alaoui}\par}
+\vskip0.5cm
+{\scriptsize\color{gris}Cinquième année, cycle ingénieur\\ Année universitaire 2026-2027\par}
+\end{frame}
+}
+
+% ================================================================ PLAN
+\begin{frame}{Plan}
+\vskip0.3cm
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.45\textwidth}
+\begin{enumerate}\setlength{\itemsep}{10pt}
+\item Contexte
+\item Problématique
+\item Objectifs
+\item Cahier des charges
+\end{enumerate}
+\end{column}
+\begin{column}{0.45\textwidth}
+\begin{enumerate}\setlength{\itemsep}{10pt}\setcounter{enumi}{4}
+\item Architecture de la solution
+\item Stack technique
+\item Démonstration
+\item Conclusion
+\end{enumerate}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ================================================================ 1. CONTEXTE
+\section{Contexte}
+\begin{frame}{FastFood.ma, une plateforme de livraison de repas}
+\begin{itemize}\setlength{\itemsep}{6pt}
+\item Plateforme fictive présente à Casablanca, Rabat, Marrakech et Tanger.
+\item La direction veut suivre \textbf{en continu} les commandes, le chiffre d'affaires et les retards par ville, pour mieux répartir les livreurs.
+\item Chaque changement d'état d'une commande est publié comme un événement JSON dans Kafka, à raison d'environ 20 événements par seconde.
+\end{itemize}
+\vskip0.6cm
+\centering
+\begin{tikzpicture}[st/.style={draw=vert,rounded corners=2pt,fill=vertclair,font=\scriptsize,inner sep=4pt},node distance=0.5cm]
+  \node[st] (a) {CREATED};
+  \node[st,right=of a,yshift=0.35cm] (b) {PICKED\_UP};
+  \node[st,right=of b] (c) {DELIVERED};
+  \node[st,right=of a,yshift=-0.35cm] (d) {CANCELLED};
+  \draw[fleche] (a.east) -- (b.west);
+  \draw[fleche] (b.east) -- (c.west);
+  \draw[fleche] (a.east) -- (d.west);
+\end{tikzpicture}\par
+\vskip4pt
+{\scriptsize\color{gris}Cycle de vie d'une commande. Un référentiel statique décrit aussi les 200 restaurants.\par}
+\end{frame}
+
+% ================================================================ 2. PROBLÉMATIQUE
+\section{Problématique}
+\begin{frame}{Un flux de données imparfait}
+\vskip0.2cm
+\begin{center}
+\color{vert}\itshape Comment produire en temps réel des indicateurs fiables par ville,\\ à partir d'un flux qui contient des retards et des doublons,\\ et d'un traitement qui peut s'arrêter ?
+\end{center}
+\vskip0.4cm
+\begin{itemize}\setlength{\itemsep}{8pt}
+\item \textbf{Retards :} environ 5\,\% des événements arrivent jusqu'à 15 minutes après leur date réelle.
+\item \textbf{Doublons :} environ 2\,\% des événements sont envoyés deux fois, ce qui fausse le chiffre d'affaires.
+\item \textbf{Pannes :} après un arrêt, aucun événement ne doit être perdu ni compté deux fois.
+\end{itemize}
+\end{frame}
+
+% ================================================================ 3. OBJECTIFS
+\section{Objectifs}
+\begin{frame}{Objectifs du projet}
+Concevoir un pipeline \textbf{Kafka, Spark, MinIO} qui produit des indicateurs fiables, en deux jalons.
+\vskip0.5cm
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.47\textwidth}
+{\bfseries\color{vert}Jalon 1 : traitement batch}\par\vskip4pt
+\begin{itemize}\setlength{\itemsep}{4pt}
+\item Déployer le cluster Spark
+\item Analyser l'historique avec les RDD
+\item Optimiser avec Spark SQL
+\item Étudier les relations en graphe
+\end{itemize}
+\end{column}
+\begin{column}{0.47\textwidth}
+{\bfseries\color{vert}Jalon 2 : traitement temps réel}\par\vskip4pt
+\begin{itemize}\setlength{\itemsep}{4pt}
+\item Lire le flux Kafka en continu
+\item Gérer les retards avec un watermark
+\item Supprimer les doublons
+\item Reprendre sans perte après un arrêt
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ================================================================ 4. CAHIER DES CHARGES
+\section{Cahier des charges}
+\begin{frame}{Ce que l'énoncé demande}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+& Partie & Exigences \\
+\midrule
+1 & Cluster & Docker Compose, Spark Master et 2 Workers, topic Kafka à 3 partitions \\
+2 & RDD & Chiffre d'affaires et panier moyen par ville, top 5, lineage et DAG \\
+3 & DataFrames & Schéma explicite, jointure, UDF, Parquet partitionné, plans Catalyst \\
+4 & Graphes & Degrés, PageRank, composantes connexes, motifs \\
+5 & Streaming & Lecture de Kafka, couche Bronze, watermark de 10 minutes \\
+6 & Production & Dédoublonnage, fenêtres de temps, Gold en Delta Lake, reprise exactly-once \\
+\bottomrule
+\end{tabularx}
+\vskip0.4cm
+\raggedright\footnotesize
+\textbf{Livrables :} dépôt Git, rapport de 10 pages au plus, captures d'écran et soutenance avec démonstration en direct.
+\end{frame}
+
+% ================================================================ 5. ARCHITECTURE
+\section{Architecture de la solution}
+\begin{frame}{Architecture générale}
+\centering
+\vskip0.2cm
+\begin{tikzpicture}[node distance=0.8cm]
+  \node[boite] (p) {\textbf{Producteur}\\ 20 événements/s};
+  \node[boite,right=of p] (k) {\textbf{Kafka}\\ topic \code{orders}};
+  \node[boite,right=of k] (s) {\textbf{Spark}\\ Master et 2 Workers};
+  \node[boite,right=of s] (m) {\textbf{MinIO}\\ Data Lake};
+  \draw[fleche] (p) -- (k);
+  \draw[fleche] (k) -- (s);
+  \draw[fleche] (s) -- (m);
+  \node[couche,below=1.1cm of k] (br) {\textbf{Bronze}\\ données brutes};
+  \node[couche,below=1.1cm of s] (si) {\textbf{Silver}\\ données nettoyées};
+  \node[couche,below=1.1cm of m] (go) {\textbf{Gold}\\ indicateurs};
+  \draw[fleche] (br) -- (si);
+  \draw[fleche] (si) -- (go);
+  \draw[fleche] (m.south) -- (go.north);
+\end{tikzpicture}
+\vskip0.6cm
+\raggedright\small
+Les données sont rangées selon l'architecture \textbf{médaillon} : Bronze garde les messages tels quels, Silver les données nettoyées et enrichies, Gold les indicateurs prêts à être consultés.
+\end{frame}
+
+\begin{frame}{Le pipeline temps réel}
+\centering
+\vskip0.2cm
+\begin{tikzpicture}[node distance=0.55cm]
+  \node[boite] (k) {\textbf{Lecture}\\ du topic Kafka};
+  \node[boite,right=of k] (w) {\textbf{Watermark}\\ de 10 minutes};
+  \node[boite,right=of w] (d) {\textbf{Dédoublonnage}\\ \code{order_id} et \code{status}};
+  \node[boite,right=of d] (j) {\textbf{Enrichissement}\\ avec les restaurants};
+  \draw[fleche] (k) -- (w);
+  \draw[fleche] (w) -- (d);
+  \draw[fleche] (d) -- (j);
+  \node[couche,below=1cm of w] (s1) {\textbf{Silver}\\ Parquet};
+  \node[couche,below=1cm of d] (s2) {\textbf{Gold}\\ Delta Lake};
+  \node[couche,below=1cm of j] (s3) {\textbf{Fenêtres}\\ sliding et session};
+  \foreach \c in {s1,s2,s3} { \draw[fleche] (j.south) -- ++(0,-0.4) -| (\c.north); }
+\end{tikzpicture}
+\vskip0.5cm
+\raggedright
+\begin{itemize}\setlength{\itemsep}{4pt}\small
+\item Chaque sortie a son propre \textbf{checkpoint}, qui mémorise les offsets lus et l'état des calculs.
+\item La table Gold est mise à jour par un \code{MERGE} Delta : une fenêtre ne crée jamais de doublon.
+\end{itemize}
+\end{frame}
+
+% ================================================================ 6. STACK TECHNIQUE
+\section{Stack technique}
+\begin{frame}{Outils utilisés}
+\centering\small
+\begin{tabularx}{0.9\textwidth}{@{}l l X@{}}
+\toprule
+Outil & Version & Rôle \\
+\midrule
+Docker Compose & & Déploiement de tous les services sur un poste \\
+Apache Kafka & 3.9.1 & Transport du flux de commandes \\
+Apache Spark & 3.5.0 & Calcul distribué : RDD, SQL et Structured Streaming \\
+GraphFrames & 0.8.3 & Analyse de graphes \\
+Delta Lake & 3.2.0 & Table Gold transactionnelle \\
+MinIO & compatible S3 & Stockage du Data Lake \\
+Jupyter, Python & 3.12 & Notebooks, scripts et générateur de données \\
+\bottomrule
+\end{tabularx}
+\end{frame}
+
+% ================================================================ 7. DÉMONSTRATION
+\section{Démonstration}
+\begin{frame}{Déroulé de la démonstration}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.45\textwidth}
+\begin{enumerate}\setlength{\itemsep}{7pt}
+\item Démarrer le cluster
+\item Lancer le producteur Kafka
+\item Lancer le streaming (partie 5)
+\item Lancer le pipeline (partie 6)
+\item Arrêter, relancer et vérifier
+\end{enumerate}
+\end{column}
+\begin{column}{0.52\textwidth}
+\centering
+\includegraphics[width=\linewidth,trim=0 228 0 0,clip]{../captures/spark-master-2-workers.png}\par
+\vskip3pt{\scriptsize\color{gris}Spark Master : 2 Workers actifs\par}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Résultats du jalon 1}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+Partie & Résultat principal \\
+\midrule
+RDD & 39\,045 commandes livrées sur 50\,000 ; 4 jobs et 7 stages \\
+DataFrames & \textbf{BroadcastHashJoin} ; expression native 2 fois plus rapide qu'une UDF \\
+Graphes & 9\,999 sommets et 38\,674 arêtes ; R-186 en tête du PageRank \\
+\bottomrule
+\end{tabularx}
+\vskip0.5cm
+{\scriptsize\color{gris}Chiffre d'affaires livré et panier moyen par ville (partie 2)\par}\vskip3pt
+\footnotesize
+\begin{tabular}{@{}lrr@{\hspace{1.2cm}}lrr@{}}
+Ville & CA livré (MAD) & Panier & Ville & CA livré (MAD) & Panier \\
+\midrule
+Agadir & 1\,744\,834 & 262,82 & Marrakech & 1\,692\,246 & 262,36 \\
+Casablanca & 1\,721\,762 & 265,21 & Rabat & 1\,708\,352 & 262,22 \\
+Fes & 1\,722\,414 & 263,77 & Tanger & 1\,693\,779 & 263,87 \\
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Un événement arrivé avec 15 minutes de retard}
+\centering
+\vskip0.1cm
+\begin{tikzpicture}[x=0.6cm]
+  \fill[vertclair] (0,0) rectangle (5,1.2);
+  \node[font=\tiny,text=vert] at (2.5,1.0) {fenêtre 16:20 à 16:25};
+  \draw[semithick,gris,-{Stealth[length=2mm]}] (-0.3,0) -- (20.8,0);
+  \foreach \m/\l in {0/16:20,5/16:25,10/16:30,15/16:35,20/16:40} {
+    \draw[gris] (\m,0.07) -- (\m,-0.07);
+    \node[font=\tiny,text=gris,below] at (\m,-0.07) {\l};
+  }
+  \fill[vert] (1.97,0) circle (2.3pt);
+  \node[font=\tiny,above] at (1.97,0.12) {16:21:58};
+  \fill[rouge] (16.87,0) circle (2.3pt);
+  \node[font=\tiny,above,text=rouge] at (16.87,0.12) {arrivée};
+  \draw[-{Stealth[length=2mm]},rouge,dashed] (1.97,1.35) to[bend left=6] node[midway,above,font=\scriptsize] {14,9 minutes} (16.87,1.35);
+  \draw[thick,vert] (6.73,-0.3) -- (6.73,1.2);
+  \node[font=\tiny,text=vert,below] at (6.73,-0.3) {watermark 16:26:44};
+\end{tikzpicture}
+\vskip0.5cm
+\raggedright
+\begin{itemize}\setlength{\itemsep}{5pt}\small
+\item Le watermark vaut la date la plus récente vue, moins 10 minutes.
+\item À l'arrivée de l'événement, sa fenêtre est déjà fermée : il est \textbf{exclu des agrégats}.
+\item Il reste toutefois conservé dans la couche Bronze.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Le pipeline en fonctionnement}
+\centering
+\includegraphics[width=\textwidth,trim=0 690 0 165,clip]{../captures/partie6-spark-ui-streaming-queries.png}\par
+\vskip2pt{\scriptsize\color{gris}Spark UI : les 4 requêtes du pipeline en cours d'exécution\par}
+\vskip0.45cm
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.5\textwidth}
+\centering\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Ville & Commandes & CA livré (MAD) \\
+\midrule
+Casablanca & 947 & 222\,523 \\
+Marrakech & 936 & 208\,313 \\
+Rabat & 997 & 235\,826 \\
+Tanger & 981 & 237\,381 \\
+\bottomrule
+\end{tabular}\par
+\vskip2pt{\scriptsize\color{gris}Table Gold, fenêtre de 16:20 à 16:30\par}
+\end{column}
+\begin{column}{0.45\textwidth}
+\small La table Gold compte 20 fenêtres et 63 versions Delta, toutes créées par \code{MERGE}.\par\vskip4pt
+Le taux d'annulation observé est d'environ 10\,\%, comme dans les données simulées.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Reprise après un arrêt de 131 secondes}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.5\textwidth}
+\small
+\begin{itemize}\setlength{\itemsep}{6pt}
+\item Le pipeline est arrêté, le producteur continue d'envoyer.
+\item À la relance, Spark lit son checkpoint et repart \textbf{à l'offset exact} où il s'était arrêté.
+\item Le premier batch rattrape les 2\,883 événements produits pendant l'arrêt.
+\end{itemize}
+\end{column}
+\begin{column}{0.46\textwidth}
+\centering\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+& Avant & Après \\
+\midrule
+Lignes dans Silver & 35\,550 & 44\,566 \\
+Doublons dans Silver & 0 & 0 \\
+Doublons Kafka supprimés & 710 & 855 \\
+\bottomrule
+\end{tabular}
+\end{column}
+\end{columns}
+\vskip0.6cm
+\small\textbf{Exactly-once :} Kafka permet de relire les messages, le checkpoint mémorise ce qui a été validé, et les sinks Parquet et Delta sont transactionnels. Chaque événement est donc compté une seule fois.
+\end{frame}
+
+% ================================================================ 8. CONCLUSION
+\section{Conclusion}
+\begin{frame}{Conclusion}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.47\textwidth}
+{\bfseries\color{vert}Bilan}\par\vskip4pt
+\begin{itemize}\setlength{\itemsep}{4pt}\small
+\item Les six parties du cahier des charges sont réalisées.
+\item Le pipeline gère les retards et les doublons.
+\item Il reprend sans perte après un arrêt.
+\end{itemize}
+\end{column}
+\begin{column}{0.47\textwidth}
+{\bfseries\color{vert}Perspectives}\par\vskip4pt
+\begin{itemize}\setlength{\itemsep}{4pt}\small
+\item Un tableau de bord sur la table Gold.
+\item Une alerte sur le taux d'annulation.
+\item Un cluster sur plusieurs machines.
+\end{itemize}
+\end{column}
+\end{columns}
+\vskip0.7cm
+\centering\color{vert}\itshape Le watermark, le dédoublonnage et le checkpoint\\ rendent les indicateurs fiables malgré un flux imparfait.
+\end{frame}
+
+% ================================================================ MERCI
+{\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+\centering
+\includegraphics[width=3cm]{../rapport/latex/figures/logo-emsi.png}\par
+\vskip1cm
+{\fontsize{20}{24}\selectfont\bfseries\color{vert}Merci pour votre attention\par}
+\vskip8pt
+{\small Nous sommes à votre disposition pour vos questions.\par}
+\vskip1cm
+{\footnotesize Aya \textsc{El Mahi} \quad et \quad Youssef \textsc{Hachimi Alaoui}\par}
+\end{frame}
+}
+
+\end{document}

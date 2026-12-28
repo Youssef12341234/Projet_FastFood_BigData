@@ -16,3 +16,10 @@ rapport/latex/*.log
 rapport/latex/*.toc
 rapport/latex/*.out
 rapport/latex/rapport.pdf
+presentation/*.aux
+presentation/*.log
+presentation/*.nav
+presentation/*.out
+presentation/*.snm
+presentation/*.toc
+presentation/presentation.pdf
